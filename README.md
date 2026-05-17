@@ -22,9 +22,9 @@
 
 ---
 
-## New here? You don't need to "understand GitHub."
+## Starting guide — read this first
 
-GitHub is built for developers, and it shows — the file listings, the green buttons, the talk of clones and pull requests. **For this project, you can ignore all of it.** The only piece of information you actually need is the link to this page:
+**This is the only section you need to read to start using the project.** GitHub is built for developers, and it shows — the file listings, the green buttons, the talk of clones and pull requests. **You can ignore all of it.** The only piece of information you actually need is the link to this page:
 
 ```
 https://github.com/A0339x/ai-film-pipeline

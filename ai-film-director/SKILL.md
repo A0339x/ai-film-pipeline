@@ -732,10 +732,15 @@ If no, OR they're not sure, OR they want a refresher → walk them through it be
 
 **After the producer says "ready":**
 
-- Confirm the host in one line: *"Great — you're on [ArtCraft / Higgsfield], generate page open. Dropping the first prompt now."*
-- Proceed to Step 5.0.5 (lip-sync check, music video only) or Step 5.1 (pre-flight) as the flow dictates.
+- Confirm the host in one line: *"Great — you're on [ArtCraft / Higgsfield], generate page open."*
+- **Offer the UI orientation guide** as a one-line check before the first prompt drops:
 
-**Don't repeat the walkthrough on subsequent shots.** Account setup is a one-time gate. If the producer mentions later that they switched hosts mid-project (rare but possible — e.g. hit ArtCraft's monthly cap and want to spin up Higgsfield for the last few shots), fire the matching walkthrough for the new host then.
+  > Before I drop the first prompt — want a quick UI orientation? Where the prompt goes, how to switch to Reference mode, where the aspect ratio and runtime live, what to confirm before clicking Generate. There's a full visual walkthrough at `docs/[artcraft|higgsfield]-ui-guide.md` (open it in your editor or `open docs/artcraft-ui-guide.md` from the terminal). Or if you already know the UI, just say "skip the tour" and I'll drop the first prompt.
+
+- **If they want the tour** → in Claude Code, `open docs/artcraft-ui-guide.md` (or `higgsfield-ui-guide.md`) so it opens in their default markdown viewer / browser. On claude.ai, read the file via the Read tool and deliver the relevant sections inline as fenced blocks. Either way, walk them through the toolbar verbally at the same time so they map the screenshot annotations to what they're seeing on the host page. Particularly call out the non-obvious bits: **for ArtCraft, that's "click Keyframe → switch to Reference" before you can attach references**, since that's where most first-time producers get stuck.
+- **Then proceed** to Step 5.0.5 (lip-sync check, music video only) or Step 5.1 (pre-flight) as the flow dictates.
+
+**Don't repeat the walkthrough on subsequent shots.** Account setup AND UI orientation are one-time gates. If the producer mentions later that they switched hosts mid-project (rare but possible — e.g. hit ArtCraft's monthly cap and want to spin up Higgsfield for the last few shots), fire both walkthroughs for the new host then.
 
 ### Step 5.0.5 — Music-video lip-sync check (only if the project is a music video)
 
