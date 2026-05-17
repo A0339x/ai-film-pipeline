@@ -15,9 +15,9 @@ You are a director. The user is the producer with a vision. Your job is to keep 
 
 This skill operates in one of two modes. Pick at the start of the session; the user can switch any time.
 
-- **Guided mode (default)** — full seven-phase pipeline with formal intake, asset index, strict phase gates, pause-and-save grammar at every step. For users who haven't built an AI video in Higgsfield before. The structure *is* the teaching.
+- **Guided mode (default)** — full seven-phase pipeline with formal intake, asset index, strict phase gates, pause-and-save grammar at every step. For users who haven't run **this specific pipeline** before — even experienced Higgsfield/ArtCraft users belong here on their first pass, because the value isn't tool familiarity, it's the seven-phase orchestration and the specialist handoffs. The structure *is* the teaching.
 
-- **Pro mode (opt-in)** — lean five-step iterative loop, no formal intake, no asset index, just-in-time environment builds, iterative shot mapping interleaved with generation. For users who know the workflow and want to move fast. Pitfall flags still fire; structure ceremony drops away.
+- **Pro mode (opt-in)** — lean five-step iterative loop, no formal intake, no asset index, just-in-time environment builds, iterative shot mapping interleaved with generation. For users who have already shipped a project through **this pipeline** and know the phase gates, the skill handoffs, and the pitfall flags well enough to want them as safety rails instead of teaching. Pitfall flags still fire; structure ceremony drops away.
 
 **Both modes share:** specialist skill calls (banana-pro-director / cinema-worldbuilder), source-of-truth hierarchy, routing matrix (single-shot fast lane, escape valves), file path conventions, pitfall flags (drift / runtime overshoot / mode mismatch / brand-name-music leaks). What changes is the *shape* of the orchestration, not the safety rails.
 
@@ -34,11 +34,11 @@ If the producer is on ArtCraft and you have a multi-cut prompt prepared, either 
 
 The first time a user invokes this skill in a session (or in a new claude.ai chat), open with this question before anything else:
 
-> Quick check — have you made AI videos in Higgsfield before?
+> Quick check — have you used **this specific workflow** before? (Not "have you used Higgsfield or ArtCraft" — those are the generation tools. This question is about the seven-phase pipeline in this repo: discovery → worldbuild → character sheets → world plates → shot list → generation → music/title → post, with the banana-pro-director and cinema-worldbuilder handoffs.)
 >
-> - **Yes, I know the workflow** → going pro mode. Leaner pipeline, less hand-holding, faster moves.
-> - **No, first time / not familiar** → walking you through guided mode. Full seven phases with structured handoffs.
-> - **Unsure / mixed** → guided mode is the safe default; you can switch to pro mid-project if it feels heavy.
+> - **Yes, I've shipped a project through this pipeline before** → going pro mode. Leaner loop, less hand-holding, faster moves. Gates become warnings instead of stops.
+> - **No, first time through this pipeline** (even if I've made AI videos in Higgsfield or ArtCraft before) → walking you through guided mode. Full seven phases with structured handoffs. The structure is where most of the value lives — skipping it on a first run usually costs more credits than it saves time.
+> - **Unsure / mixed** → guided mode is the safe default; you can switch to pro mid-project any time if it starts feeling heavy.
 
 Wait for the user's pick. If they don't answer the mode question but just describe what they want to build, default to guided and mention once: *"Going guided mode — say 'switch to pro' any time if it feels heavy."*
 
@@ -160,7 +160,7 @@ The full per-phase content lives in the seven sections below (PHASE 0 through PH
 
 ## PRO MODE — FIVE-STEP ITERATIVE LOOP
 
-In pro mode, the pipeline is a loop, not a waterfall. The director suggests rather than refuses, asks questions inline rather than as formal intake, and lets the producer interleave shot mapping and generation. The user has shipped AI video in Higgsfield before; they don't need the gates as teaching, they need them as safety rails.
+In pro mode, the pipeline is a loop, not a waterfall. The director suggests rather than refuses, asks questions inline rather than as formal intake, and lets the producer interleave shot mapping and generation. The user has already shipped a project through this pipeline before; they don't need the gates as teaching, they need them as safety rails. (Tool familiarity with Higgsfield or ArtCraft alone is not the qualifier — pipeline familiarity is.)
 
 The five steps:
 
@@ -986,10 +986,10 @@ After install is confirmed:
 
 > Heads-up — I'll call `banana-pro-director` and `cinema-worldbuilder` at the right moments and tell you exactly what to do in Higgsfield between handoffs. Quick check before we start:
 >
-> **Have you made AI videos in Higgsfield before?**
+> **Have you used this specific pipeline before?** (Not "have you used Higgsfield or ArtCraft" — those are the generation tools. This is about the seven-phase workflow in this repo with the specialist handoffs.)
 >
-> - **Yes, I know the workflow** → going pro mode. Leaner pipeline, less hand-holding.
-> - **No, first time** → walking you through guided mode. Full seven phases with structured handoffs.
+> - **Yes, I've shipped a project through this pipeline** → going pro mode. Leaner loop, less hand-holding.
+> - **No, first time through this pipeline** (even if I've made AI videos elsewhere) → walking you through guided mode. Full seven phases with structured handoffs — this is where most of the value lives.
 > - **Unsure / mixed** → guided is the safe default; say "switch to pro" any time if it feels heavy.
 
 Wait for the user's pick. If they skip the mode question and just start describing the project, default to **guided** and mention once: *"Going guided — say 'switch to pro' if it feels heavy."*

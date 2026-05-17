@@ -164,7 +164,7 @@ In a new Claude Code session (or claude.ai chat), say what you want to make:
 `ai-film-director` activates and asks two opening questions:
 
 1. **Are the other three specialists available?** (In Claude Code: yes, they're sibling files in the repo — confirm and move on. On claude.ai: are the other three zips installed? If not, install them first — handoffs need them.)
-2. **Pro mode or guided mode?** Guided walks first-timers through seven phases with structured gates. Pro runs a five-step iterative loop for users who know the workflow.
+2. **Pro mode or guided mode?** Guided walks you through seven phases with structured gates — the right pick if it's your first time through **this pipeline** (even if you've used Higgsfield or ArtCraft before, the workflow itself is what guided teaches). Pro runs a five-step iterative loop for producers who've already shipped a project through this pipeline and want the gates as safety rails instead of teaching.
 
 From there, the orchestrator leads. It will:
 
