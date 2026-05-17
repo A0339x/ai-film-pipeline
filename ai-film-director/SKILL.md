@@ -793,8 +793,47 @@ Issue this instruction:
 > 3. **[Music-video sync shots only — from Step 5.0.5]** Attach the audio slice `audio/track_v01_slice_<NN>.mp3` to the host's audio reference (Higgsfield "elements list" / ArtCraft "Audio Ref" slot). This is what gives Seedance the audio to sync the character's mouth motion against.
 > 4. Set the aspect ratio in the UI (typically 16:9 for cinema, 9:16 for vertical, 1:1 for square).
 > 5. Generate.
-> 6. Save the result to: `clips/shot_<##>_v01.mp4`
+> 6. **Don't worry about saving it to the right folder yourself** — just download the clip wherever your browser puts it (usually `~/Downloads/`). When you tell me "Shot [#] kept," I'll grab it from there and move it to `clips/shot_<##>_v01.mp4` in the project folder, creating the folder first if it doesn't exist. Or if you prefer, drop the clip into our chat / drag it onto the project folder yourself.
 > 7. Tell me "Shot [#] kept" or "Shot [#] iterate" or "Shot [#] wasted."
+
+#### Clip intake helper — Claude Code only (filesystem-native clip handling)
+
+**Hard rule:** any time the producer says a shot is "kept" or shares a generated clip in any form, the orchestrator owns getting that clip into the right project folder with the right filename. **Never leave clips floating in `~/Downloads/` or sitting in chat as unsaved attachments** — that's how projects get half-assembled at the end and pieces go missing.
+
+The producer might surface the clip three different ways:
+
+1. **"Shot N kept, it's in Downloads"** (or similar — they saved it locally and want you to pull it). → Most common path.
+2. **They drop the clip into the chat** (drag-and-drop a video file into the Claude Code conversation).
+3. **They paste a path** (`/Users/them/somewhere/random/clip.mp4`).
+
+In all three cases, the orchestrator does the same four-step sequence:
+
+1. **Confirm the destination path.** It's always `projects/<active-project-name>/clips/shot_<NN>_v<NN>.mp4`. The shot number comes from the shot list (zero-padded to 2 digits — `shot_04`, not `shot_4`). The version number starts at `v01` and increments for each iteration of the same shot (`v01` first attempt kept, `v02` second attempt kept, etc.) — **never overwrite a previously kept clip.** Even a "wasted" or "iterate" attempt gets a fresh version number if the producer wants it kept for reference; otherwise it doesn't get saved.
+
+2. **Create the clips folder if it doesn't exist.** The scaffold script (`./scripts/new-project.sh`) creates `projects/<name>/clips/` at project start, but if for any reason it's missing (project scaffolded manually, folder accidentally deleted, etc.):
+   ```bash
+   mkdir -p "projects/<active-project-name>/clips"
+   ```
+   Run it idempotently — `mkdir -p` is safe even if the folder already exists.
+
+3. **Double-check the folder exists before moving.** Use `ls -d` or equivalent to verify:
+   ```bash
+   ls -d "projects/<active-project-name>/clips/"
+   ```
+   If this fails, surface the error to the producer immediately — don't try to move a clip into a folder that wasn't created. The most common cause is a typo in the project name; the second most common is the cwd not being the repo root.
+
+4. **Move (or copy) the clip into the folder with the correct filename.** Depending on how the producer surfaced it:
+   - **From `~/Downloads/`:** `mv ~/Downloads/<original-filename>.mp4 "projects/<name>/clips/shot_<NN>_v<NN>.mp4"` (or `cp` if they want to keep the Downloads copy too — ask if unclear).
+   - **From a chat drop:** the Read tool gives you the file path of the chat attachment; `mv` it from there.
+   - **From a pasted absolute path:** `mv` from that path.
+
+   Then **verify the destination file exists** with `ls -la "projects/<name>/clips/shot_<NN>_v<NN>.mp4"` and surface the file size and final path to the producer so they can confirm the right clip landed: *"Saved to `projects/poodeletta-commercial/clips/shot_03_v01.mp4` (8.2 MB). Logging the attempt now."*
+
+**Filename-collision handling.** If `shot_<NN>_v<NN>.mp4` already exists at the destination, **don't overwrite it.** Bump the version (`v02` → `v03`) and tell the producer: *"Already had a `shot_03_v01.mp4` from earlier — saved this one as `shot_03_v02.mp4` so we don't lose the first take. Want me to delete the old one, or keep both?"*
+
+**Wrong-shot-number guard.** If the producer says "Shot 3 kept" but the active shot per the orchestrator's tracking is Shot 4, **stop and ask** before saving. Common cause: they're correcting a previously-skipped shot, or they kept a re-roll of an earlier shot. Don't silently save under the wrong number — that scrambles the shot list and the cut sheet.
+
+**On claude.ai (no filesystem):** can't `mv` files. Instead, tell the producer the exact target path and filename, and they save manually in their file manager: *"In Finder, drag the clip from Downloads into `projects/poodeletta-commercial/clips/` and rename it to `shot_03_v01.mp4`. Tell me when it's there."* Then proceed with logging.
 
 ### Step 5.4 — Log every attempt
 
@@ -802,7 +841,7 @@ After each generation, add an entry to `generation-log.md` under the shot's sect
 
 - Attempt number, date, prompt file or pasted prompt
 - References attached
-- Result filename
+- Result filename **(use the final saved path from the clip intake helper, e.g. `clips/shot_03_v01.mp4` — not the original `~/Downloads/` filename. This is what makes the log usable later for QC, assembly, and ship.)**
 - Kept? yes / no
 - If no: what specifically went wrong, what changed for the next attempt
 
