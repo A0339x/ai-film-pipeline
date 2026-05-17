@@ -491,6 +491,14 @@ Hand off to **banana-pro-director's Mode 1B Step 1B.1 framed as the ultra-prompt
 
 Once the user reports the base is locked, build the multi-angle sheet. **The panel layout depends on the visual register declared at Phase 0 Q4** — photoreal and cartoon have meaningfully different conventions.
 
+**Before composing the prompt, offer to show example sheets** so the producer knows what "good" looks like at this step:
+
+> Before I compose the sheet prompt — want to see what we're aiming for? There's a doc with example sheets at `docs/character-sheet-examples.md` showing the BMW driver photoreal sheet (the one used in the M5 commercial at the top of the README), the M5 prop sheet built from real reference photos, and three CTRL stills proving how a locked sheet enables consistent character across many shots. In Claude Code I'll `open docs/character-sheet-examples.md` for you so the images render in your browser. Say "show me" and I'll open it, or "skip" and I'll compose the prompt.
+
+If the producer says yes, in Claude Code: `open docs/character-sheet-examples.md` (macOS) / `xdg-open` (Linux) / `start` (Windows). On claude.ai, read the file via the Read tool and deliver the relevant sections with image references the producer can navigate to in the repo. Either way, briefly call out the photoreal panel layout (for photoreal producers) or note that cartoon/anime examples are slot-reserved (and what to substitute) for stylized producers.
+
+Then proceed to the per-register branch below.
+
 #### Photoreal / live-action register
 
 Hand off to **banana-pro-director's Mode 2** (6-panel) with the default layout:
