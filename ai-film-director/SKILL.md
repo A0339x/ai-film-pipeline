@@ -252,9 +252,20 @@ Before moving into Phase 1, ask one final discovery question:
 
    *#1a2832 — deep teal shadow* · *#4a5b6c — cool steel midtone* · *#d8c8a0 — warm dusty highlight* · *#e89a5e — sunset key accent*
 
-4. Ask: *"Look right? Drop any, adjust any, add any."*
-5. Iterate freely until the producer locks. Hex values are cheap; rerolling on a swatch is just a text edit.
-6. Save the locked palette to `shot-list.md` in the concept block at the top (under a `**Color grade palette:**` line). It gets carried into every shot's Style & Mood by `cinema-worldbuilder` in Phase 5.
+4. **In Claude Code: generate the palette preview HTML and open it in the browser before asking the producer to lock.** Hex codes printed in chat are abstract — most producers can't picture `#d4b48c` accurately. Seeing the actual color blocks at size is what makes "does it feel right?" a real question.
+
+   The mechanic:
+   - Start from the template at `templates/color-palette-preview.html`.
+   - Substitute one `.swatch` block per color in the proposed palette: set the `.chip` `background:` to the hex, fill `.chip code` and the locked-array footer with the same hex, and fill `.name` / `.desc` with the swatch name + plain-English caption.
+   - Replace `{{PROJECT_NAME}}` with the active project working name and `{{ITERATION_NUMBER}}` with which iteration this is (start at 1, increment on each regenerate).
+   - Write the result to `projects/<project-name>/color-palette-preview.html` (overwrite if it exists — each iteration replaces the last).
+   - Open it: `open projects/<project-name>/color-palette-preview.html` (macOS) / `xdg-open ...` (Linux) / `start ...` (Windows). Tell the producer: *"Opened the palette preview in your browser — actual color blocks at size. Tell me what to adjust, or say 'locked' to bake it in."*
+
+   **On claude.ai (no filesystem):** can't write or open files. Deliver the filled-in HTML as a single fenced code block and instruct: *"Save this as `color-palette-preview.html` in your project folder and double-click to open in your browser — actual colors at size."*
+
+5. Ask: *"Look right? Drop any, adjust any, add any."* (The producer answers with the preview open in front of them, not just the hex list in chat.)
+6. Iterate freely until the producer locks. Each iteration: regenerate the preview HTML in place, bump the iteration counter, ask them to refresh the browser tab. Hex values are cheap; rerolling on a swatch is just a text edit.
+7. Save the locked palette to `shot-list.md` in the concept block at the top (under a `**Color grade palette:**` line). It gets carried into every shot's Style & Mood by `cinema-worldbuilder` in Phase 5. Leave the preview HTML in the project folder — it's a useful reference during shot work too.
 
 **Pitfall flags during the grading conversation:**
 
@@ -328,6 +339,7 @@ shot-list.md
 generation-log.md
 suno-music-prompt.md
 title-card-prompt.md
+color-palette-preview.html         (only if Step 0.5 produced a palette — written by orchestrator, openable in browser)
 references/
   characters/<name>/
   environments/<loc>/
