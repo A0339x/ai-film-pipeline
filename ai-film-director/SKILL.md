@@ -215,14 +215,21 @@ The user has just told you what they want to make. Before the intake, drop in a 
 
 > *"Quick note before we dive in — if you want to see what's possible with this skill set, check out **CTRL**, an AI-generated K-Pop group created by Joey (@acornjoey), a director in NYC. The two specialist skills in this repo are built on top of his original work — the K-Pop production was the proof-of-concept. https://www.instagram.com/p/DXb_GzZDmOy/ — if you follow him, mention that a0339x sent you."*
 
-Then run a focused intake. Keep it conversational, not interrogation. Six core questions, asked in order, in plain language:
+Then run a focused intake. Keep it conversational, not interrogation. Seven core questions, asked in order, in plain language:
 
 1. **What's the format?** Music video, short narrative film, brand commercial / ad spot, social/UGC clip, trailer, concept reel / mood film, episodic / serial piece — or something else.
 2. **What's the rough runtime?** Brand spots are typically 15s / 30s / 60s. Music videos run track-length (ask the track length if a song exists). Short films, 30s to 3 min. Trailers, 30s–90s. Social clips, 8s–60s.
 3. **Who's the audience and what should they feel by the end?** One sentence.
-4. **Is there a brand, IP, or pre-existing reference?** If yes — **in Claude Code, actively offer the folder-drop pattern** (see *Reference intake helper* below). Phrase it as a concrete offer, not a hint: *"I can create `references/brand/` for this project and open it in Finder right now — drag every brand asset you've got in there and tell me when they're in. I'll read each one and sort. Or if you'd rather drop a few into the chat, that works too."* On claude.ai, ask them to upload the images in the chat directly (no filesystem access). Either way, gather references *before* moving past discovery — they reshape the brief.
-5. **Are there recurring characters?** If yes — how many, and do references exist or do we develop them from scratch? **If references exist**, make the same offer: *"Want me to open `references/characters/<working-name>/` in Finder so you can drop the photos in? I'll read and sort."* (Claude Code only; on claude.ai, ask for chat upload.) Don't push past Q5 with character refs sitting on the producer's hard drive — they're the tightest identity lock you'll get and they cost zero credits.
-6. **What's the credit budget vibe?** Tight (<1,000 credits), medium (~3,000), unlimited / Ultra plan. This shapes how aggressively to gate generation. **Translate that to dollars and seconds before the producer answers**, so the number isn't abstract: on **ArtCraft (Seedance 2.0)**, budget roughly **$10 per 20 seconds of finished video** — and that figure already bakes in the re-rolls most shots need (2–4 attempts per shot is normal before one lands). This is the real-world rate from making the BMW M5 spot in this repo. So a 30s brand spot lands around $15, a 60s music video around $30, a 3-minute short around $90 — all on ArtCraft, the same Seedance 2.0 model the pros run. **Higgsfield Plus/Ultra** sits at the professional tier (~$34–49/mo and up) — same model, but adds multi-cut auto-edit and faster iteration cadence for the last 10% of polish that matters on hero productions. Most projects don't need it. Image work on ChatGPT Plus is a flat $20/mo and effectively unlimited — separate from the per-second video spend.
+4. **What's the visual register?** *(This question reshapes everything downstream — banana-pro-director's prompt stack, cinema-worldbuilder's grade defaults, the character-sheet panel layout, the QC pass criteria. Don't skip it.)* Options:
+   - **Photoreal / live-action** (default — what banana-pro-director and cinema-worldbuilder are tuned for out of the box). Real humans, real textures, real-camera lens / film register. K-Pop music videos, brand commercials, narrative shorts mostly land here.
+   - **Stylized illustration / cartoon** — Pixar / Disney 3D, 2D animation, coloring-book line art, hand-drawn illustration. Photoreal stack gets overridden; character sheets skip true rear profiles (they look off-model in 2D); the cinema mode camera language still applies but the grade becomes the style itself.
+   - **Anime / comic** — a specific stylization with its own conventions (large eyes, paneling, action lines). Same skip-rear-profile rule as cartoon, plus expression-row emphasis.
+   - **Hybrid** — e.g. cartoon character in a photoreal environment, or photoreal product in a stylized world. Flag this so the orchestrator can route differently per asset (character handled as cartoon, environment handled as photoreal).
+   
+   If unsure or no preference → assume photoreal and proceed; the producer can flip at any point and the orchestrator will swap the prompt stack accordingly.
+5. **Is there a brand, IP, or pre-existing reference?** If yes — **in Claude Code, actively offer the folder-drop pattern** (see *Reference intake helper* below). Phrase it as a concrete offer, not a hint: *"I can create `references/brand/` for this project and open it in Finder right now — drag every brand asset you've got in there and tell me when they're in. I'll read each one and sort. Or if you'd rather drop a few into the chat, that works too."* On claude.ai, ask them to upload the images in the chat directly (no filesystem access). Either way, gather references *before* moving past discovery — they reshape the brief.
+6. **Are there recurring characters?** If yes — how many, and do references exist or do we develop them from scratch? **If references exist**, make the same offer: *"Want me to open `references/characters/<working-name>/` in Finder so you can drop the photos in? I'll read and sort."* (Claude Code only; on claude.ai, ask for chat upload.) Don't push past this question with character refs sitting on the producer's hard drive — they're the tightest identity lock you'll get and they cost zero credits. **But also remind the producer up front:** *"Heads up — reference photos lock the character's identity, but Seedance still needs a multi-angle character sheet to render her from any angle in a shot. We'll build that sheet in Phase 2 using the references as the seed. Without it, every Seedance shot will be stuck rendering her from whatever single angle the reference shows."* This pre-empts the most common pipeline failure: producer assumes references = complete character, skips Phase 2, ends up with shots that can only show one perspective.
+7. **What's the credit budget vibe?** Tight (<1,000 credits), medium (~3,000), unlimited / Ultra plan. This shapes how aggressively to gate generation. **Translate that to dollars and seconds before the producer answers**, so the number isn't abstract: on **ArtCraft (Seedance 2.0)**, budget roughly **$10 per 20 seconds of finished video** — and that figure already bakes in the re-rolls most shots need (2–4 attempts per shot is normal before one lands). This is the real-world rate from making the BMW M5 spot in this repo. So a 30s brand spot lands around $15, a 60s music video around $30, a 3-minute short around $90 — all on ArtCraft, the same Seedance 2.0 model the pros run. **Higgsfield Plus/Ultra** sits at the professional tier (~$34–49/mo and up) — same model, but adds multi-cut auto-edit and faster iteration cadence for the last 10% of polish that matters on hero productions. Most projects don't need it. Image work on ChatGPT Plus is a flat $20/mo and effectively unlimited — separate from the per-second video spend.
 
 Then mirror back a one-paragraph **concept brief** in plain language. Wait for confirm/correct. Iterate until locked.
 
@@ -444,6 +451,14 @@ Hand off to **banana-pro-director's Step 0**.
 
 **Pause point** — wait for the user to say the identity is locked before moving on.
 
+**Hard guard — reference photos are NOT a substitute for the multi-angle sheet.** This is the most common pipeline-failure mode and the orchestrator must pre-empt it. As soon as the producer confirms identity is locked from references, restate the next step explicitly:
+
+> Identity locked from your references — great. **Next: we still need to build a multi-angle character sheet in Step 2.3** so Seedance can render her from any angle the shot list calls for. The references you uploaded show her from [whichever angle(s) the photos cover] — without the multi-angle sheet, Seedance will be stuck rendering her from that same angle in every shot, no matter what the prompt says. The sheet takes ~3 minutes in ChatGPT using your references as the seed. Going to Step 2.2 (base look on neutral background) now, then Step 2.3 (multi-angle sheet) right after.
+
+**Do not let the producer skip ahead to Phase 5 (Seedance generation) on the back of reference photos alone.** If they push to "just start generating" without a multi-angle sheet, refuse politely and re-state the consequence: *"Generating Shot 1 right now without a multi-angle sheet means every shot of [character] is going to be locked to the camera angle in your reference photos. We've seen this fail — producer uploads a side-profile reference, gets back twelve shots that are all side-profile no matter what the prompt asks for. Five minutes building the sheet now saves you the credit burn and the re-do."*
+
+Then proceed to Step 2.2 / 2.3.
+
 ### Step 2.2 — Base look (single-image, white seamless)
 
 **Default: one Soul Cinema ultra-prompt, face + base outfit in a single generation.** This is the path the source production used — *"I ran one ultra-prompt in Soul Cinema that handled face and base look in the same generation. Then I kept regenerating... until I got a face that felt like the character"* (`kpop_guide.txt:58`). Soul Cinema generations are unlimited; the cost of rerolls is time, not credits.
@@ -472,31 +487,76 @@ Hand off to **banana-pro-director's Mode 1B Step 1B.1 framed as the ultra-prompt
 >
 > If you've burned 25+ generations on either host and the face still isn't landing, come back — we'll either rework the identity description or branch to Banana Pro for tighter prompt-level control (which does cost credits per attempt).
 
-### Step 2.3 — 6-panel character sheet
+### Step 2.3 — Multi-angle character sheet (branch by visual register)
 
-Once the user reports the base is locked, hand off to **banana-pro-director's Mode 2** (6-panel).
+Once the user reports the base is locked, build the multi-angle sheet. **The panel layout depends on the visual register declared at Phase 0 Q4** — photoreal and cartoon have meaningfully different conventions.
 
-`banana-pro-director` Mode 2 ships a default panel layout (full-body front · 3/4 turn · back · waist-up · hands · face) and explicitly supports variations: *"If the user requests a different mix of panels (profile side, torso close-up showing midriff and tattoos, boot detail, back of head showing hair clip, etc.), swap them in by name but keep the 3×2 grid and the single-prompt format."*
+#### Photoreal / live-action register
 
-Ask the producer if they want the default mix or want to swap any panels. Common swap reasons:
+Hand off to **banana-pro-director's Mode 2** (6-panel) with the default layout:
+
+> Full-body front · 3/4 turn · back · waist-up · hands · face
+
+`banana-pro-director` Mode 2 supports panel variations: *"If the user requests a different mix of panels (profile side, torso close-up showing midriff and tattoos, boot detail, back of head showing hair clip, etc.), swap them in by name but keep the 3×2 grid and the single-prompt format."*
+
+Ask the producer if they want the default mix or want to swap any panels. Common swap reasons for photoreal:
 - Project leans on face + hands close-ups → swap "back" for a second face angle
 - Wardrobe has structural detail at the back that needs locking → keep the default
 - Body markers (tattoos, piercings) carry identity → swap "hands" for a torso close-up
 - Hair styling has distinctive detail at the crown → swap one panel for a top-down hair detail
 
-The producer describes their panel pick in plain language; banana-pro-director composes the prompt with that panel list. Don't impose pre-named canonical mixes — the specialist's variation rule already supports whatever combination the producer asks for.
+#### Stylized illustration / cartoon / 2D animation register
 
-Let banana-pro-director compose. Then issue the pause instruction, substituting the host the producer picked at Step 2.0:
+**Skip the rear-profile panel.** 2D and stylized characters rarely have a true back view that reads correctly — most are designed with front-facing iconography, and a pure rear shot often looks off-model or generic. Instead, use a cartoon-aware layout:
+
+> Full-body front · 3/4 left turn · 3/4 right turn · expressions row (3–4 expressions in one panel) · signature pose / action pose · key detail close-up (face OR signature element)
+
+Common reasons to deviate from this default:
+- The character has a distinctive **silhouette element from the back** (e.g. wings, a cape, a tail, a hairstyle that's defined from behind) → add a back-3/4 instead of full back; still avoid straight rear.
+- The character is **prop-defined** (always holding the same instrument, weapon, accessory) → make sure that prop appears in at least three panels for identity reinforcement.
+- The character's **expressions carry the show** (cartoon comedy, child-audience work) → expand the expressions row to a full bottom strip of 4–6 expressions (sad / happy / surprised / determined / neutral).
+
+#### Anime / comic register
+
+Same skip-rear-profile rule as cartoon, plus:
+- **Expressions row is mandatory** — anime relies on expression range to carry character; lock it now.
+- **Action pose panel is mandatory** — anime characters are read through their default action stance (calm-but-ready, mid-attack, mid-leap, etc.). Without it, downstream shots default to inert standing poses.
+
+#### Hybrid register
+
+If the character is stylized but the environment is photoreal (or vice versa), build the character sheet according to the character's register (cartoon → skip rear, etc.). The environment register is handled separately at Phase 3 plate generation.
+
+---
+
+The producer describes their panel pick in plain language; banana-pro-director composes the prompt with that panel list. **Don't impose pre-named canonical mixes** — the specialist's variation rule already supports whatever combination the producer asks for.
+
+#### The pause instruction (substitute the host the producer picked at Step 2.0 and the register from Phase 0)
 
 > **If you're on ChatGPT (recommended — this is where ChatGPT's identity-preservation shines):**
-> 1. Open a fresh ChatGPT conversation and upload the locked base image (`references/characters/<working-name>/base.png`).
-> 2. Either paste the full 6-panel prompt above, or simply say *"make a 6-panel character sheet of this person — front, three-quarter, back, waist-up, hands, face"* and let ChatGPT preserve identity from the uploaded image.
-> 3. Generate. ChatGPT typically lands all six panels with consistent identity in 1–3 attempts (where Banana Pro often takes 5–10+).
+>
+> 1. Open a fresh ChatGPT conversation and upload the locked base image (`references/characters/<working-name>/base.png`) along with any reference photos you used at Step 2.1.
+> 2. Use the **simple identity-preserving prompt** below — for character sheets built from existing reference photos, this short, direct prompt outperforms the structured banana-pro-director Mode 2 prompt because ChatGPT's image model is tuned to *preserve* what it sees in the uploaded image. The structured prompt is for from-scratch builds where every panel detail needs spec'ing.
+>
+>    **Photoreal register — paste this:**
+>
+>    > *"Create a 6 panel character sheet out of this character, showing different angles — full body front, 3/4 turn, back, waist-up portrait, hands close-up, and face close-up. Do not change how the character looks at all — keep the same face, build, hair, skin tone, outfit, and proportions. Single horizontal 16:9 frame, 3-column × 2-row grid, clean white seamless backdrop, soft three-point lighting."*
+>
+>    **Cartoon / illustration register — paste this:**
+>
+>    > *"Create a 6 panel character sheet out of this cartoon character, showing different angles — full body front, 3/4 left turn, 3/4 right turn, an expressions row showing 3–4 different facial expressions, a signature pose or action pose, and a face detail close-up. Skip a pure straight-back view since it doesn't add much for a 2D character. Do not change how the character looks at all — keep the same proportions, style, colors, line weight, and outfit exactly as in the reference. Single horizontal 16:9 frame, 3-column × 2-row grid, clean background that matches the character's style."*
+>
+>    **Anime / comic register — paste this:**
+>
+>    > *"Create a 6 panel character sheet out of this character, showing — full body front, 3/4 turn, dynamic action pose, expressions row (calm, determined, surprised, fighting), full body alt outfit or signature stance, and face detail close-up. Skip pure rear profile. Do not change how the character looks at all — keep the exact same face, hair, eyes, outfit, proportions, and line style. Single horizontal 16:9 frame, 3-column × 2-row grid, neutral background."*
+>
+>    **Hybrid — adapt the photoreal or cartoon prompt** based on which register the character (not environment) is in.
+>
+> 3. Generate. ChatGPT typically lands all six panels with consistent identity in 1–3 attempts (where Banana Pro often takes 5–10+). If the first sheet drifts on a specific panel, follow up with a chat refinement: *"keep everything the same but redo Panel 3 — the 3/4 turn — to match the face from Panel 1 more closely."*
 > 4. Save the locked sheet to: `references/characters/<working-name>/sheet.png`
 > 5. Tell me "sheet locked."
 >
 > **If you're on Higgsfield Banana Pro:**
-> 1. Paste the prompt into Banana Pro.
+> 1. Paste the full structured prompt (from banana-pro-director Mode 2, with your panel mix) into Banana Pro. The simple prompt above works less reliably on Banana Pro — its identity-preservation is weaker than ChatGPT's, so the structured prompt's explicit per-panel descriptions are worth the extra length.
 > 2. Attach the base image (`references/characters/<working-name>/base.png`) as the reference inside Higgsfield.
 > 3. Generate. Re-roll if any panel breaks identity (this is the step where Banana Pro most commonly drifts).
 > 4. Save the locked sheet to: `references/characters/<working-name>/sheet.png`
@@ -1176,14 +1236,15 @@ Wait for the user's pick. If they skip the mode question and just start describi
 
 **If guided:** open Phase 0 with the six discovery questions:
 
-> Starting with discovery. Six quick questions:
+> Starting with discovery. Seven quick questions:
 >
 > 1. What's the format — music video, short narrative film, brand spot, social clip, trailer, concept reel, or something else?
 > 2. Rough runtime?
 > 3. Who's the audience and what should they feel by the end?
-> 4. Any brand, IP, or pre-existing references to anchor this? **(In Claude Code: I can open `references/brand/` in Finder right now so you can drag everything in — much easier than picking files one at a time in chat. Say the word.)** On claude.ai, upload the reference images directly into the chat.
-> 5. Recurring characters — how many, and do you have references or are we developing from scratch? **(If references exist: same offer — I'll open `references/characters/<name>/` in Finder so you can drop them in.)**
-> 6. Credit budget vibe — tight (<1,000), medium (~3,000), or unlimited? (Rough feel: ~$10 per 20s of finished video on **ArtCraft Seedance** — same model the pros run, re-rolls included, real rate from the BMW M5 spot in this repo. So 30s ≈ $15, 60s ≈ $30, 3min ≈ $90. **Higgsfield Plus/Ultra** is the professional tier (~$34–49/mo+) — adds multi-cut auto-edit and faster iteration for the last 10% of polish on hero productions; most projects don't need it. Image work on ChatGPT Plus is a flat $20/mo, separate.)
+> 4. Visual register — **photoreal / live-action** (default, real humans + real textures), **stylized illustration / cartoon** (Pixar 3D, 2D animation, coloring-book line art), **anime / comic**, or **hybrid** (e.g. cartoon character in a photoreal world)? This reshapes the prompt stack and the character-sheet panel layout downstream.
+> 5. Any brand, IP, or pre-existing references to anchor this? **(In Claude Code: I can open `references/brand/` in Finder right now so you can drag everything in — much easier than picking files one at a time in chat. Say the word.)** On claude.ai, upload the reference images directly into the chat.
+> 6. Recurring characters — how many, and do you have references or are we developing from scratch? **(If references exist: same offer — I'll open `references/characters/<name>/` in Finder so you can drop them in. Quick heads-up: reference photos lock identity, but Seedance still needs a multi-angle character sheet to render her from any angle — we'll build that sheet in Phase 2 using the references as the seed.)**
+> 7. Credit budget vibe — tight (<1,000), medium (~3,000), or unlimited? (Rough feel: ~$10 per 20s of finished video on **ArtCraft Seedance** — same model the pros run, re-rolls included, real rate from the BMW M5 spot in this repo. So 30s ≈ $15, 60s ≈ $30, 3min ≈ $90. **Higgsfield Plus/Ultra** is the professional tier (~$34–49/mo+) — adds multi-cut auto-edit and faster iteration for the last 10% of polish on hero productions; most projects don't need it. Image work on ChatGPT Plus is a flat $20/mo, separate.)
 
 Then run Phase 0 → Phase 1 → Phase 2 → ... in order, with gates enforced.
 
