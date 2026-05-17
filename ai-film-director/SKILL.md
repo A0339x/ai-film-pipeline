@@ -672,6 +672,71 @@ That's the floor. Even when you already know their pick from earlier in the sess
 
 The reasoning: the host pick has real financial consequences (Higgsfield costs 3–5× ArtCraft for features most projects don't need) and real feature consequences (multi-cut shots silently fail on ArtCraft). A producer who picks wrong because they forgot the trade-offs has either overspent or lost cuts — both avoidable by costing the orchestrator three seconds of repetition.
 
+### Step 5.0.1 — First-time host setup walkthrough (only if they don't have an account yet)
+
+**Right after Step 5.0's host pick, before the first Step 5.3 pause-and-save fires, ask:**
+
+> Quick check before we drop the first prompt — do you already have an [ArtCraft / Higgsfield] account, signed in, on a paid tier with a payment method on file?
+
+If yes → skip this step entirely and go to Step 5.0.5 (or Step 5.1 if not a music video).
+
+If no, OR they're not sure, OR they want a refresher → walk them through it before any prompt drops. Generating without an account ready means the producer copies a prompt, opens a new tab, hits a paywall, fumbles signup, comes back to chat 20 minutes later with broken flow state. Do the setup once, cleanly, then generate.
+
+**Use the matching walkthrough below based on the host they picked at Step 5.0.**
+
+---
+
+#### ArtCraft setup walkthrough
+
+> Going to walk you through ArtCraft signup before we generate. Takes about 3 minutes.
+>
+> **1. Open ArtCraft in your browser:** https://getartcraft.com/
+>
+> Open this in a new tab — don't close this conversation, you'll come back here after to drop the first prompt.
+>
+> **2. Create an account.** Top right corner — "Sign up" or "Get started." Email + password, or Google sign-in if you prefer. Verify your email if they send a confirmation link.
+>
+> **3. Pick the Basic tier (~$10/mo).** This is the right starting tier for almost everyone — gives you roughly 63 seconds of Seedance 2.0 generation per month, enough to land a 30-second spot with re-roll budget. Higher tiers exist but you don't need them yet; you can upgrade if you hit the limit.
+>
+> **4. Enter your credit card.** Standard checkout. You're now on Basic.
+>
+> **5. Important — DON'T download the desktop app.** ArtCraft offers a desktop app, but **do everything on the web** for this project. The web interface is the same Seedance 2.0 model with the same features, and it keeps your workflow simple (one browser tab for ArtCraft, one for our conversation). Skip the download prompt if it appears.
+>
+> **6. Once you're in, the main generate view is what you want.** Look for the prompt text field, the reference image upload area, and the aspect-ratio / runtime controls. You don't need to configure anything else right now — I'll tell you exactly what to set for each shot.
+>
+> Come back here when you're signed in and on the generate page. Say "ready" and I'll drop the first prompt.
+
+---
+
+#### Higgsfield setup walkthrough
+
+> Going to walk you through Higgsfield signup before we generate. Takes about 3 minutes.
+>
+> **1. Open Higgsfield in your browser:** https://higgsfield.ai/
+>
+> Open this in a new tab — don't close this conversation.
+>
+> **2. Create an account.** Top right — "Sign up" / "Get started." Email + password, or Google / social sign-in. Verify your email if they send a confirmation link.
+>
+> **3. Pick the Plus tier (~$34/mo) for most projects.** Plus is the right entry point at the professional tier — covers Seedance 2.0 with auto-edit multi-cut, edit-and-rerun on prompts, and enough generation budget for a single project's worth of work with re-roll headroom. Ultra (~$49/mo+) only if you're doing heavy iteration or running multiple projects at once.
+>
+> **4. Enter your credit card.** Standard checkout. You're now on Plus.
+>
+> **5. Higgsfield runs entirely in the browser** — no desktop app to install. The main Generate / Workspace view is what you want. Look for the prompt field, reference image upload (the "elements list"), and the model selector — make sure Seedance 2.0 is the selected video model.
+>
+> **6. You don't need to configure anything else right now** — I'll tell you exactly what to set for each shot, including aspect ratio, runtime, and auto-edit on/off.
+>
+> Come back here when you're signed in and on the Generate page. Say "ready" and I'll drop the first prompt.
+
+---
+
+**After the producer says "ready":**
+
+- Confirm the host in one line: *"Great — you're on [ArtCraft / Higgsfield], generate page open. Dropping the first prompt now."*
+- Proceed to Step 5.0.5 (lip-sync check, music video only) or Step 5.1 (pre-flight) as the flow dictates.
+
+**Don't repeat the walkthrough on subsequent shots.** Account setup is a one-time gate. If the producer mentions later that they switched hosts mid-project (rare but possible — e.g. hit ArtCraft's monthly cap and want to spin up Higgsfield for the last few shots), fire the matching walkthrough for the new host then.
+
 ### Step 5.0.5 — Music-video lip-sync check (only if the project is a music video)
 
 **Fire this step only when the project format is music video AND this specific shot has a character on-camera mouthing lyrics.** Skip entirely for non-music-video projects, and skip for music-video shots where the character isn't on-camera or isn't singing (e.g. wide stage shots, B-roll, instrumental interludes, environment plates).
