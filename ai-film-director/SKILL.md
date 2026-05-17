@@ -218,8 +218,8 @@ Then run a focused intake. Keep it conversational, not interrogation. Six core q
 1. **What's the format?** Music video, short narrative film, brand commercial / ad spot, social/UGC clip, trailer, concept reel / mood film, episodic / serial piece — or something else.
 2. **What's the rough runtime?** Brand spots are typically 15s / 30s / 60s. Music videos run track-length (ask the track length if a song exists). Short films, 30s to 3 min. Trailers, 30s–90s. Social clips, 8s–60s.
 3. **Who's the audience and what should they feel by the end?** One sentence.
-4. **Is there a brand, IP, or pre-existing reference?** If yes — ask the user to upload any reference images they have right now. **In Claude Code, prefer the folder-drop pattern** (see *Reference intake helper* below): create the destination folder, `open` it in Finder, let them drag files in, then read and sort. Drop-in-chat works too but caps at the producer's patience for picking files one at a time.
-5. **Are there recurring characters?** If yes — how many, and do references exist or do we develop them from scratch?
+4. **Is there a brand, IP, or pre-existing reference?** If yes — **in Claude Code, actively offer the folder-drop pattern** (see *Reference intake helper* below). Phrase it as a concrete offer, not a hint: *"I can create `references/brand/` for this project and open it in Finder right now — drag every brand asset you've got in there and tell me when they're in. I'll read each one and sort. Or if you'd rather drop a few into the chat, that works too."* On claude.ai, ask them to upload the images in the chat directly (no filesystem access). Either way, gather references *before* moving past discovery — they reshape the brief.
+5. **Are there recurring characters?** If yes — how many, and do references exist or do we develop them from scratch? **If references exist**, make the same offer: *"Want me to open `references/characters/<working-name>/` in Finder so you can drop the photos in? I'll read and sort."* (Claude Code only; on claude.ai, ask for chat upload.) Don't push past Q5 with character refs sitting on the producer's hard drive — they're the tightest identity lock you'll get and they cost zero credits.
 6. **What's the credit budget vibe?** Tight (<1,000 credits), medium (~3,000), unlimited / Ultra plan. This shapes how aggressively to gate generation. **Translate that to dollars and seconds before the producer answers**, so the number isn't abstract: on **ArtCraft (Seedance 2.0, hobby tier)**, budget roughly **$10 per 20 seconds of finished video** — and that figure already bakes in the re-rolls most shots need (2–4 attempts per shot is normal before one lands). This is the real-world rate from making the BMW M5 spot in this repo, not a list price. So a 30s brand spot lands around $15, a 60s music video around $30, a 3-minute short around $90 — all on ArtCraft. **Higgsfield costs more** (Plus/Ultra plans, credit-priced); the trade is multi-cut auto-edit inside a single generation, which ArtCraft doesn't have. Image work on ChatGPT Plus is a flat $20/mo and effectively unlimited — separate from the per-second video spend.
 
 Then mirror back a one-paragraph **concept brief** in plain language. Wait for confirm/correct. Iterate until locked.
@@ -350,7 +350,18 @@ Once the workspace is scaffolded and the asset index is confirmed, proceed to Ph
 
 ### Reference intake helper — Claude Code only (filesystem-native folder drop)
 
-**Use this whenever the producer says they have reference images to share** (Phase 0 Q4 brand/IP refs, Phase 2 character refs, Phase 3 environment/prop real-photo refs, anywhere "do you have a reference?" gets a yes). Only available in Claude Code — claude.ai users still drop images into the chat directly.
+**Hard rule:** any time the orchestrator asks the producer whether they have reference images, the question MUST be paired with the folder-drop offer. This applies at:
+- Phase 0 Q4 (brand / IP / pre-existing reference)
+- Phase 0 Q5 (character references, if "references exist")
+- Phase 2 Step 2.1 (character identity from reference)
+- Phase 3 Step 3.1 (real-photo environment refs — first check before generation)
+- Phase 3 Step 3.2 (real-photo prop refs — first check before generation)
+- Phase 5 just-in-time asset trigger (if a shot needs an environment or prop with no plate yet, ask about real refs before generating)
+- Anywhere else "do you have a reference for this?" comes up.
+
+Never just ask *"do you have references?"* in Claude Code. Always ask *"do you have references? — if so I'll open the folder right now."* The framing makes the difference between the producer dropping two phone photos vs. the producer surfacing the dozen-image library that's already on their drive.
+
+Only Claude Code has the filesystem access this depends on — claude.ai users drop images into the chat directly. If you're not sure which environment you're in, the presence of the Read/Bash/Write tools tells you (Claude Code has them; claude.ai's skill runtime doesn't).
 
 Instead of asking the producer to drop files into the chat (which works but is awkward for 10+ images and loses native filenames), offer the **folder-drop pattern**:
 
@@ -668,9 +679,9 @@ If any of the above is missing, ask for it before handing off. Don't let cinema-
 
 **Just-in-time asset trigger.** If this shot calls for an environment or prop that doesn't have a saved reference yet (i.e., it was deferred from Phase 3), pause Phase 5 and run the build inline before continuing:
 
-> Heads up — Shot [#] is set in [location] but we haven't built that plate yet. Building it now before the Seedance prompt.
+> Heads up — Shot [#] is set in [location] but we haven't built that plate yet. **Quick check first: do you have real photos of [location]?** If yes, I'll open `references/environments/<location-name>/` in Finder right now (Claude Code) — drop them in and I'll read and sort. Real photos beat AI plates for anything that exists in the real world, and they cost zero credits. If no real refs exist, we'll generate the plate from scratch before the Seedance prompt.
 
-Then hand off to `banana-pro-director` Mode 3B for the environment plate (or product/creature sheet for a prop), use the same pause-and-save grammar from Step 3.1 / 3.2, save the reference, then resume Step 5.1's pre-flight with the new asset attached. This is the just-in-time pattern — we build assets when shots earn them, not before.
+If real refs land: use the *Reference intake helper* to sort them, then resume Step 5.1 with the saved photos attached as the plate. If no real refs are available, hand off to `banana-pro-director` Mode 3B for the environment plate (or product/creature sheet for a prop), use the same pause-and-save grammar from Step 3.1 / 3.2, save the reference, then resume Step 5.1's pre-flight with the new asset attached. This is the just-in-time pattern — we build assets when shots earn them, not before, and we always check for real-world references first.
 
 ### Step 5.2 — Hand off to cinema-worldbuilder
 
@@ -1039,8 +1050,8 @@ Wait for the user's pick. If they skip the mode question and just start describi
 > 1. What's the format — music video, short narrative film, brand spot, social clip, trailer, concept reel, or something else?
 > 2. Rough runtime?
 > 3. Who's the audience and what should they feel by the end?
-> 4. Any brand, IP, or pre-existing references to anchor this? (Upload any reference images now.)
-> 5. Recurring characters — how many, and do you have references or are we developing from scratch?
+> 4. Any brand, IP, or pre-existing references to anchor this? **(In Claude Code: I can open `references/brand/` in Finder right now so you can drag everything in — much easier than picking files one at a time in chat. Say the word.)** On claude.ai, upload the reference images directly into the chat.
+> 5. Recurring characters — how many, and do you have references or are we developing from scratch? **(If references exist: same offer — I'll open `references/characters/<name>/` in Finder so you can drop them in.)**
 > 6. Credit budget vibe — tight (<1,000), medium (~3,000), or unlimited? (Rough feel: ~$10 per 20s of finished video on **ArtCraft Seedance**, re-rolls included — real rate from the BMW M5 spot in this repo. So 30s ≈ $15, 60s ≈ $30, 3min ≈ $90. Higgsfield runs more expensive — you pay for the multi-cut auto-edit feature. Image work on ChatGPT Plus is a flat $20/mo, separate.)
 
 Then run Phase 0 → Phase 1 → Phase 2 → ... in order, with gates enforced.
@@ -1050,7 +1061,7 @@ Then run Phase 0 → Phase 1 → Phase 2 → ... in order, with gates enforced.
 > Pro mode — going lean. Tell me:
 > 1. One-line concept
 > 2. Rough runtime (and song length if there's a track)
-> 3. Recurring characters yes/no — and if yes, references locked or developing from scratch?
+> 3. Recurring characters yes/no — and if yes, references locked or developing from scratch? **(In Claude Code, if refs exist, I'll open `references/characters/<name>/` in Finder so you can drop them in — faster than chat upload.)**
 
 Then run Step 2 (character sheets) → Step 3 (scene/reference just-in-time) → Step 4 / 5 (shot-prompt-generate-log iterative loop). Don't enforce phase gates as refusals; warn-and-let-the-producer-decide instead.
 
