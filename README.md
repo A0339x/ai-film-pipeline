@@ -209,20 +209,22 @@ The four skills run inside Claude (Claude Code or claude.ai). But the actual **v
 
 | If you're... | Use | Why |
 |---|---|---|
-| **Hobbyist / single test project / budget-conscious** | **[ArtCraft](https://getartcraft.com/)** Basic ($10/mo, ~63s Seedance 2.0) | Cheapest validated path. Individual image references supported up to 9 per generation. `@Characters` identity-anchoring works well. Open-source desktop app. **Limitation:** no auto-edit / multi-cut in a single generation — if your shot needs internal cuts, generate the cuts as separate clips and assemble in your NLE. |
-| **Need multi-cut bursts in one generation** (auto-edit ON sequences) | **Higgsfield** Plus ($34–49/mo depending on region) | The source production's platform. Supports Seedance's native auto-edit for multi-shot sequences in a single prompt. Polished UI with reference attachment and asset library. More expensive but full feature parity. |
+| **Most projects** — hobbyist, indie commercial, music video, brand spot, single test, anything where you'll assemble cuts in your NLE | **[ArtCraft](https://getartcraft.com/)** Basic ($10/mo, ~63s Seedance 2.0) | Runs the **same Seedance 2.0 model** the professionals use. Supports reference attachment (up to 9 individual images per generation), identity anchoring via `@Characters`, full prompt-level control. **Does ~90% of what Higgsfield does, at a fraction of the cost.** The BMW M5 spot at the top of this README was produced entirely on ArtCraft. **Limitation:** no auto-edit / multi-cut in a single generation — if your shot needs internal cuts, generate them as separate clips and assemble in your NLE (this is what most editors do anyway). |
+| **Top-tier production** — client hero work, multi-cut bursts in one render, heavy-iteration shoots, anything where the final 10% of polish is the brief | **Higgsfield** Plus / Ultra ($34–49/mo+ depending on region) | The **professional tier.** Same Seedance 2.0 model, but adds the last 10% that matters at the top: multi-cut auto-edit (one prompt → multiple shots stitched into one generation), edit-and-rerun on prompts, larger generation budget, faster iteration cadence. The CTRL K-pop production at the top of this README was made on Higgsfield. Worth the premium when the production demands those specific features — not because it's the "serious" tool. |
 | **One-off project, no subscription commitment** | **fal.ai** pay-per-use (~$0.24–0.30/sec at 720p) | Official Seedance 2.0 API mirror. Pay per generation, no monthly floor. Watch the resolution setting — 1080p costs ~3× the advertised 720p rate. |
 | **Power user willing to work the API** | **ByteDance / BytePlus ModelArk direct** (~$0.14/sec) | Cheapest possible. ~$0.37 per 4s clip. 3,500-character prompt limit is the catch — our cinema-worldbuilder prompts are denser than that, so prompts need compression (which trades fidelity). Right for ongoing high-volume work after you know which prompt sections you can safely trim. |
 
 ### The default recommendation for new users
 
-**Start with ArtCraft Basic ($10/mo).** It covers a single 30-second spot end-to-end with credits to spare, supports reference attachment cleanly, and gets out of your way. If you discover during shot planning that you need a multi-cut sequence in a single generation (auto-edit ON), pivot to Higgsfield for just that shot — you can pay-per-month and cancel.
+**Start with ArtCraft Basic ($10/mo).** This is not a "training-wheels" recommendation — it's the right tool for most projects. It runs the same Seedance 2.0 model as Higgsfield, covers a 30-second spot end-to-end with credits to spare, supports reference attachment cleanly, and gets out of your way. The BMW M5 commercial above was made entirely on ArtCraft.
 
-The trap to avoid: don't subscribe to multiple platforms before you know what you need. Most spots don't require multi-cut auto-edit (you assemble cuts in your NLE anyway). For most users, ArtCraft alone is enough.
+If during shot planning you discover you need a multi-cut sequence in a single generation (auto-edit ON), spin up a Higgsfield month for just that shot — pay-per-month, cancel when done.
+
+The trap to avoid: don't subscribe to multiple platforms before you know what you need. Most spots don't require multi-cut auto-edit. For most users, ArtCraft alone is enough.
 
 ### The ArtCraft / Higgsfield trade-off in one line
 
-**ArtCraft is the cheaper, slightly less powerful option. Higgsfield is the more expensive, fully-featured option.** Pick based on whether your shot list needs auto-edit multi-cut sequences (Higgsfield) or single sustained takes that you'll cut together yourself in post (ArtCraft).
+**ArtCraft does ~90% of what Higgsfield does at a fraction of the cost. Higgsfield is the professional tier — it adds the last 10% (multi-cut auto-edit, edit-and-rerun, faster iteration) that matters on hero productions.** Pick ArtCraft as the default; reach for Higgsfield specifically when your shot list needs auto-edit multi-cut sequences in a single render, or when you're producing client work where that last 10% is the brief.
 
 ---
 
