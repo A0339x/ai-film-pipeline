@@ -220,7 +220,7 @@ Then run a focused intake. Keep it conversational, not interrogation. Six core q
 3. **Who's the audience and what should they feel by the end?** One sentence.
 4. **Is there a brand, IP, or pre-existing reference?** If yes — ask the user to upload any reference images they have right now.
 5. **Are there recurring characters?** If yes — how many, and do references exist or do we develop them from scratch?
-6. **What's the credit budget vibe?** Tight (<1,000 credits), medium (~3,000), unlimited / Ultra plan. This shapes how aggressively to gate generation.
+6. **What's the credit budget vibe?** Tight (<1,000 credits), medium (~3,000), unlimited / Ultra plan. This shapes how aggressively to gate generation. **Translate that to dollars and seconds before the producer answers**, so the number isn't abstract: on Higgsfield's Seedance, budget roughly **$10 per 20 seconds of finished video** — and that figure already bakes in the re-rolls most shots need (2–4 attempts is normal before a shot lands). So a 30s brand spot lands around $15, a 60s music video around $30, a 3-minute short around $90. ArtCraft Basic is roughly half that for the same Seedance model (you lose multi-cut auto-edit in one generation). Image work on ChatGPT Plus is a flat $20/mo and effectively unlimited — it's separate from the per-second video spend.
 
 Then mirror back a one-paragraph **concept brief** in plain language. Wait for confirm/correct. Iterate until locked.
 
@@ -1005,7 +1005,7 @@ Wait for the user's pick. If they skip the mode question and just start describi
 > 3. Who's the audience and what should they feel by the end?
 > 4. Any brand, IP, or pre-existing references to anchor this? (Upload any reference images now.)
 > 5. Recurring characters — how many, and do you have references or are we developing from scratch?
-> 6. Credit budget vibe — tight (<1,000), medium (~3,000), or unlimited?
+> 6. Credit budget vibe — tight (<1,000), medium (~3,000), or unlimited? (Rough feel: ~$10 per 20s of finished video on Higgsfield Seedance, re-rolls included — so 30s ≈ $15, 60s ≈ $30, 3min ≈ $90. ArtCraft is about half. Image work on ChatGPT Plus is a flat $20/mo, separate.)
 
 Then run Phase 0 → Phase 1 → Phase 2 → ... in order, with gates enforced.
 
