@@ -218,7 +218,7 @@ Then run a focused intake. Keep it conversational, not interrogation. Six core q
 1. **What's the format?** Music video, short narrative film, brand commercial / ad spot, social/UGC clip, trailer, concept reel / mood film, episodic / serial piece — or something else.
 2. **What's the rough runtime?** Brand spots are typically 15s / 30s / 60s. Music videos run track-length (ask the track length if a song exists). Short films, 30s to 3 min. Trailers, 30s–90s. Social clips, 8s–60s.
 3. **Who's the audience and what should they feel by the end?** One sentence.
-4. **Is there a brand, IP, or pre-existing reference?** If yes — ask the user to upload any reference images they have right now.
+4. **Is there a brand, IP, or pre-existing reference?** If yes — ask the user to upload any reference images they have right now. **In Claude Code, prefer the folder-drop pattern** (see *Reference intake helper* below): create the destination folder, `open` it in Finder, let them drag files in, then read and sort. Drop-in-chat works too but caps at the producer's patience for picking files one at a time.
 5. **Are there recurring characters?** If yes — how many, and do references exist or do we develop them from scratch?
 6. **What's the credit budget vibe?** Tight (<1,000 credits), medium (~3,000), unlimited / Ultra plan. This shapes how aggressively to gate generation. **Translate that to dollars and seconds before the producer answers**, so the number isn't abstract: on **ArtCraft (Seedance 2.0, hobby tier)**, budget roughly **$10 per 20 seconds of finished video** — and that figure already bakes in the re-rolls most shots need (2–4 attempts per shot is normal before one lands). This is the real-world rate from making the BMW M5 spot in this repo, not a list price. So a 30s brand spot lands around $15, a 60s music video around $30, a 3-minute short around $90 — all on ArtCraft. **Higgsfield costs more** (Plus/Ultra plans, credit-priced); the trade is multi-cut auto-edit inside a single generation, which ArtCraft doesn't have. Image work on ChatGPT Plus is a flat $20/mo and effectively unlimited — separate from the per-second video spend.
 
@@ -348,6 +348,40 @@ Once the workspace is scaffolded and the asset index is confirmed, proceed to Ph
 - *"You've got 6 characters with 3 looks each — that's 18 base looks to lock. With a tight budget, want to drop to 4 characters or 2 looks each?"*
 - *"You marked Location 3 as M3 Action but described a sit-down dialogue — pretty sure that's M1 Narrative. Want me to flip it?"*
 
+### Reference intake helper — Claude Code only (filesystem-native folder drop)
+
+**Use this whenever the producer says they have reference images to share** (Phase 0 Q4 brand/IP refs, Phase 2 character refs, Phase 3 environment/prop real-photo refs, anywhere "do you have a reference?" gets a yes). Only available in Claude Code — claude.ai users still drop images into the chat directly.
+
+Instead of asking the producer to drop files into the chat (which works but is awkward for 10+ images and loses native filenames), offer the **folder-drop pattern**:
+
+1. **Pick the right destination folder** based on what they're giving you. Use the per-asset-type subfolders under the active project:
+   - Brand/IP refs (logo lockups, brand book pages, mood) → `projects/<name>/references/brand/` *(create if it doesn't exist; not in the default scaffold)*
+   - Character refs for a specific working name → `projects/<name>/references/characters/<working-name>/`
+   - Environment refs for a specific location → `projects/<name>/references/environments/<location-name>/`
+   - Prop refs for a specific item → `projects/<name>/references/props/<prop-name>/`
+   - If you can't tell yet, drop into a holding folder: `projects/<name>/references/inbox/` and sort after reading.
+
+2. **Create the folder and open it for them.** Make the directory if it doesn't exist, then `open <absolute-path>` (macOS) / `xdg-open <path>` (Linux) / `explorer <path>` (Windows) to surface the exact destination in Finder/Explorer. Tell them: *"Opened `references/environments/zurich/` in Finder — drag the Zurich pages in there and tell me when they're in. I'll read them directly from disk."*
+
+3. **Wait for confirmation, then read each file.** Use the Read tool to inspect every dropped image. Don't trust filenames or folder names alone — actually look at the content.
+
+4. **Sort and clean up based on what's actually in each image.** This is the value-add the producer can't easily do themselves:
+   - **Wrong folder** → move it. e.g. they dropped a character portrait into `environments/zurich/` — `mv` it to `characters/<name>/` and tell them what you did.
+   - **Mixed content** (a photo that's part environment, part character, part prop) → note the asset overlap. If a clean separation is useful (e.g. the bottom-right of a coloring-book page is a clean Zurich landmark plate without the character), say so and ask whether they want you to **crop a derivative** for the relevant asset folder. Don't crop silently.
+   - **Duplicates or near-duplicates** → flag them, don't auto-delete. *"`zurich-altstadt-1.png` and `zurich-altstadt-2.png` look like the same shot at slightly different framings — want to keep both as alternates, or pick one?"*
+   - **Unusable** (blurry, watermarked in a way that'll poison generation, wildly off-brief) → flag and ask before removing. Never delete the producer's files without explicit confirmation.
+   - **Filename hygiene** — if filenames are camera defaults like `IMG_2451.jpg`, propose a rename to something descriptive (`zurich-grossmunster-wide.jpg`) and apply it once they OK it. This pays off later when the shot list references filenames.
+
+5. **Mirror back what landed.** Once sorted, give the producer a one-block summary of what's in each subfolder so they can confirm before you move on. e.g.:
+   > *"Sorted — here's what landed:*
+   > *- `environments/zurich/`: 4 plates (Altstadt cobblestone, Grossmünster exterior, lake promenade, café interior)*
+   > *- `props/coloring-pencil/`: 1 image (you dropped this in environments; I moved it because the pencil is the hero detail, not the scene)*
+   > *- `references/inbox/`: 1 file I couldn't place (looks like an unrelated photo of your kitchen — want me to delete or leave it?)"*
+
+6. **Then proceed.** Once the producer confirms, those folders are the locked reference library. Cite them in the asset index and reference them by path when handing off to `cinema-worldbuilder` for shot prompts.
+
+**Why this matters:** the producer almost certainly has more useful references on disk than they'll bother to upload one-at-a-time into a chat. Making the destination one Finder window away dramatically lowers the friction. The cleanup pass is the second value-add — most producers will not pre-sort their own photos correctly, and a mis-filed reference is invisible until it surfaces as drift in Phase 5 generation.
+
 ---
 
 ## PHASE 2 — CHARACTER BUILDS (loop per character)
@@ -380,7 +414,7 @@ This question fires **once per project** at the start of Phase 2. Don't re-ask o
 
 Hand off to **banana-pro-director's Step 0**.
 
-- If the user has a reference image: *"Going to have banana-pro-director read this reference and mirror back a locked identity spec."* Upload the image, let the specialist skill mirror back the spec, wait for user confirmation.
+- If the user has a reference image (or several): in Claude Code, use the *Reference intake helper* — create `references/characters/<working-name>/`, `open` it in Finder, let them drop the photos in, then read and sort. Once landed, hand the locked-identity references to `banana-pro-director` to mirror back the identity spec. On claude.ai, ask them to upload the image into the chat instead. Wait for user confirmation either way.
 - If developing from scratch: *"Going to have banana-pro-director run the free-form character development flow."* Let the specialist skill ask the user about face, hair, body, makeup register, energy. Iterate until locked.
 
 **Pause point** — wait for the user to say the identity is locked before moving on.
@@ -500,7 +534,8 @@ If the producer picks **upfront** (for some or all assets), run Step 3.1 / 3.2 b
 
 For each environment the producer specifically asked to lock now:
 
-- Hand off to **banana-pro-director's Mode 3B** (pure environment plate, no characters in frame).
+- **First check: do they already have real-photo references for this location?** If yes — skip generation entirely. Use the *Reference intake helper* above: create `references/environments/<location-name>/`, `open` it in Finder, let them drop the photos, then read and sort. Real photos beat AI plates for any location that exists in the real world.
+- If no real refs exist (or the location is fully invented), hand off to **banana-pro-director's Mode 3B** (pure environment plate, no characters in frame).
 - Confirm the cinema mode the location uses (M1 / M2 / M3 / M4 / M5) so the camera grammar baked into the plate matches the eventual video.
 - Issue pause-and-save, using the image host the producer picked at Step 2.0:
 
@@ -518,7 +553,8 @@ For each environment the producer specifically asked to lock now:
 
 For each prop or creature the producer specifically asked to lock now:
 
-- Hand off to **banana-pro-director** for a 6-panel product/creature reference sheet on white seamless (product-render lighting).
+- **First check: real-photo refs available?** If the prop is a real-world item (specific car, watch, instrument, garment), use the *Reference intake helper* — create `references/props/<prop-name>/`, `open` it in Finder, let them drop real reference photos in, read and sort. Real product photography or owner shots are dramatically tighter identity locks than AI-generated sheets at zero credit cost. Skip generation if the real-photo library is sufficient.
+- If real refs aren't available (or the prop is fully invented), hand off to **banana-pro-director** for a 6-panel product/creature reference sheet on white seamless (product-render lighting).
 - Pause-and-save, using the image host the producer picked at Step 2.0:
 
 > **Run this in [ChatGPT / Banana Pro on Higgsfield] now.**
