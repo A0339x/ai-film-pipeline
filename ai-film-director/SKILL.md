@@ -660,7 +660,15 @@ Wait for the producer's answer. Then:
 - **If they picked ArtCraft** and the shot list later includes a multi-cut shot (auto-edit ON, multiple beats inside one prompt), flag it in advance: *"Heads up — Shot [#] is a multi-cut burst. ArtCraft can't do that in one generation. Two options: (a) split it into [N] separate single-shot generations and cut them in your editor, or (b) generate just this one shot on Higgsfield. Which?"* Don't silently lose the cuts.
 - **If they're unsure**, default to ArtCraft and note: *"ArtCraft is the cheaper start — if you hit the multi-cut wall later, easy to add Higgsfield then."*
 
-This question fires **once per project** at the start of Phase 5. Don't re-ask on every shot.
+This full version fires **once per project** at the start of Phase 5 to capture the initial choice. Don't re-ask the full version on every shot.
+
+**But never assume the producer remembers which two hosts exist.** Producers who took a break between sessions, or are running their first project, routinely freeze when asked *"which host?"* with no context — or worse, pick the wrong one because they forgot ArtCraft was the cheap path. So **any time the host comes up in conversation later** (confirming a shot batch, switching mid-project, recovering from a sync break, etc.), include the **one-line reminder format** inline:
+
+> Which host are you on — **ArtCraft** (~$10/mo, hobby tier, same Seedance model, no multi-cut) or **Higgsfield Plus** (~$34–49/mo, multi-cut auto-edit, edit-and-rerun)?
+
+That's the floor. Even when you already know their pick from earlier in the session, re-state the host name in your next instruction (*"Generate this in ArtCraft now …"* not just *"generate this now …"*) so they don't have to scroll back to confirm where they are.
+
+The reasoning: the host pick has real financial consequences (Higgsfield costs 3–5× ArtCraft) and real feature consequences (multi-cut shots silently fail on ArtCraft). A producer who picks wrong because they forgot the trade-offs has lost money or lost cuts — both avoidable by costing the orchestrator three seconds of repetition.
 
 ### Step 5.0.5 — Music-video lip-sync check (only if the project is a music video)
 
