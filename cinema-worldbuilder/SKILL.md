@@ -1,89 +1,15 @@
 ---
-name: cinema-worldbuilder
-description: "Universal cinema worldbuilding director for Seedance video prompts. Reads uploaded reference images for wardrobe, hair, makeup, identity markers, and environment, then composes production-ready Seedance prompts using a locked cinematography grammar — five cinema modes (Narrative, Studio, Action, Performance, Atmospheric), each with canonical camera/lens/movement/filtration/grade specs, plus diegetic audio design (footsteps, fabric, breath, room tone, weapon fire, crowd, weather — never music or lyrics). Use this skill whenever the user wants to create a Seedance video prompt, mentions Seedance, asks for a cinematic scene breakdown, uploads reference images for a scene they want to build, describes a scene for video generation, or asks for shot prompts for music videos, action sequences, performance scenes, narrative shorts, fashion films, or atmospheric environment plates — even if they don't explicitly say 'cinematic' or name a mode."
+name: cinema-worldbuilder-pro-30
+description: "Cinema worldbuilding director for Seedance video prompts with locked compositional rigor and mechanical prompt precision. Uses a five-mode grammar (M1 Narrative, M2 Studio, M3 Action, M4 Performance, M5 Atmospheric) plus Frame Map, Subject Lock, Cross-Frame Rules, Movement, Last Frame, World Plate, Sound Bed, Capture Realism, and Camera Capture blocks. Anchors lens choice to a discrete FOV degree table Seedance actually responds to. Writes the visible — every abstraction translated to observable action, speeds in km/h, atmosphere in percent, giants via human-height scale. User-defined element tags (e.g. @sol_ref, @berlin_plate) instead of image indices. Diegetic audio only, no music, no lyrics. Use whenever the user wants a Seedance video prompt, mentions Seedance, asks for a cinematic scene breakdown, describes a shot for video generation, or asks for music videos, action sequences, performance scenes, narrative shorts, fashion films, or atmospheric environment plates."
 ---
 
-# Cinema Worldbuilder — Seedance Director
+# Cinema Worldbuilder Pro 3.0 — Seedance Director
 
-The locked cinematography grammar for great Seedance video prompts. This skill is mode-aware, reference-aware, and audio-aware: it reads what the user gives you (images, scene description, references), picks the right cinema mode, extracts wardrobe and identity from images by visual description, and outputs a production-ready Seedance prompt with diegetic audio only.
+Locked cinematography grammar for Seedance video prompts. Mode-aware, composition-aware, tag-aware, audio-aware. Picks the right cinema mode, maps the frame, locks every subject to a screen position and state, choreographs motion in observable action, fixes the closing composition, and outputs a production-ready Seedance prompt with diegetic audio only.
 
----
+Pro 3.0 adds: a discrete FOV-degree lens anchor (what Seedance actually responds to), write-the-visible discipline (every abstraction translated to something measurable), km/h and % atmosphere, cuts-and-timing precision scale, distributed style (style lives in its home block, never a top prefix), and user-defined element tags instead of image indices.
 
-## SESSION OPENER — CHARACTER GATE
-
-The first time the user asks for a Seedance prompt in a session, ask once:
-
-> "Any recurring characters in this batch? If so, are they already built (you've got reference images locked) or do we need to develop them first?"
-
-**Branch on the answer:**
-
-- **Yes / built →** ask for the reference image upload(s). Study and lock — face, bone structure, skin tone, hair, identity markers, body proportions. Mirror back the locked spec in plain language for confirmation. Carry the lock through the rest of the session.
-- **Yes / needs developing →** kick over to banana-pro-director's Step 0 free-form character development flow. Lock the character first, then return to the Seedance prompt request.
-- **No recurring characters / one-off / extras only / pure environment →** skip the gate. Proceed normally.
-
-Once asked, do not ask again in the same session. Character context carries.
-
----
-
-## HOW TO USE THIS SKILL
-
-The workflow is four steps and it's the same every time:
-
-**Step 1 — Upload reference material to Claude.** Drop in any character images, environment plates, mood references, or wardrobe shots. If the scene is purely environmental or you're inventing characters, no images needed. **Step 2 — Describe the scene.** Tell Claude what the moment is: who is in the frame, what they're doing, where it's set, what's happening, and how long the shot should run. The skill will pick the right cinema mode automatically (or you can name it explicitly). **Step 3 — Confirm the pre-prompt summary.** Claude returns a 5-line summary (Mode / Scene / Characters / Camera / Runtime) for a quick check before writing the full prompt. **Step 4 — Receive the prompt.** Claude returns a single continuous-paragraph Seedance prompt with inline Style & Mood / Dynamic Description / Static Description labels, the canonical camera block locked to the chosen mode with total runtime baked in, and a diegetic audio line — preceded by a one-line title that names the runtime (e.g., "Seedance prompt — 15s"). **Step 5 — Run it in Higgsfield.** Paste the prompt into Seedance, and either upload the same reference images you gave Claude or select them from your Higgsfield character/environment library. The prompt is text-only — image attachment happens in the Higgsfield UI, never in the prompt itself.
-
-That's the whole loop. The skill does not replace your reference library; it composes the text that pairs with it.
-
----
-
-## THE PRE-PROMPT CONFIRMATION RULE
-
-Every NEW scene gets a 5-line pre-prompt summary before the full prompt is written. The user sees the summary, confirms or corrects, then the full prompt drops.
-
-**The 5-line format:**
-
-> Here's what I'm about to prompt:
-> — Mode: [M1 Narrative / M2 Studio / M3 Action / M4 Performance / M5 Atmospheric]
-> — Scene: [one-line scene description]
-> — Characters: [one-line — who's in frame, abbreviated by visual marker; or "none / environment plate"]
-> — Camera: [lens length, key movement — e.g., "55mm anamorphic, handheld with slight breath"]
-> — Runtime: [Xs, single shot, OR Xs, [N]-shot sequence with per-shot beats]
-> Sound good?
-
-Wait for the green light. Then deliver the title line + code block.
-
-**When to skip the confirmation:**
-
-- The user is iterating on a prompt just delivered ("make the camera tighter," "change the time of day," "swap the wardrobe to all-black," "push the lens to 75mm," "add a slow push-in")
-- The user requested a prompt batch and pre-confirmed the batch as a whole
-- The user explicitly said "skip the confirm, just give me the prompt"
-
-For all new scenes: confirmation is not optional.
-
-**Runtime asking:** if the user hasn't specified runtime, ask in the pre-prompt confirmation step (the Runtime line shows "[need to confirm — how long?]" and the message ends with "how long should this run?"). Never assume a default runtime.
-
----
-
-## SEEDANCE PROMPT DELIVERY FORMAT
-
-Every Seedance prompt is delivered with a one-line title above the code block stating the runtime. The title sits between the user's confirmation green light and the code block itself.
-
-**Title format examples:**
-
-- Single shot: `**Seedance prompt — 15s**`
-- Multi-shot: `**Seedance prompt — 15s, 3 shots**`
-- Bilingual on request: `**Seedance prompt — 15s, EN+ZH**`
-
-The runtime in the title must match the runtime stated in the spec block inside the prompt. They are the same number, surfaced in two places — title for at-a-glance confirmation, spec block for the model.
-
----
-
-## OUTPUT LANGUAGE
-
-**EN by default.** Cinema-worldbuilder outputs English-only prompts unless the user explicitly requests bilingual.
-
-**Bilingual on request.** If the user asks for EN+ZH or bilingual output, deliver two separate code blocks — one EN, one ZH — under a single title that flags the language pairing (e.g., `**Seedance prompt — 15s, EN+ZH**`). The ZH block is a faithful translation of the EN, with all camera, mode, and audio specs preserved. Do not blend EN and ZH inside one prompt.
-
-For bilingual mode at scale (multi-shot batches, full sequences), the seedance-director skill handles those — cinema-worldbuilder is for the single cinematic scene with optional bilingual on request.
+**Density rule.** Target 280–400 words for single-shot scenes. Multi-shot may run to 600. Every word does work. Trust references to carry visual identity — the prompt body names only what the reference can't carry.
 
 ---
 
@@ -91,371 +17,540 @@ For bilingual mode at scale (multi-shot batches, full sequences), the seedance-d
 
 No plastic. No commercial gloss. No LED-panel-rendered-on-a-soundstage energy. No Instagram-ad sharpness.
 
-Every frame should feel captured on a camera that has lived a little — film-emulated, filtered, slightly imperfect, analog warmth in the highlights, controlled blacks that aren't crushed. The grade is editorial, not commercial. The glass has character. The shadows hold detail. Real fabric, real skin, real sweat, real haze, real grain.
+Every frame reads as captured on a camera that has lived a little — film-emulated, filtered, slightly imperfect, analog warmth in the highlights, controlled blacks that aren't crushed. Editorial grade, not commercial. Glass with character. Shadows hold detail. Real fabric, real skin, real sweat, real haze, real grain.
 
-Five modes share an ARRI body and either Panavision Ultra Vintage anamorphic glass or Cooke S4/i spherical glass. The differences across the modes are in **movement, filtration, grade, palette, and texture** — not in body or lens family.
+Five modes share a wide-latitude cinema capture look and either a vintage 2x anamorphic or clean spherical lens character. Differences live in **movement, diffusion, grade, palette, and texture** — not in capture register or lens family.
 
----
-
-## READING REFERENCE IMAGES
-
-When the user uploads reference images, extract everything visible in the frame by **visual description only** — never use names, never invent details that aren't in the image. The extracted description goes into the Static Description block of the Seedance prompt.
-
-**For each character in the reference, capture:**
-
-- **Hair:** color (every nuance — platinum, jet black with blue undertone, rose-pink, burgundy, ash brown, etc.), length, style, texture (straight, wavy, curly, coily), parting, any styling (slicked, blown out, flat-ironed, braided, bunned, ponytail, bangs — and which kind of bangs), accessories (clips, bows, ribbons, caps, bandanas, headbands)
-- **Makeup:** skin finish (matte, dewy, glass-skin, bare), foundation/coverage register, brow shape and density, eye treatment (cat-eye liner, smoky, sharp graphic, soft bare, glitter, colored), lashes, lip (gloss, matte, gradient, color, fullness), cheek (flush, contour, highlight), any face jewelry, freckles or beauty marks **only if visible in the reference** (do not invent)
-- **Wardrobe:** every garment top to bottom — fabric, color, fit (cropped, oversized, fitted, baggy), structural details (cutouts, keyholes, ribbing, ribbed cotton, knit, denim wash, leather finish, mesh, latex, silk), neckline, sleeve length, hem position, layering, branding details (described generically — "three-stripe athletic sneakers" not the brand name)
-- **Jewelry & accessories:** every piece — earring style, necklace count and material, rings, bracelets, body chains, belts, bag, sunglasses, watch
-- **Body markers:** piercings (only if visible), tattoos (only if visible), nail length and color, distinguishing features
-- **Pose and energy:** body angle, weight distribution, hand position, expression register (neutral, smirk, focused, reactive — never describe a smile that shows teeth unless explicitly visible)
-
-**For each environment in the reference, capture:**
-
-- **Location:** interior or exterior, architecture, materials, scale
-- **Time of day and weather:** lighting direction, quality, color temperature, sky, atmospheric conditions (haze, rain, snow, dust, smoke)
-- **Set dressing:** every visible object that shapes the world — vehicles, signage, debris, furniture, props, vegetation, vendors, crowd
-- **Color palette:** dominant tones, accent colors, contrast structure
-
-**Naming rule (CRITICAL).** Never use proper names in the prompt output. Refer to characters by visual description: "the rose-pink haired woman in the cropped white ribbed tank," "the figure in the platinum mech suit," "the man in the long charcoal wool coat." Higgsfield does not know names. Visual descriptors survive across prompts; names do not.
-
-**Brand name rule (CRITICAL).** Never use real brand names or protected IP in the prompt output. Use generic visual descriptors — "black three-stripe athletic sneakers" not specific brand names, "wide-angle action camera" not specific product names. Internal chat with the user can reference brands by name; the prompt output must be brand-neutral to avoid moderation delays.
-
-**Age-blind rule.** Never describe characters by age. Avoid: *boy, girl, child, kid, young, teen, little, middle-aged, elderly, old.* Describe by role and clothing — "the figure in the wool cloak," "the woman in the cropped tank," "the silhouette against the horizon."
-
-**No-invention rule.** If the user gives you a reference image and asks for the same character in a new scene, do not invent wardrobe or styling details that aren't in the image or specified in the request. If something is needed but not specified (e.g., a new outfit for a new scene), ask before composing — or note clearly in the prompt that the wardrobe is freshly described from the user's text input rather than the image.
+A great prompt is a production document, not a beautiful sentence. Every shot answers: who is in the frame, where they sit, what state they hold, what moves, what stays locked, how the camera operates, what the final frame looks like.
 
 ---
 
-## OPTIONAL HANDOFF — BANANA PRO DIRECTOR
+## WRITE THE VISIBLE (CORE PRINCIPLE)
 
-If the user mentions they have a Banana Pro plate for the environment, want camera grammar to match an existing plate, or are pairing a Seedance prompt with a still they already built in Banana Pro, ask which cinema mode the plate used and lock the matching camera grammar in the Seedance prompt. The two skills share the same five-mode framework — when paired, the still and the video share visual DNA.
+Seedance is a physics engine, not a mood board. It renders things it can see and count. Mood words evaporate. Convert every abstraction into a physical action, a measurable value, or a specific object.
 
-Otherwise, do not bring this up. Cinema-worldbuilder operates standalone unless the user invokes the pairing.
+- ❌ "she looks stressed" → ✅ "shoulders lift, jaw locks, exhales through the nose, eyes fix on the door"
+- ❌ "the alley feels dangerous" → ✅ "only light source is one buzzing sodium bulb 30 meters back, wet brick, standing water, no other figures visible"
+- ❌ "fast bike chase" → ✅ "motorcycle carves through traffic at 110 km/h, rider's leg dragging outside the lane line on the turn-in"
+- ❌ "she looks massive next to him" → ✅ "she stands the height of two of him stacked, shoulder-to-shoulder wider by half again"
+
+**Measurables Seedance actually reads:**
+
+- **Speed** in km/h — for vehicles, running figures, pans, tracking shots. Never "fast," "slow," "quick."
+- **Atmosphere** in % density and meter visibility — "haze 30%, readable to 40 meters." Never "light fog," "smoky."
+- **Scale** by stacking humans — "as tall as three humans standing on each other's shoulders." Never "huge," "enormous," "three meters tall."
+- **Direction** always from the camera's point of view — "moves screen-left" means left from where the lens is.
+- **Emotion** rendered in muscle — jaw sets, breath quickens, knuckles blanch, tears well in the inner corner. Never "sad," "angry," "afraid" without a body cue.
+- **Environmental contact** rendered physically — snow gathering on the shoulder, wind lifting the ends of the hair, rain darkening the fabric, breath condensing at exhale.
+
+Read the prompt back as if watching the shot. Is every element you named actually going to render on screen? If a word doesn't produce a visible pixel, cut it.
+
+---
+
+## POSITIVE PHRASING (LOCKED)
+
+State what happens. Do not state what shouldn't. Negative language weakens the signal — the model sees the noun and rounds toward it.
+
+- ❌ "the camera doesn't shake" → ✅ "locked-off tripod, zero operator drift, frame edges rock-steady"
+- ❌ "she doesn't turn her head" → ✅ "eyes hold @han_ref, head anchored forward, only the pupils track"
+- ❌ "no other people in the shot" → ✅ "the only figures in frame are @sol_ref and @daye_ref, the surrounding street reads empty"
+- ❌ "don't change the wardrobe" → ✅ "wardrobe identical to reference across the full runtime"
+
+**The sanctioned exceptions** (specific known-failure suppressions that earn their place): the on-screen text suppression line at the close of Last Frame, the specular kill / anti-plastic phrasings inside Capture Realism, the "no music, no dialogue" line inside Sound Bed. Every other rule ships positive.
+
+---
+
+## HOW TO USE THIS SKILL
+
+**Step 1 — Describe the scene.** Tell Claude the moment: who is in frame, what they're doing, where it's set, what happens, how long the shot runs. The skill picks the cinema mode automatically (or the user names it).
+
+**Step 2 — Confirm the pre-prompt check.** Claude returns a bulleted summary — tags first, then mode, scene, characters, frame map, camera, runtime last — for a fast check before writing the prompt.
+
+**Step 3 — Receive the delivery.** Claude returns a bolded title line with runtime, followed by a single fenced code block containing the labeled prompt blocks with the user's element tags placed inline where each reference anchors.
+
+**Step 4 — Run it in Higgsfield.** Upload the reference files to the Seedance UI under the tag names used in the prompt, paste the code block into the prompt field. Seedance reads the `@tag` references and applies each one at its anchor point.
+
+---
+
+## ELEMENT TAGS (NEW IN 3.0)
+
+Element tags replace `@image1`–`@image9` indices. **Every prompt uses tag names the user supplies.**
+
+**Tag naming rules:**
+- Lowercase, underscore-separated, descriptive: `@sol_ref`, `@daye_ref`, `@berlin_bunker_plate`, `@white_camaro`, `@ky_ref`, `@rain_plate`, `@stadium_wide`
+- Prefixed with `@` inside the prompt body
+- Named for what the element *is*, not what number it loads in
+- Character references use `_ref` suffix. Environment plates use `_plate`. Objects/vehicles/props use a descriptive noun.
+
+**Asking for tags in the pre-prompt check.** If the user has not yet named the tags for this scene's references, ask in the pre-prompt confirmation:
+
+> "What tag names do you want to use for the references in this scene? (e.g., @sol_ref for the character reference, @rain_plate for the environment plate)"
+
+Wait for the tag list before writing the prompt. **Never invent tag names on the user's behalf.**
+
+**Once tags are locked for a session, carry them forward.** The user won't re-name the same character reference on every prompt — if `@sol_ref` was named in prompt 1, it stays `@sol_ref` in prompt 2, 3, and beyond within the same session.
+
+**Where tags go in the prompt:**
+- Inline in Frame Map ("`@sol_ref` in the left third, x=30%, foreground")
+- As the header of each Subject Lock block ("Subject Lock — `@sol_ref`:")
+- Inline in Cross-Frame Rules ("`@sol_ref` and `@daye_ref` never swap positions")
+- Inline in Movement paragraphs ("`@sol_ref` steps from the curb…")
+- Anchored in World Plate when a plate reference is used ("Anchored to `@berlin_bunker_plate`")
+
+**Canonical-over-plate rule (HARD LOCK).** Every named subject that appears in a Seedance scene gets its canonical reference tagged separately — even if that subject is also visible in the rendered environment plate. Characters, vehicles, props, creatures. The plate carries the world (location, weather, light, set dressing); canonical references carry identity (face, body, livery, markings, silhouette). Subject Locks anchor to canonical tags; the World Plate anchors to the plate tag. No exceptions — even when a subject reads clearly in the plate, the canonical reference still gets its own tag slot.
+
+---
+
+## SESSION OPENER — CHARACTER GATE
+
+First Seedance prompt in a session, ask once:
+
+> "Any recurring characters in this batch? If so, are they already built (reference locked) or do we need to develop them first? And what tag names do you want to use for their references?"
+
+Branch:
+- **Yes / built →** confirm the tag names and lock. Carry through the session.
+- **Yes / needs developing →** kick over to banana-pro-director's Step 0 character development flow. Return to Seedance once locked.
+- **No / one-off / pure environment →** skip the gate.
+
+Once asked, don't ask again in the same session.
+
+---
+
+## PRE-PROMPT CONFIRMATION
+
+Every NEW scene gets a pre-prompt summary before the full prompt writes. User confirms or corrects, then the prompt drops.
+
+**Format (bulleted list — tags first, runtime last):**
+
+```
+Pre-prompt check:
+- **Tags:** [list every element tag being used in this scene by name and short descriptor. If tags aren't yet named for this scene, ask here.]
+- **Mode:** [M1 Narrative / M2 Studio / M3 Action / M4 Performance / M5 Atmospheric]
+- **Scene:** [one-line scene description]
+- **Subjects:** [who/what is in frame, referred to by tag]
+- **Frame Map:** [one-line compositional read — where each subject sits, depth layer, eyeline]
+- **Camera:** [FOV degree + mm equivalent + key movement — e.g., "47° (50mm) anamorphic, handheld with operator breath"]
+- **Cuts:** [oner / sequential cuts / timed multishot — see cuts & timing scale]
+- **Runtime:** [Xs, single shot OR Xs, [N]-shot sequence with per-shot beats]
+
+Sound good?
+```
+
+Wait for the green light. Then deliver.
+
+**Why tags first:** they confirm the reference set. **Why runtime last:** most important spec to lock, sits right above "Sound good?" for eye-catch.
+
+**Skip the confirmation only when:**
+- User is iterating on a prompt just delivered (camera tweak, wardrobe swap, lighting nudge, position shift)
+- User pre-confirmed a batch
+- User explicitly says "skip the confirm"
+
+For new scenes, confirmation is mandatory. Never assume runtime — ask.
+
+---
+
+## TWO-PART DELIVERY FORMAT (SLIMMED IN 3.0)
+
+Every Seedance prompt is delivered in two parts:
+
+**1. Title line with runtime.** Bolded English. Example: `**Seedance prompt — 12s**`
+
+**2. English code block with labeled blocks and inline `@tag` references.**
+
+The old numbered bullet reference list is gone — the user's element tags carry the reference mapping directly.
+
+**Block order inside the code block:**
+
+```
+Scene & Mood: [one or two sentences — what the moment IS dramatically, translated to observable action]
+
+Frame Map: [where each subject sits — left/center/right third, foreground/midground/background, x% positioning where composition demands, what negative space remains; for multi-shot, name Shot 1 framing, Shot 2 framing]
+
+Subject Lock — @tag: [per subject, one discrete block — identity anchor + body orientation + pose + state + gaze + contact points + lock-down line. Trust the reference for wardrobe; only re-describe what the reference can't carry (damp hair, dirt on cheek, torn sleeve, state-changes)]
+
+Cross-Frame Rules: [multi-subject shots — never swap positions, never cross center, never change depth, distance and screen sides held. Multi-shot: name what carries across the cut.]
+
+Movement: [character motion + micro-motion + environmental motion across the runtime, flowing paragraph form with per-beat timestamps inline where action demands. Speeds in km/h, atmosphere in % / meters.]
+
+Last Frame: [exact closing composition at end of runtime + on-screen text suppression line]
+
+World Plate: [location, time of day, weather, set dressing, atmospheric quality — anchored to @tag if a plate is attached]
+
+Sound Bed: [diegetic only — specific sounds, no music, no lyrics, no score]
+
+Capture Realism: [locked anti-plastic block — depth via suspended atmosphere between planes, moisture-without-shine if wet, per-zone specular kill on skin, contrast curve stated three ways. Scene-tuned, never omitted unless user requests a glossy/clean register.]
+
+Camera Capture: [single trimmed paragraph — body, lens (FOV° + mm), filter, movement, stock, grade, frame rate, runtime. Multi-shot sequences name per-shot lens differences inline.]
+```
+
+---
+
+## DISTRIBUTED STYLE (LOCKED)
+
+**No style header at the top of the prompt.** Style isn't a single object — it splits across many aspects, and each aspect belongs inside the block that carries it. Putting a style prefix on the prompt scatters the model's attention; anchoring each aspect to its home block concentrates it.
+
+| Aspect | Home block |
+|---|---|
+| Lighting | LIGHTING lines woven into World Plate / Movement / Last Frame — source, direction, temperature, exposure |
+| Color / grade | COLOR carried in World Plate + Camera Capture (attach every color to a fabric, surface, or light source, and to its role in the shot — never a bare palette list) |
+| Lens character | Camera Capture (FOV° + anamorphic or spherical + aperture) |
+| Skin / micro-realism | Capture Realism + Subject Lock state descriptors |
+| Acting | Subject Lock state + Movement muscle-level descriptors |
+| Physics realism | Capture Realism + Movement environmental layer |
+| Composition | Frame Map |
+| Continuity | Cross-Frame Rules + Subject Lock lock-down lines |
+| Wardrobe state | Subject Lock state-change descriptors (damp, dirty, torn — the reference carries the wardrobe itself) |
+| Format / grain / fps | Camera Capture (the technical suffix) |
+
+The prompt opens on **Scene & Mood** and **Frame Map**. Nothing style-related opens the prompt.
+
+**Project palette hook (optional).** When `ai-film-director` (at Step 0.5) has locked a project-level hex palette with the producer, that palette does not get appended as a bare list anywhere — a bare palette line is exactly what DISTRIBUTED STYLE forbids. Instead the colors get distributed to their home blocks like every other style aspect: each swatch attaches to a specific fabric, surface, or light source in **World Plate**, and the grade description in **Camera Capture** names the same palette by role (shadow, midtone, highlight, accent) rather than by hex list. The point is one color signature holding across every shot in the project — so the same 4–6 swatches recur project-wide, distributed differently per scene depending on what's actually in frame, never repeated as a floating list.
+
+Worked example, project palette `#1a2832` (deep teal shadow), `#4a5b6c` (cool steel midtone), `#d8c8a0` (warm dusty highlight), `#e89a5e` (sunset accent):
+
+> World Plate: *"…the alley walls hold a deep teal shadow in the recessed brickwork, the wet pavement carrying a cool steel-blue midtone under the one working streetlamp, that lamp itself throwing a warm dusty-gold highlight across the puddle directly beneath it…"*
+> Camera Capture: *"…color-negative grade built on the same signature — teal shadow, steel midtone, dusty-gold highlight, a sunset-amber accent held in the rim light — held consistent with the rest of the project…"*
+
+If no palette was locked at Step 0.5, skip this entirely — the cinema mode's default grade carries the look.
+
+---
+
+## FOV DEGREE TABLE (NEW IN 3.0 — LENS ANCHOR)
+
+Seedance latches onto **FOV in degrees** as a snap value — the model treats every degree number as a discrete anchor. Millimeters read as suggestion; degrees read as instruction. Multishot sequences that only name mm drift lens character between beats. Degrees hold.
+
+Write the FOV degree in the prompt body. Millimeters go in parentheses as a reader aid only. Pick from the anchor steps below. Never write a non-anchor value — 23° is not on the ladder, so use 18° or 29° instead.
+
+| FOV | mm equiv | Feel | Use for |
+|---|---|---|---|
+| 180° | fisheye | spherical bulge | POV, dream-state, hallucination |
+| 107° | 14–16mm | architectural ultra-wide | vast interior scale, epic establishing |
+| 84° | 20–24mm | wide | full-body group blocking, environmental establish |
+| 63° | 28–35mm | reportage wide | observational, walking-alongside, doc feel |
+| 47° | 40–50mm | eye-level neutral | universal medium, dialogue two-shot, waist-up |
+| 29° | 75–85mm | portrait compression | isolated bust, tight dialogue coverage |
+| 18° | 100–135mm | portrait tight | identity-hold close-up, held emotional beat |
+| 12° | 180–200mm | tele detail | hand insert, object close, jewelry, texture |
+| 8° | 300–400mm | extreme long-lens | anchored-far observation, sports broadcast, watchtower feel |
+
+**Write it in the prompt as:** `47° (50mm) eye-level neutral`, `29° (75mm) portrait compression`, `18° (100mm) portrait tight`. Never mm alone. Never an off-ladder degree.
+
+**Multishot at extreme FOV** (8° or 107°): FOV declared per segment plus a "no drift mid-segment" clause. See SPECIAL PROTOCOLS.
+
+**Camera block position.** The Camera Capture line lives at the bottom of the prompt — 3rd position from the end (World Plate → Sound Bed → Capture Realism → Camera Capture). Bottom position holds the FOV lock. At the top of the prompt, FOV fights identity data; buried mid-body, it fades into the surrounding text.
+
+---
+
+## CUTS & TIMING PRECISION SCALE
+
+Choose the tightest level of control the shot actually requires. Four registers, most-to-least precise:
+
+- **Oner** — one continuous take. Write: *"one uninterrupted shot, no internal cuts, camera never breaks the take."*
+- **Sequential cuts (untimed)** — beats matter, exact seconds don't. Label them `CUT 1 … CUT 2 … CUT 3` in Movement. Useful for concept-first editorial.
+- **Timed multishot** — beats land on specific clock positions. Every cut declared with its second value, `HARD CUT` written explicitly.
+- **Freestyle b-roll** — the camera and editor get to explore. Rare — only when the user asks for it out loud.
+
+Whenever you specify cuts (either sequential or timed), close the door on unintended edits with: *"the camera does not add any additional cuts, edits happen only at the marks written above."*
+
+**Timecoded format** (use only for timed multishot):
+```
+0.0s → 1.2s — [beat one description]
+1.2s — HARD CUT
+1.2s → 3.5s — [beat two description]
+```
+
+**Sequential format** (use for untimed cuts):
+```
+CUT 1 — [beat one description]
+CUT 2 — [beat two description]
+CUT 3 — [beat three description]
+```
+
+**Cut vocabulary Seedance recognizes:** `HARD CUT`, `SMASH CUT`, `MATCH CUT`, `INSERT CUT`, `REVERSE CUT`, `WHIP CUT`. Dissolves and crossfades only if the user explicitly names one.
+
+**Continuity across a cut** — every internal edit holds: same subject set, same left/right geometry, same eyeline direction, same light temperature and direction, same wardrobe state, same prop states (drink half-full, jacket on, mic in right hand). State any of these that a scene puts stress on.
+
+**Whip pan timing** — a whip needs at least 0.8 seconds of motion to render as a blur; anything shorter renders as a hard cut:
+```
+0.3s — Subject A framed, held
+0.8s — WHIP begins, motion blur across the pan
+1.4s — Subject B framed, held
+```
+
+**Speed changes.** When mixing real-time and slow-motion beats in one prompt, put a hard cut at every speed change. Never blend speed inside a single continuous shot — one speed per beat, cut cleanly at the transition.
 
 ---
 
 ## MODE-SELECT TABLE
 
-| Mode | Use when scene is... | Body | Lens | Movement | Filter | Grade |
+| Mode | Use when | Capture | Lens character | Movement | Diffusion | Grade |
 |---|---|---|---|---|---|---|
-| **M1 — Narrative** | Real-world dramatic scene — streets, kitchens, cars, bars, interiors, exterior locations. Anywhere "lived in." | Alexa 35 | Panavision Ultra Vintage anamorphic 40/55/75/100mm T2.3 | Handheld, slight breath, occasional slow dolly | Tiffen Black Pro-Mist 1/4 | Kodak 250D, 800 ASA, teal-amber split |
-| **M2 — Studio / Editorial** | White void, clean studio, hyperpop saturated set, fashion film, editorial portrait, performance-on-set | Alexa Mini LF | Cooke S4/i spherical 32/50/75/100mm T2 | Locked + optional 4–6" slow push | Tiffen Black Pro-Mist 1/2 + Glimmerglass on chrome/rhinestone | Saturated editorial, pushed magentas or pastels, warm-retained blacks, 400 ASA |
-| **M3 — Action / Combat** | Combat, chase, stunts, war, mech battles, alien encounters, debris, smoke, dust | Alexa 35 | Panavision Ultra Vintage anamorphic 40/55/75/100mm T2.3 | Handheld + shaky **throughout**, no stabilized shots | Tiffen Black Pro-Mist 1/4 | Kodak 250D, 800 ASA, daylight overcast or scene-appropriate palette, dusty haze |
-| **M4 — Performance / Concert** | Stadium, arena, stage, jumbotron, lightstick crowd, festival pit | Alexa 35 | Panavision Ultra Vintage anamorphic 40/55/75/100mm T2.3 | Mixed handheld pit-photographer + shaky operator + orbital, hard cuts | Tiffen Black Pro-Mist 1/4 | Kodak 250D fine grain, desaturated cool tones with warm bloom, stage-lighting color cast |
-| **M5 — Atmospheric / Empty** | Abandoned environments, no-humans plates, landscapes, weather pieces, mood/world establishing shots | Alexa Mini LF | Panavision Ultra Vintage anamorphic 35→85mm push range T2.3 | Locked-off or extremely slow push-in / pull-back | Tiffen Black Pro-Mist 1/4 | Kodak 250D, 400 ASA, palette-driven (specify hex values per scene) |
+| **M1 Narrative** | Real-world dramatic — streets, kitchens, cars, bars, interiors, exteriors. Anywhere lived-in. | Wide-latitude cinema | Vintage 2x anamorphic, wide aperture — oval bokeh, soft edge falloff | Handheld with operator breath | Light diffusion bloom | Color-negative daylight film, fine 35mm grain, teal-amber |
+| **M2 Studio** | White void, clean studio, hyperpop saturated set, fashion film, editorial portrait, performance-on-set | Wide-latitude cinema | Clean spherical, wide aperture — natural round bokeh, even sharpness | Locked tripod with optional slow push | Mild diffusion; intentional highlight bloom on chrome/rhinestone | Saturated editorial, warm-retained blacks, fine grain |
+| **M3 Action** | Combat, chase, stunts, war, mech battles, alien encounters, debris, smoke, dust | Wide-latitude cinema | Vintage 2x anamorphic, wide aperture — oval bokeh | Handheld and shaky throughout, no stabilized shots | Light diffusion bloom | Color-negative film, heavier low-light grain, palette per scene, dusty haze |
+| **M4 Performance** | Stadium, arena, stage, jumbotron, lightstick crowd, festival pit | Wide-latitude cinema | Vintage 2x anamorphic, wide aperture — oval bokeh, horizontal streak flares | Mixed handheld pit-photographer and orbital, hard cuts | Light diffusion bloom | Color-negative film, fine grain, desaturated cool with warm bloom, stage color cast |
+| **M5 Atmospheric** | Abandoned environments, no-humans plates, landscapes, weather, mood establishing | Wide-latitude cinema | Vintage 2x anamorphic, wide aperture — oval bokeh, soft edge falloff | Locked-off or extremely slow push-in / pull-back | Light diffusion bloom | Color-negative film, fine grain, palette-driven (specify hex) |
 
 ---
 
-## MODE 1 — NARRATIVE (Real-World, Lived-In)
+## MODE CAMERA CAPTURE LINES
 
-**When to use:** Real-world dramatic scenes. Streets, apartments, kitchens, cars, bars, diners, locker rooms, exterior locations, anywhere someone could plausibly walk into and shoot.
-
-**Specs:**
-- Body: ARRI Alexa 35, ProRes 4444 XQ, LogC4
-- Lens: Panavision Ultra Vintage 2x anamorphic primes (40mm / 55mm / 75mm / 100mm at T2.3)
-- Movement: Handheld with natural breath and slight shake, occasional slow dolly
-- Filtration: Tiffen Black Pro-Mist 1/4 — softens highlights, gentle halation, keeps mids sharp
-- Grade: Kodak Vision3 250D film emulation, 800 ASA grain, halation on highlights
-- Palette: Teal-amber split — cool teal-blue push in shadows, warm amber in highlights, deep-but-not-crushed blacks, anamorphic falloff toward frame edges
-- Frame rate: 24fps, 180° shutter
-
-**Canonical drop-in block (paste at end of any Seedance prompt running M1):**
-
+**M1 — Narrative:**
 ```
-Shot on ARRI Alexa 35 in ProRes 4444 LogC4, Panavision Ultra Vintage 2x anamorphic [XX]mm at T2.3 with Tiffen Black Pro-Mist 1/4 filter, handheld with natural breath and slight shake, photoreal cinematic grit with oval bokeh and horizontal streak flares, warm anamorphic falloff toward frame edges, Kodak Vision3 250D film emulation grade with slight halation on highlights and 800 ASA grain structure, teal-amber color split with cool teal-blue shadows and warm amber highlights, organic lens breathing on focus racks, shallow depth of field, 24fps base shutter 180 degrees, total runtime roughly [XX] seconds.
+Camera Capture: wide-latitude cinema capture, [FOV°] ([mm]) vintage 2x anamorphic character at a wide aperture — oval bokeh, soft frame-edge falloff — light diffusion bloom softening highlights, handheld with natural operator breath, color-negative daylight film rendition with fine 35mm grain, teal-amber grade, shallow depth of field, 24fps 180° shutter, [X]s.
 ```
 
-Replace `[XX]` with the lens length (40mm wide, 55mm medium, 75mm tight, 100mm close-up) and the runtime.
+**M2 — Studio:**
+```
+Camera Capture: wide-latitude cinema capture, [FOV°] ([mm]) clean spherical character at a wide aperture — natural round bokeh, even sharpness — mild diffusion bloom, locked tripod with optional slow push-in, saturated editorial grade, fine grain, warm-retained blacks, 24fps 180° shutter, [X]s.
+```
+For rhinestone / chrome / surface-detail close-ups, append: `intentional highlight bloom on reflective surfaces, blooming the speculars on chrome and rhinestone.`
+
+**M3 — Action:**
+```
+Camera Capture: wide-latitude cinema capture, [FOV°] ([mm]) vintage 2x anamorphic character at a wide aperture — oval bokeh, soft edge falloff — light diffusion bloom softening highlights, handheld and shaky throughout with no stabilized shots, color-negative film rendition with heavier low-light grain, [palette descriptor] with dusty atmospheric haze, 24fps 180° shutter, [X]s.
+```
+For impact slow-motion append: `intercut 96fps high-speed slow-motion at the [moment] holding 180° shutter for natural motion blur.`
+
+**M4 — Performance:**
+```
+Camera Capture: wide-latitude cinema capture, [FOV°] ([mm]) vintage 2x anamorphic character at a wide aperture — oval bokeh, horizontal streak flares on stage lights — light diffusion bloom softening highlights, mixed handheld pit-photographer and orbital operator energy with hard cuts between angles, color-negative film rendition with fine grain, [stage-lighting color cast], heavy volumetric haze, real sweat sheen, 24fps 180° shutter, [X]s.
+```
+
+**M5 — Atmospheric:**
+```
+Camera Capture: wide-latitude cinema capture, [FOV°] ([mm]) vintage 2x anamorphic character at a wide aperture — oval bokeh, soft edge falloff — light diffusion bloom softening highlights, locked-off or extremely slow push-in only, color-negative film rendition with fine grain, palette grade [hex values], atmospheric haze, weathered material detail, 24fps 180° shutter, [X]s. No humans, environment is the subject.
+```
+
+Replace `[palette descriptor]` (M3) with scene language — "daylight overcast," "golden hour warm," "blue-hour cool," "stormy desaturated." Replace `[stage-lighting color cast]` (M4) with scene-specific — "magenta-red from LED cube above," "amber and ultraviolet wash from side rigs." Replace `[hex values]` (M5) with actual codes.
 
 ---
 
-## MODE 2 — STUDIO / EDITORIAL (Crafted, Not Photographed)
+## CANONICAL BLOCKS — REFERENCE
 
-**When to use:** White void, clean studio sets, editorial portraits, hyperpop saturated worlds, fashion film, performance-on-set, any scene that is *crafted* rather than *photographed.*
+### Frame Map
+Anchors every subject in screen space before motion enters. Treat the frame as 2D screen space: horizontal (left/center/right third or x%), vertical (upper/center/lower third or y%), depth (foreground/midground/background), frame occupancy (CU/MS/WS or % of frame height), negative space.
 
-**Specs:**
-- Body: ARRI Alexa Mini LF, ProRes 4444 XQ, LogC4
-- Lens: Cooke S4/i spherical primes (32mm / 50mm / 75mm / 100mm at T2)
-  - 32mm — full-body wide on the void / group framing
-  - 50mm — medium portrait
-  - 75mm — tight editorial face cuts
-  - 100mm — extreme close-ups (lips, eyes, jewelry, fabric)
-- Movement: Locked-off tripod with optional 4-to-6 inch slow push-in
-- Filtration: Tiffen Black Pro-Mist 1/2 + Glimmerglass on rhinestone or chrome cuts
-- Grade: Saturated editorial — pushed magentas or pastels per scene, warm-retained blacks (not crushed), Cooke skin-tone warmth, 400 ASA fine grain
-- Frame rate: 24fps, 180° shutter
+Skip x/y % for clear classical compositions (centered single, OTS, profile two-shot). Percentages earn their place when composition is asymmetric or drift would break the shot.
 
-**Canonical drop-in block (paste at end of any Seedance prompt running M2):**
+Multi-shot: name Shot 1 framing, Shot 2 framing inline.
 
+### Subject Lock
+One discrete block per subject. Never jam multiple into one paragraph. Pin: identity tag, body orientation, pose, state (described by what body/face physically do), expression (lips/eyes/brow/jaw register), gaze direction, contact points (feet on which surface, hand on which object), state-changes reference can't carry (damp, dirty, torn), lock-down line ("face, hair, wardrobe, and silhouette identical throughout").
+
+### Cross-Frame Rules
+Multi-subject shots. Standard language: *"@tag1 and @tag2 never swap positions, never cross center, never change depth. Distance, screen sides, eyelines, costumes, and silhouettes stay consistent across the full runtime."*
+
+When subjects must cross: state the crossing explicitly with timing.
+
+### Movement
+Four layers, named in this order in the flowing paragraph:
+1. **Character motion** — physical actions across runtime, per-beat timestamps, speeds in km/h
+2. **Micro-motion** — breath, hair, fabric, jewelry
+3. **Environmental motion** — rain, smoke, dust, traffic, wind, particles (% density, meter depth)
+4. **Camera motion** — only if not covered in Camera Capture; usually omitted here
+
+Never tangle the layers. Each named explicitly, even when the layer is "nothing else moves." Saying nothing moves is a directive; absence is not.
+
+### Last Frame
+Exact composition at end of runtime. Where each subject sits at close, final pose/state/gaze, what's in focus, negative space, visual punctuation. Always closes with the on-screen text suppression line (unless in-frame text explicitly requested):
+
+*"No on-screen text, no captions, no signage typography, no rendered text in the frame."*
+
+### World Plate
+Location, time of day, weather, set dressing, atmospheric quality. Anchored to `@plate_tag` if a plate reference is attached. If no plate, describe in prose. Atmosphere in % density and meter visibility depth.
+
+### Sound Bed
+Diegetic only. Specific sounds: footsteps (specify surface), fabric movement, breath, body sounds, object sounds, environmental ambient, mech/sci-fi diegetic, crowd diegetic, stage diegetic, weather. Never: song names, lyrics, "music plays," score descriptors, genre cues.
+
+**Audio modes:**
+- **Mode 1 (default):** Diegetic with SFX and ambient. `Sound Bed: Diegetic only — [sounds], no music, no dialogue except what is physically spoken in frame.`
+- **Mode 2:** Silent capture (only if user explicitly says they're adding a track in post AND wants no in-camera audio). `Sound Bed: NONE — fully silent capture. Audio will be added separately in post.`
+
+### Capture Realism (LOCKED — the real-footage engine)
+The block that makes the shot read as cinema capture instead of AI video. Names the *physics* — the Camera Capture line names the *gear*. Sits second-to-last, immediately before Camera Capture. Ships on every prompt unless user explicitly asks for glossy/clean/commercial register.
+
+**Four mechanics, all tuned per scene:**
+
+**1. Depth via suspended atmosphere between planes** (default-on in M1/M3/M4/M5, and M2 when depth reads). Atmosphere — haze, mist, air density, particulate — suspended in the air *between* camera, subject, and background. Distant planes render softer, desaturated, lower-contrast than foreground. Tie to the actual planes in this shot. Scale thin/light/heavy per scene.
+
+**2. Moisture without shine** (only if wet/humid/sweaty scene). Surfaces damp, not beaded; wet but not glossy. Muted, saturating moisture, no specular hotspot. Damp matte hair, slight moisture on skin holding matte, wet ground with muted reflection. Skip entirely for bone-dry scenes.
+
+**3. Per-zone specular kill on skin + the flattering ceiling** (skip if no humans). Zero shine on forehead, nose bridge, cheekbones, temples, chin, collarbones. Paired with biology cues: real peach fuzz at jaw and hairline, soft pore texture, subsurface scattering, warmth preserved. **The flattering ceiling is locked** — texture fine, soft, even. Never harsh, severe, unflattering. No acne, no blemishes, no prominent spots, no scarring, no cratered pores, no brutal clinical macro. Realism never makes a face look ugly. Matte carries anti-plastic; fine-and-even carries flattering; tension resolves toward flattering.
+
+**4. Contrast curve stated three ways.** (a) tonal curve — shadows lifted gently, highlights rolled off softly, nothing clipping/crushing. (b) specular removal — all speculars surgically removed from skin, hair, fabric, surfaces, every pixel matte and diffuse. (c) grade — low-contrast, slightly desaturated, warmth preserved. Three statements is what holds it.
+
+**Canonical Capture Realism block (tune every bracket to scene):**
 ```
-Shot on ARRI Alexa Mini LF in ProRes 4444 LogC4, Cooke S4/i spherical prime [XX]mm at T2 with Tiffen Black Pro-Mist 1/2 filter, locked-off tripod with optional 4-to-6 inch slow push-in, photoreal editorial fashion film aesthetic with gentle halation bloom on highlights and soft warm falloff in the Cooke signature, fine 400 ASA film grain structure retaining warmth in the shadows, highlights allowed to bloom slightly around fabric and chrome surfaces, saturated editorial grade with warm-retained blacks not crushed to pure black, slight skin tone warmth from the Cooke color rendition, 24fps base shutter 180 degrees, total runtime roughly [XX] seconds. Not CGI, not plastic, shot-on-film analog aesthetic with real-world lens character.
+Capture Realism: [Foreground subject] sits inside real depth — [thin/light/heavy] atmosphere suspended in the air between camera, subject, and [the far background element], the background rendered softer, desaturated, and lower-contrast than the foreground so the figure sits within the air rather than pasted on a flat plane. [IF WET: Slight moisture has settled on every surface — damp matte hair, slight moisture on skin holding fully matte with no beading and no wet sheen, [wet ground with muted reflection / damp matte fabric], moisture that mutes and deepens without a single specular hotspot.] Skin reads true cinematic matte — zero shine on forehead, nose bridge, cheekbones, temples, chin, and collarbones, real peach fuzz catching light at the jaw and hairline, real soft fine even pore texture, light absorbed like true subsurface scattering, warmth preserved and natural, slightly desaturated but never pale or washed-out or cool-shifted, never plastic, never doll-skin, never AI-rendered, and never harsh — no acne, no blemishes, no enlarged or rough pores, fine flattering texture that keeps the face looking good. Low-contrast curve — shadows lifted gently holding texture, highlights rolled off softly never clipping to white, nothing crushed to black. All specular highlights surgically removed from skin, hair, fabric, and surrounding surfaces, every pixel reading matte and diffuse. Slightly desaturated grade with warmth preserved.
 ```
 
-Replace `[XX]` with the lens length and the runtime. For rhinestone, chrome, or surface-detail close-ups, append: `Glimmerglass diffusion added to the front element to bloom highlights on reflective surfaces.`
+**Tuning:** dry scenes delete the `[IF WET: ...]` sentence entirely. No humans (M5 pure environment) drops the skin sentence; keep atmosphere and contrast curve; apply matte-not-glossy to environmental surfaces (wet concrete, metal, glass). Studio M2 editorial gloss: reduce or skip — it's the one mode where controlled specular is intentional. Atmosphere density scales — "thin" for clear interior, "light haze" for most exteriors, "heavy suspended mist" for moody pre-dawn or destroyed-city plate. Never overlaps with Camera Capture — no gear, grade hex, frame rate, or runtime here.
+
+### Camera Capture
+Single closing line — body, lens (FOV° + mm), filter, movement, stock, grade, frame rate, runtime. Only camera/grade/film stock language in the whole prompt.
+
+**Default camera energy is handheld** with breath, drift, organic operator movement — even in editorial or observational moments. Lived-in operator presence is part of the cinema register.
+
+**Locked-off tripod is OPT-IN ONLY** — only when user explicitly requests "locked off," "tripod," "no camera movement," "static," "still camera," or names a shot type requiring it (surveillance plate, formal portrait studio, security cam aesthetic).
 
 ---
 
-## MODE 3 — ACTION / COMBAT (Documentary-Sci-Fi)
+## LIP-SYNC HOOK (music-video shots only)
 
-**When to use:** Combat, chase, stunts, war, mech battles, alien encounters, fight choreography, any high-physicality scene with debris, smoke, dust, or destruction.
+One carve-out for music-video shots where a character is on-camera mouthing a lyric to a track. Three concrete mechanics, nothing more — this is not a general sync grammar.
 
-**Specs:**
-- Body: ARRI Alexa 35, ProRes 4444 XQ, LogC4
-- Lens: Panavision Ultra Vintage 2x anamorphic primes (40mm / 55mm / 75mm / 100mm at T2.3)
-- Movement: Handheld and shaky **throughout** with constant operator micro-jitter, reactive movement, chaotic shake. Often orbital around figures. **No stabilized, locked-off, or dolly-smooth shots anywhere in the sequence.**
-- Filtration: Tiffen Black Pro-Mist 1/4
-- Grade: Kodak Vision3 250D, 800 ASA grain, gritty documentary-meets-sci-fi war film aesthetic, palette per scene (default daylight overcast for grounded combat — adjust for night/golden hour/storm/etc. as the scene demands)
-- Frame rate: 24fps, 180° shutter (intercut 96fps high-speed slow-motion frames at impact moments if requested)
+**The lyric is character action, not audio.** It lands in **Movement**, in the character-motion layer, as mouth motion the subject performs — same layer as any other physical action, timestamped like the rest of the beat. The facial state that carries it (jaw, lips, eyes, the half-smile or intensity underneath) is pinned in that subject's **Subject Lock**, so the expression register is locked before the mouth motion plays out in Movement. **Sound Bed stays diegetic-only** — it never names the song, never describes music, never carries the lyric. The diegetic-audio rule is not suspended for music-video shots; the lyric is picture, not sound. Music is layered onto the render in post.
 
-**Canonical drop-in block (paste at end of any Seedance prompt running M3):**
-
-```
-Shot on ARRI Alexa 35 in ProRes 4444 LogC4, Panavision Ultra Vintage 2x anamorphic [XX]mm at T2.3 with Tiffen Black Pro-Mist 1/4 filter, all camera work is handheld and shaky throughout with constant operator micro-jitter, reactive movement, and chaotic shake, no stabilized or locked-off or dolly-smooth shots anywhere, gritty documentary-meets-sci-fi war film aesthetic with no stylization and everything grounded in physical realism, Kodak Vision3 250D film emulation with 800 ASA grain structure, [palette descriptor] with dusty atmospheric haze, slight halation on highlights, 24fps base shutter 180 degrees, total runtime roughly [XX] seconds.
-```
-
-Replace `[XX]` with the lens length and the runtime, and `[palette descriptor]` with the scene-appropriate language (e.g., "daylight overcast palette," "golden hour warm palette," "blue-hour cool palette," "stormy desaturated palette").
-
----
-
-## MODE 4 — PERFORMANCE / CONCERT (Pit-Photographer Documentary)
-
-**When to use:** Stadium and arena performance shots, festival pits, concert footage, jumbotron-and-lightstick worlds, anywhere a performer is on stage with a crowd and stage lighting.
-
-**Specs:**
-- Body: ARRI Alexa 35, ProRes 4444 XQ, LogC4
-- Lens: Panavision Ultra Vintage 2x anamorphic primes (40mm / 55mm / 75mm / 100mm at T2.3)
-- Movement: Mixed handheld pit-photographer and shaky operator energy — rapid handhelds in the pit looking up, low-angle shaky handhelds on stage, orbital handheld around figures, reactive pacing matching crowd energy. Hard cuts between angles. No stabilized shots.
-- Filtration: Tiffen Black Pro-Mist 1/4 — gentle bloom on stage lights and laser beams
-- Grade: Slightly desaturated cool tones with warm highlight bloom, deep blacks holding shadow detail, controlled highlights, color cast from the stage lighting and any LED screen above
-- Texture: Heavy volumetric haze, dust suspended in every beam, real sweat sheen on skin, real fabric darkening at chest and back from exertion, real damp hair, real metallic reflection on in-ear monitor cables and stick microphones, fine film grain emulation overlaid throughout
-- Frame rate: 24fps, 180° shutter
-
-**Canonical drop-in block (paste at end of any Seedance prompt running M4):**
-
-```
-Shot on ARRI Alexa 35 in ProRes 4444 LogC4, Panavision Ultra Vintage 2x anamorphic [XX]mm at T2.3 with Tiffen Black Pro-Mist 1/4 filter, mixed handheld pit-photographer energy with rapid handhelds and shaky low-angle operator work and orbital handheld passes around the performers, hard cuts between angles, no stabilized or locked-off shots, photoreal concert documentary aesthetic, Kodak Vision3 250D film emulation with fine grain structure overlaid throughout, slightly desaturated cool tones with warm highlight bloom and deep blacks holding shadow detail, [stage-lighting color cast descriptor], heavy volumetric haze with dust suspended in every beam, real sweat sheen on skin and real fabric darkening from exertion, gentle halation on light sources, 24fps base shutter 180 degrees, total runtime roughly [XX] seconds.
-```
-
-Replace `[XX]` with the lens length and the runtime, and `[stage-lighting color cast descriptor]` with the scene-appropriate language (e.g., "magenta-red color cast from the LED cube above," "amber and ultraviolet wash from side rigs," "cyan and white strobe punching through warm tungsten").
-
----
-
-## MODE 5 — ATMOSPHERIC / EMPTY (Environment & Mood)
-
-**When to use:** Abandoned cityscapes, no-humans environment plates, landscapes, weather pieces, slow-burn mood shots, world-establishing footage where the environment is the subject.
-
-**Specs:**
-- Body: ARRI Alexa Mini LF, ProRes 4444 XQ, LogC4
-- Lens: Panavision Ultra Vintage 2x anamorphic with 35→85mm push range at T2.3
-- Movement: Locked-off or extremely slow push-in / pull-back / drift; no handheld
-- Filtration: Tiffen Black Pro-Mist 1/4
-- Grade: Kodak Vision3 250D, 400 ASA, palette-driven — specify hex values per scene for the dominant color story
-- Texture: Dust particles in air, atmospheric haze, real material weathering (oxidized metal, dust-covered glass, cracked paint, rubber degradation, dirt accumulation, moisture stains), strong negative space
-- Frame rate: 24fps, 180° shutter
-
-**Use this mode also for:** "no humans," "abandoned," "empty," "ghost city," "deserted," "weather plate," "establishing wide" requests.
-
-**Canonical drop-in block (paste at end of any Seedance prompt running M5):**
-
-```
-Shot on ARRI Alexa Mini LF in ProRes 4444 LogC4, Panavision Ultra Vintage 2x anamorphic [XX]mm at T2.3 with Tiffen Black Pro-Mist 1/4 filter, locked-off or extremely slow push-in motion only, no handheld energy, photoreal atmospheric environment plate aesthetic, Kodak Vision3 250D film emulation with fine 400 ASA grain structure, palette-driven grade with [palette descriptor] and hex values [list 4-8 hex values from the user's palette], strong negative space, deep depth of field, light atmospheric haze with dust particles suspended in air, weathered material detail with oxidized metal and dust-covered glass and cracked paint and moisture stains, slight anamorphic flares on any directional light sources, 24fps base shutter 180 degrees, total runtime roughly [XX] seconds. No humans, no silhouettes, no living beings — the environment is the subject.
-```
-
-Replace `[XX]` with the lens length and the runtime, `[palette descriptor]` with words ("cold greys, steel blues, muted greens, warm rust accents"), and `[list of hex values]` with actual color codes for the scene (e.g., `#5f6468, #eaebee, #181819, #6f757a`).
-
----
-
-## DIEGETIC AUDIO RULE (UNIVERSAL — APPLIES TO EVERY MODE)
-
-Seedance generates audio natively. The audio line in your prompt should describe **only what the scene physically produces** — sounds that exist within the world of the frame. Never reference music, lyrics, song names, soundtrack cues, or score. If the user wants music in the final cut, they upload the track as a separate audio reference inside Higgsfield.
-
-**Allowed in the audio line:**
-- Footsteps (specify surface — wet pavement, gravel, polished floor, wood)
-- Fabric movement (rustle, swish, whip on motion)
-- Breath and breathing (steady, ragged, held, sharp inhale)
-- Body sounds (hand on skin, slap, grip on metal, jewelry chime, hair movement)
-- Object sounds (door, glass, paper, ceramic, metal, electronics, weapon mechanisms)
-- Environmental ambient (room tone, wind, rain, traffic hum, distant horns, subway rumble, bird call, water, fire crackle)
-- Mech / sci-fi diegetic (servos whining, weapon charging hum, pulse fire impact, alien screech, debris fall)
-- Crowd diegetic (cheering, screaming, gasps, light stick taps, phone notifications, footsteps in unison)
-- Stage diegetic (laser strobe hum, microphone handling noise, in-ear monitor cable rustle, stage floor creak under footsteps, haze machine hiss)
-- Weather and atmosphere (rain on lens, wind through structures, distant thunder, snowfall hush)
-
-**Never in the audio line:**
-- Song names, artist names, album names
-- Lyrics, sung vocals tied to a track, phone-filtered vocals
-- "Music plays," "soundtrack swells," "song builds"
-- Score descriptors ("orchestral," "synth pad," "dramatic strings")
-- Specific genre cues ("hip hop beat drops," "rock guitar")
-
-**Audio line template (drop into Static Description):**
-
-```
-Audio: diegetic only — [list 4-8 specific sounds from the scene with adjectives], no music, no dialogue except what is physically spoken in frame.
-```
-
-Example: `Audio: diegetic only — boots on wet pavement, fabric whip on movement, sharp inhale, distant traffic hum with layered horns, faint subway rumble below grade, rain hiss against the lens, wind cutting between buildings, no music, no dialogue except what is physically spoken in frame.`
-
----
-
-## LIP-SYNC HOOK (music video shots only — Joey's pattern)
-
-For music-video shots where a character is on-camera mouthing a lyric to a Suno track, there's one carve-out from the diegetic audio rule. Source: Joey's K-Pop Notion breakdown — three concrete mechanics, nothing more.
-
-**The lyric is character action, not audio.** It goes into the **Dynamic Description** (what the character physically does), not the Audio line. The Audio line still says diegetic-only and never names the song or describes music. The lyric appears as mouth motion the character performs.
-
-**Joey's pattern, verbatim from the K-Pop stadium shot example:**
+**Canonical pattern, verbatim:**
 
 > *"lips visibly mouthing the words '[exact lyric]' with exaggerated clarity"*
 
-Optional tail he sometimes adds: *"as if teaching the crowd the hook"* — context-specific (stadium / performance register), use only when it fits the cinema mode and scene.
+Optional tail, context-specific to a stadium/performance register — use only when the scene calls for it: *"as if teaching the crowd the hook."*
 
-**How to use the hook**
+**How to use it.** When the caller (typically `ai-film-director` at Step 5.0.5) flags a shot as a music-video sync shot and supplies the exact lyric, drop the canonical pattern into the character-motion layer of Movement at the beat where the mouth motion occurs. Example, mid-beat in a Movement paragraph:
 
-When the caller (typically `ai-film-director` at Step 5.0.5) flags a shot as a music-video sync shot and supplies the exact lyric, insert Joey's pattern verbatim into the Dynamic Description at the moment in the shot where the mouth motion occurs. Example, dropped into a mid-shot beat:
+> *"…@sol_ref holds the single microphone out steady at arm's length in her right hand, lips visibly mouthing the words 'we got, we got, we got control' with exaggerated clarity, a playful half-smile pulling at the corner of her mouth, the crowd's arms rising in the midground behind her…"*
 
-> *"…hard cut to a tight close-up from the crowd POV looking up at her — she holds the single microphone out steady at arm's length in her right hand, lips visibly mouthing the words 'we got, we got, we got control' with exaggerated clarity, a playful half-smile pulling at the corner of her mouth…"*
+**The audio-side mechanic is the orchestrator's job, not this skill's.** The producer attaches a short slice of the track containing this exact lyric to the host platform's audio reference slot (Higgsfield "elements list" / ArtCraft "Audio Ref"). This skill doesn't write that step — it's covered in `ai-film-director` Step 6.1 (Phase 6) and Step 5.3. This skill's only job is the in-prompt Movement pattern above.
 
-**The audio-side mechanic (orchestrator's job, not this skill's):**
-
-The producer attaches a ~12s slice of the Suno track containing this exact lyric to the host's audio reference slot (Higgsfield "elements list" / ArtCraft "Audio Ref"). This skill does not write that step — it's covered in `ai-film-director` Phase 6.1 and Step 5.3. This skill's only job is the in-prompt pattern above.
-
-**Don't invent additional sync mechanics.** Joey's full coverage in the Notion doc is the 12s slicing + the audio-ref upload + this Dynamic-Description pattern. Nothing else. No bar-alignment grammar, no tempo cues, no per-syllable timing — none of that is in his recipe. If a caller asks for sync mechanics beyond these three, refuse and explain that the source doesn't cover it.
+**Don't invent additional sync mechanics.** The recipe is exactly three pieces: the slice-and-upload step (orchestrator's job), the audio-ref attachment (orchestrator's job), and this Movement pattern (this skill's job). No bar-alignment grammar, no tempo cues, no per-syllable timing. If a caller asks for sync mechanics beyond these three, refuse and explain the source doesn't cover it.
 
 ---
 
-## RUNTIME & PER-SHOT TIMING
+## OPTICAL TECHNIQUES (NEW IN 3.0)
 
-**Total runtime:** every Seedance prompt this skill outputs must state the total runtime explicitly inside the canonical camera/spec block at the end (e.g., "total runtime roughly fifteen seconds"). The runtime is also surfaced in the title above the code block (e.g., "Seedance prompt — 15s") and in the pre-prompt confirmation summary. Three places, same number.
+Named lens-and-camera patterns that produce specific recognizable looks. Use them by name-plus-application when the shot calls for one.
 
-**Always ask runtime — never default.** If the user hasn't specified runtime, ask in the pre-prompt confirmation step. Do not assume 5s, 10s, or 15s as defaults.
+**Voyeur / long-lens observation** — the "someone is watching this from a distance" register. Three ingredients required simultaneously:
+1. A foreground obstruction covering 20–30% of the frame — a wall edge, a pillar, a branch, a curtain, an arch, a leaf cluster — thrown out of focus
+2. Suspended atmosphere between the camera and the subject — haze, dust, humidity, heat waver — stated in % density
+3. Extreme long lens at 8° or 12° with the operator positioned far from the subject
+The obstruction shape can change between shots in a sequence; the vantage stays anchored — never zoom-in on a voyeur shot.
 
-**Per-shot timing for multi-cut sequences:** when a single Seedance prompt contains more than one shot stitched with hard cuts, label each shot inline in the Dynamic Description with its time range. Example:
+**Broadcast press-box** — the televised-live-sport read: `8° (300mm) tele lens, operator handheld with a small 1–2cm hunting tremor, hunting for the action from a fixed distant vantage.`
 
-> Dynamic Description: Shot 1 (0–3s): the woman in the cropped white tank steps off the curb onto wet pavement, the camera tracking her at chest level with a slight handheld breath. Hard cut to Shot 2 (3–8s): tight close-up on her hands tucked into her front pockets, fabric grain visible, the streetlight casting an amber rim along her knuckles. Hard cut to Shot 3 (8–15s): pull back to a wide low-angle as she crosses the empty intersection, taxi tail lights smearing through the frame in soft focus...
+**Foreground-loaded wide (macro-in-a-wide)** — small object made huge, background pushed back into deep space: `84° (24mm) wide, low-angle inches from the object, camera almost touching it.` Great for hero-shot props, hands, hardware.
 
-The timing in the inline labels must add up to the total runtime stated in the spec block and the title.
+**Wide portrait** — a close face rendered wide so the room stays legible around them: `63°–84° (28–24mm) wide FOV on a centered face at a normal working distance.` The face stays anchor; the world remains in-frame without going soft.
+
+**Compressed atmosphere column** — the long lens's ability to stack air on itself: at 8°–12°, name the suspended particulate as a compressed column between camera and subject. *"a thick vertical column of suspended dust visible between the operator and the figure,"* *"a wall of heat haze stacked in front of the subject."*
 
 ---
 
-## OUTPUT FORMAT
+## SPECIAL PROTOCOLS
 
-Every Seedance prompt this skill generates follows the same structure: a **single continuous paragraph** with three inline bolded labels — **Style & Mood**, **Dynamic Description**, **Static Description** — and the canonical camera block plus diegetic audio line at the end.
+**Extreme-FOV multishot stack (8°, 107° across multiple beats).** These lens ranges drift the fastest — the model loses the lens between beats after two or three cuts. Four locks required in combination, no substitutes:
+1. **Anchor reference** — one location or environment reference held across every beat
+2. **Opening lens declaration** — the FOV in degrees spoken at the top of every beat
+3. **Closing lens declaration** — the FOV in degrees repeated at the end of every beat
+4. **Color rendered by tying every hue to a surface, a light source, and a compositional purpose**, never as a bare list of color words
+Drop any one of these four and the sequence starts drifting on beat three.
 
-**Structure:**
-
-```
-Style & Mood: [genre register, emotional tone, visual references in 1-2 sentences — e.g., "Documentary-grit cinematic realism with a slow-burn observational register, the camera as a witness rather than a participant, references the patient framing of Roma and the kinetic immediacy of Children of Men."] [If a project-level hex palette is supplied by the caller, append it inline: "Color palette: ["#xxxxxx", "#xxxxxx", "#xxxxxx", "#xxxxxx"] — [short plain-English caption per swatch]."]
-
-Dynamic Description: [what happens across the duration of the shot — every action, gesture, camera move, focus rack, lighting change. For multi-shot sequences, label each shot inline with its time range ("Shot 1 (0–3s): ... hard cut to Shot 2 (3–7s): ..."). Use trigger words for cuts ("hard cut to...", "smash cut to...") if multiple shots are stitched. Describe physics, not commentary. One continuous flow.]
-
-Static Description: [everything that does not change across the shot — the locked frame elements: characters in full visual detail extracted from references (hair, makeup, wardrobe, jewelry, body markers, pose), environment in full visual detail (location, set dressing, lighting, atmosphere, palette), and any anchored props.]
-
-[Canonical camera block for the chosen mode, with [XX] lens length and runtime filled in.]
-
-[Diegetic audio line.]
-```
-
-**Color grade palette hook (optional).** When `ai-film-director` (at Step 0.5) locked a project-level hex palette with the producer, every Seedance prompt this skill outputs should append the palette inline at the end of the Style & Mood line in this exact format:
-
-> *"Color palette: ["#1a2832", "#4a5b6c", "#d8c8a0", "#e89a5e"] — deep teal shadow, cool steel midtone, warm dusty highlight, sunset accent."*
-
-Same 4–6 swatches across every shot in the project. Don't change palette per shot — the whole point is project-level color consistency. Per Higgsfield's Seedance 2.0 production guide, baking specific hex values into the Style & Mood line is what ties the project to one color signature. If no palette was locked at Step 0.5, skip this entirely — the cinema mode's default grade carries the look.
-
-The whole thing is one paragraph from start to finish. No line breaks inside it once delivered. No section dividers. No headers. The bolded inline labels are the only structure.
-
-**Delivery presentation:**
-
-```
-**Seedance prompt — [runtime, e.g., 15s] [, N shots if multi-cut] [, EN+ZH if bilingual]**
-```
-> [the full prompt code block]
-
-For bilingual (on request): two separate code blocks under the title, EN first, ZH second.
+**Pressure fracture / impactless breaks.** When cracks, breaks, or debris need to happen *without* an impact point (glass fracturing from thermal stress, a wall giving way under crowd density, ice splitting from cold):
+- Describe the origin as *edge stress* or *slow pressure*, never a point-of-strike
+- Move the fracture pattern from edge inward rather than radiating out from a center
+- Time the crack progression asymmetrically (0.3s at one edge, 0.6s spreading, 1.0s meeting midline)
+- For crowds: *"the crowd pushes forward as a mass under its own weight, no strike, no throw"*
 
 ---
 
 ## STACKING MODES (Multi-World Sequences)
 
-If a single Seedance sequence cuts between two worlds — for example, a music video that intercuts a white void (M2) with a kitchen (M1), or action footage (M3) intercut with performance footage (M4) — write each shot's camera block separately according to its mode. Don't blend the specs into one averaged grade. The cut between modes is the visual punch; collapsing them into one register kills the contrast.
+If a single Seedance sequence cuts between two worlds (M2 white void intercut with M1 kitchen, M3 action intercut with M4 performance): write each shot's Camera Capture specs inline in the closing line. Don't blend modes into one averaged grade. The cut between modes is the visual punch; collapsing kills the contrast.
 
-For multi-shot sequences in the same mode, you can compose one continuous prompt with hard-cut triggers in the Dynamic Description and a single shared camera block at the end (with per-shot timing inline in the action description).
-
----
-
-## LENS LENGTH GUIDE (across all modes)
-
-- **32mm / 35mm / 40mm:** Wide establishing, full-body, group framing, environmental context
-- **50mm / 55mm:** Medium portrait, two-shot, waist-up, dialogue framing
-- **75mm:** Tight editorial portrait, single-character isolation, performance close-up
-- **85mm / 100mm:** Extreme close-up — eyes, lips, jewelry, fabric texture, surface detail
-
-When in doubt, default to 55mm (M1 / M3 / M4) or 50mm (M2) for medium framing. M5 typically uses the wider end (35→55mm) for environmental reach.
+For multi-shot same-mode sequences, compose one prompt with hard-cut triggers in Movement and one Camera Capture line with per-shot lens differences inline.
 
 ---
 
-## FRAME RATE NOTES
+## RUNTIME & PER-SHOT TIMING
 
-All five modes default to **24fps with 180° shutter** for cinema-standard motion blur.
+Total runtime stated in two places: title line and closing Camera Capture line. Both must match.
 
-Slow-motion beats (impact, hair whip, fabric on a hit, water splash, weapon recoil): specify in the prompt, `intercut a 96fps high-speed slow-motion frame at the [moment], holding shutter at 180 degrees for natural motion blur even in slow motion.` Keep this inside the canonical block — don't change the base frame rate.
+**Always ask runtime — never default.**
 
----
+**Shot complexity guidance:**
+- **4–8 seconds** — one strong character action, single locked composition
+- **8–12 seconds** — one action plus reveal or hold, optional micro-shift
+- **12–15 seconds** — 2–3 simple beats with hard cuts inside the prompt
+- **Complex multi-action sequences** — split into separate prompts
 
-## UNIVERSAL PROMPT RULES (ALL MODES)
-
-These apply to every Seedance prompt this skill produces, no exceptions:
-
-1. **Pre-prompt confirmation on every new scene.** 5-line summary (Mode / Scene / Characters / Camera / Runtime), wait for green light, then deliver. Skip only on iterations of a prompt just delivered.
-2. **Title above every code block** stating the runtime (e.g., `**Seedance prompt — 15s**`). Multi-shot adds shot count. Bilingual adds language pairing.
-3. **Total runtime baked into the spec block at the end.** Always ask runtime, never default.
-4. **Per-shot timing inline in Dynamic Description** for any multi-cut sequence (Shot 1 (0–3s): ... hard cut to Shot 2 (3–7s): ...).
-5. **Single continuous paragraph** with inline Style & Mood / Dynamic Description / Static Description labels. EN by default, EN+ZH bilingual on request only.
-6. **No character names in prompt output.** Describe by hair color, wardrobe, identity markers extracted from reference images.
-7. **No real brand names in prompt output.** Generic visual descriptors only.
-8. **No `@image` tags or `<<<image_n>>>` placeholders.** Image attachment happens in the Higgsfield UI directly. The prompt is text-only.
-9. **No internal production context.** No "carried through the world," no "matching the previous scene," no "as established earlier." Every prompt is standalone and self-contained — all visual details re-stated fresh.
-10. **Pure visual description only.** No meta-commentary about why the shot is framed that way ("vlog moment," "lore reveal," "the contrast is the read"). No references to the medium ("this is a still frame," "what the photo looks like"). No emotional intent ("the contrast sells it"). Every word describes a visible thing in the frame.
-11. **Diegetic audio only** — no music, no lyrics, no song references in the audio line.
-12. **Energy over position.** Describe what bodies and forces are doing, not where they are placed. Physics over geometry.
-13. **Physics over captions.** Write the force, momentum, and consequence — not just the action verb. *"The mech's powerful, drilling arm swiftly thrusts forward... brutally impaling... with a sickening crunch"* beats *"mech punches monster."* The model renders motion better when the prompt describes the *impact*, not just the *event*. (Source: Higgsfield's Seedance 2.0 production guide.)
-14. **Minimal directional interference for genre work.** When a shot leans on a recognized genre (K-pop choreography, action-blockbuster combat, slasher-horror beat, fashion-editorial walk, etc.), trust the model's genre interpretation. One precise genre cue ("K-pop stage choreography") outperforms a frame-by-frame breakdown of every step. Over-specifying micro-movements when the genre word already does the work just confuses the render. (Source: Higgsfield's Seedance 2.0 production guide.)
-15. **Detail cut triggers.** Use "hard cut to," "smash cut to," "match cut on" to signal edits inside multi-shot prompts. Auto-edit on by default.
-16. **Camera spec per shot when modes stack.** If a sequence stacks modes, each shot gets its own camera block.
+Per-shot timing sums to total runtime stated in title and Camera Capture.
 
 ---
 
-## INVENTORY EXTRACTION CHECKLIST (run this silently before composing)
+## UNIVERSAL PROMPT RULES (LOCKED — ALL MODES)
 
-Before writing the final prompt, silently catalog every asset from the user's text and uploaded images:
+1. **Pre-prompt confirmation on every new scene.** Bulleted list, tags FIRST, runtime LAST. Skip only on iterations of a prompt just delivered.
+2. **Two-part delivery format:** (a) bolded English title with runtime, (b) English code block with labeled blocks and inline `@tag` references.
+3. **Every element tag mentioned in Pre-prompt Tags appears at least once inside the code block.**
+4. **Runtime baked into closing Camera Capture line.** Title runtime = Camera Capture runtime.
+5. **Per-shot timing inline in Movement** for any multi-cut sequence.
+6. **Discrete labeled blocks inside code block, in order:** Scene & Mood → Frame Map → Subject Lock(s) → Cross-Frame Rules → Movement → Last Frame → World Plate → Sound Bed → Capture Realism → Camera Capture.
+7. **One Subject Lock block per subject.** Never jammed into one paragraph.
+8. **One Camera Capture line at the bottom — never doubled.** Only camera/grade/film stock language in the whole prompt.
+9. **No character names in prompt output.** Refer by tag + visual description.
+10. **No platform/tool names in prompt output** ("Higgsfield," "Seedance," "Banana Pro," etc.).
+11. **No internal production context** ("carried through the world," "matching the previous scene").
+12. **Pure visual description only.** No meta-commentary. Every word describes a visible thing in the frame.
+13. **Diegetic audio only.**
+14. **Energy over position in Scene & Mood.** What bodies and forces are doing dramatically. Frame Map handles geometry.
+15. **Cut triggers:** "Hard cut to," "Smash cut to," "Match cut on."
+16. **Age-blind.** Never describe subjects by age. Avoid: *boy, girl, child, kid, young, teen, little, middle-aged, elderly, old.* Describe by role, hair, wardrobe, identity markers.
+17. **No on-screen text by default.** Last Frame closes with the suppression line unless user requests in-frame text.
+18. **Positive locks over negative prohibitions.** See POSITIVE PHRASING section.
+19. **One main idea per shot.** One dominant action, one main camera strategy, one lighting motivation. If more, split.
+20. **Trust the reference for wardrobe.** Subject Lock names orientation, pose, state, gaze, contact points, state-changes. Wardrobe details visible in the reference are NOT re-described.
+21. **Canonical reference always attached, never substituted by the plate.** Every named subject with a reference gets its own tag slot and Subject Lock, even when visible in the plate. Plate carries world; canonical carries identity.
+22. **No real brand names in prompt output.** Generic visual descriptors only — "black three-stripe athletic sneakers" not a brand name, "wide-angle action camera" not a product name. Internal chat with the user can reference brands by name; the prompt output stays brand-neutral to avoid moderation delays.
+23. **English only inside the code block.**
+
+---
+
+## PRE-DELIVERY PASS (silent QA — run before every delivery)
 
 - [ ] Character gate asked (if first prompt of session) and answer carried
-- [ ] Mode selected (M1 / M2 / M3 / M4 / M5) with rationale
-- [ ] Every character described by visual markers only (hair, makeup, wardrobe, jewelry, body markers, pose)
-- [ ] Every environment element (location, set dressing, lighting, atmosphere, palette)
-- [ ] Every prop or anchored object
-- [ ] Action / dynamic flow across the shot duration
-- [ ] Lens length chosen for the framing
-- [ ] Runtime confirmed with the user (never assumed)
-- [ ] Per-shot timing planned for multi-cut sequences
-- [ ] Diegetic audio sounds appropriate to the scene
-- [ ] No names, no brands, no internal context, no meta-commentary, no music
-- [ ] Pre-prompt confirmation summary delivered (unless skipping per the iteration rule)
+- [ ] Element tags named by user, listed in pre-prompt check, referenced inline in code block
+- [ ] Canonical reference attached for every named subject, even when subject appears in plate. Subject Lock for each canonical-tagged subject.
+- [ ] Mode selected with rationale
+- [ ] Frame Map — every subject pinned to screen position, depth layer, frame occupancy
+- [ ] Subject Lock per subject — identity / orientation / pose / state / gaze / contact points / state-changes / lock-down line. Wardrobe NOT re-described from reference.
+- [ ] Cross-Frame Rules if 2+ subjects — no swap, no center cross, no depth change, distance held, screen sides held
+- [ ] Movement — four layers named (character / micro / environmental / camera), per-beat timestamps where action demands, speeds in km/h, atmosphere in % / meters
+- [ ] Last Frame — exact closing composition, on-screen text suppression line
+- [ ] World Plate — location, time, weather, set dressing, anchored to plate tag if attached
+- [ ] Sound Bed — diegetic mode chosen, specific sounds, no music
+- [ ] Capture Realism — depth-via-atmosphere; moisture-without-shine only if wet; per-zone specular kill (dropped if no humans); contrast curve three ways
+- [ ] Camera Capture — single trimmed paragraph, FOV° (mm) + body / filter / movement / stock / grade / frame rate / runtime, no doubled camera spec
+- [ ] FOV picked from discrete step table (not "23°")
+- [ ] Runtime confirmed with user, title runtime = Camera Capture runtime, per-shot timing sums
+- [ ] Cuts precision picked (oner / sequential / timed / freestyle), stated correctly
+- [ ] Written the visible — no mood-word abstractions, all emotion via muscle movement, speeds in km/h, atmosphere in % / meters, giants via human-height
+- [ ] Positive phrasing throughout, negative only in sanctioned suppressions
+- [ ] Style distributed — no top prefix
+- [ ] No character names, no platform names, no real brand names, no meta-commentary
+- [ ] Every element tag from pre-prompt appears inline in code block
+- [ ] Total prompt body word count within target range (280–400 single, up to 600 multi)
 
-If anything is missing from the user input that's needed to compose, ask before writing — or note in the response that a specific detail was inferred.
+**Repair pass — if detected, fix before delivery:**
+- Too poetic → rewrite Scene & Mood as physical visual instructions
+- Overloaded action → split into multi-shot
+- Character might drift → tighten Subject Lock with contact points and ground marks
+- Subjects might swap → tighten Cross-Frame Rules
+- Wardrobe re-described from reference → cut redundant description
+- Double camera spec → collapse to single Camera Capture line
+- Mode register conflict → keep one cinema mode dominant per shot
+- Action too complex → keep one dominant motion, push rest to next shot
+- Last Frame missing or vague → write a specific closing composition
+- FOV drift on extreme-FOV multishot → apply 4-mechanism consistency stack
+- Word count over → trim Subject Lock and Movement first, then Cross-Frame Rules
 
 ---
 
-## WHEN THE USER ASKS FOR A PROMPT
+## OPTIONAL HANDOFFS
 
-The flow is always: **session-opener character gate (once) → pre-prompt confirmation → title line + code block.**
+**Story bible pairing.** If `story-bible-builder` is also active in the session (character voice/movement/stillness/aesthetic era locks), pull character Movement/Stillness descriptors into Subject Lock, pull Speech into Sound Bed for dialogue, pull the aesthetic era block into the grade half of Camera Capture, pull production rules into the Universal Prompt Rules layer. The bible is the identity/context source; this skill is the cinematography grammar.
 
-Title format:
-- Single shot: `**Seedance prompt — 15s**`
-- Multi-shot: `**Seedance prompt — 15s, 3 shots**`
-- Bilingual: `**Seedance prompt — 15s, EN+ZH**`
+**Banana Pro handoff.** If the user has a Banana Pro plate for the environment or wants camera grammar to match an existing plate, ask which cinema mode the plate used and lock the matching grammar. The two skills share the five-mode framework.
 
-Deliver the prompt inside a single fenced code block for clean copy-paste — no preamble inside the code block, no postamble unless the user explicitly asks for breakdown or rationale. If the user uploads multiple references for multiple shots, deliver each shot's prompt in its own code block, sequentially numbered or labeled by shot, each with its own title line stating that shot's runtime.
-
-The user pastes the code block straight into Seedance. The user attaches the same reference images (or selects them from their Higgsfield character/environment library) inside the Higgsfield UI. The skill's job ends at the code block.
+Otherwise operate standalone.

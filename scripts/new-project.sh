@@ -61,6 +61,11 @@ fi
 # --- create folder structure ---
 mkdir -p "$PROJECT_DIR"/{references/characters,references/environments,references/props,references/titles,clips,audio,prompts,qc-reports}
 
+# --- stub an empty story bible placeholder ---
+cat > "$PROJECT_DIR/story-bible.md" <<'EOF'
+# Story Bible — build with the story-bible-builder skill (say 'build a story bible')
+EOF
+
 # --- copy templates with placeholder names ---
 cp "$REPO_ROOT/templates/character-bible.md"    "$PROJECT_DIR/character-bible-CHARACTER.md"
 cp "$REPO_ROOT/templates/environment-bible.md"  "$PROJECT_DIR/environment-bible-LOCATION.md"
@@ -88,6 +93,7 @@ Project workspace scaffolded $(date '+%Y-%m-%d') by \`scripts/new-project.sh\`.
 
 | Path | Purpose |
 |---|---|
+| \`story-bible.md\` | Optional world + character canon (premise, timeline, factions, locations, per-character voice/movement/stillness locks) — build it with the \`story-bible-builder\` skill (say "build a story bible") |
 | \`character-bible-*.md\` | Per-character locked spec (visual descriptor, looks, prompts used, reference filenames) |
 | \`environment-bible-*.md\` | Per-location locked spec (description, lighting, set dressing, plate filename, prompt used) |
 | \`prop-bible.md\` | Shared file with one entry per hero prop/creature/vehicle |
@@ -128,6 +134,7 @@ echo ""
 echo "Folder structure:"
 echo "  projects/$PROJECT_NAME/"
 echo "  ├── README.md (project notes)"
+echo "  ├── story-bible.md                 ← optional, build with story-bible-builder"
 echo "  ├── character-bible-CHARACTER.md   ← rename per character"
 echo "  ├── environment-bible-LOCATION.md  ← rename per location"
 echo "  ├── prop-bible.md"
