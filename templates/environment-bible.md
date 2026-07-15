@@ -8,6 +8,7 @@
 - [ ] Day  [ ] Dusk  [ ] Night  [ ] Golden hour  [ ] Blue hour  [ ] Stormy
 - **Cinema mode default:** M1 / M2 / M3 / M4 / M5
 - **Reusable across multiple shots?** Yes / No
+- **Era / period aesthetic lock (optional):** [palette, lighting quality, texture/grain specific to this era — if the project has a `story-bible.md` with a timeline, pull the matching era's aesthetic-differentiation block from there rather than re-deriving it here]
 
 ## Locked description
 

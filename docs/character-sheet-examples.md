@@ -1,16 +1,18 @@
 # Character Sheet Examples — What "Locked" Looks Like
 
-This is what you're aiming for at **Phase 2 Step 2.3** of the pipeline. A character sheet is one image (16:9, 3×2 grid of panels) that shows the same character from multiple angles, framings, and detail focuses — all generated in a single pass so identity stays locked across the panels. Once you have this, every Seedance shot of that character in Phase 5 can lean on it as the identity anchor, and you'll get consistent face, build, wardrobe, and styling across the whole film.
+> **The examples on this page are the LEGACY 6-panel format.** `banana-pro-director` now defaults to a **3-panel sheet**: LEFT — full-body front, headless (ghost-mannequin hollow or clean neck cut depending on the garment); CENTER — full-body rear, head attached; RIGHT — tight chest-up face lock. One face appears on the whole sheet instead of three or four, which means roughly double the resolution per cell and far less panel-to-panel identity drift. Build a 3-panel sheet by default for any new character. The 6-panel images below remain as legacy illustrations of the multi-angle-lock *principle* — the underlying "don't let the character drift across a sheet" lesson still applies, but the specific 6-cell layout pictured is no longer what you should ask for unless you have an explicit reason to want it (see `banana-pro-director` Mode 2B). **The same applies to the pure-white seamless backdrop and three-point lighting shown below** — those also predate the current locked default of **18% gray seamless with a flat, shadowless grade** (`banana-pro-director` v3.0). New sheets should use gray seamless and the flat grade, not white seamless and three-point lighting.
+
+This is what you're aiming for at **Phase 2 Step 2.3** of the pipeline — a character sheet that shows the same character from multiple angles/framings, generated in a single pass so identity stays locked across the panels. Once you have this, every Seedance shot of that character in Phase 5 can lean on it as the identity anchor, and you'll get consistent face, build, wardrobe, and styling across the whole film. The panel count and layout below (6-panel) are legacy; your own sheet should default to the 3-panel structure described above.
 
 > **Why this matters so much:** without a multi-angle sheet, Seedance is stuck rendering your character from whatever single angle your initial reference happened to show. The most common failure: a producer uploads a side-profile reference, then gets back twelve shots that are all side-profile no matter what the prompt asks for. The sheet is the fix — it gives Seedance the visual data to render the character from any angle.
 
 ## Photoreal example — BMW M5 driver
 
-This is the locked 6-panel character sheet for the driver character in the [BMW M5 black-tie commercial](../README.md#) at the top of the README. Built in ChatGPT using the locked base reference as the seed.
+This is the locked 6-panel character sheet for the driver character in the [BMW M5 black-tie commercial](../README.md) at the top of the README. Built in ChatGPT using the locked base reference as the seed.
 
 ![Six-panel photoreal character sheet of a tuxedoed driver: full-body front · 3/4 turn · back · waist-up portrait · hands close-up · face close-up. Same person, same outfit, same lighting in every panel](images/example-bmw-driver-sheet.jpg)
 
-**Panel layout (the photoreal default):**
+**Panel layout (legacy 6-panel — see the note at the top of this page for the current 3-panel default):**
 
 1. **Top-left — Full body front** — straight-on neutral stance, full styling readable head-to-shoes
 2. **Top-center — Full body 3/4 turn** — body angled 30° from camera, weight on back hip, full styling from a turned angle
@@ -46,7 +48,7 @@ For hero props (vehicles, instruments, signature objects), the same multi-angle 
 5. **Dashboard close-up** — gauge cluster typography, switchgear
 6. **Signature detail** — for the M5, the H-pattern shift gate with M-tri-color stitching
 
-**Why this approach beats AI-generating a prop sheet from scratch:** because the M5 is a real-world object, real photos are ground-truth identity at zero generation credits. The pipeline's principle is *real photos > AI plates whenever the subject exists in reality* — see [CLAUDE.md "Real-world references" section](../CLAUDE.md#) for the full reasoning. Greg assembled this sheet from real BMW press photos and Bring-a-Trailer detail shots; total cost was the five minutes of finding the photos.
+**Why this approach beats AI-generating a prop sheet from scratch:** because the M5 is a real-world object, real photos are ground-truth identity at zero generation credits. The pipeline's principle is *real photos > AI plates whenever the subject exists in reality* — see [CLAUDE.md "Real-world references" section](../CLAUDE.md) for the full reasoning. Greg assembled this sheet from real BMW press photos and Bring-a-Trailer detail shots; total cost was the five minutes of finding the photos.
 
 ## What multi-shot consistency looks like
 
@@ -62,7 +64,7 @@ That cross-shot consistency is downstream of the character sheet. No sheet, no c
 
 *(Slot reserved — example to be added once a cartoon-register project lands a locked sheet. If you produce one with this pipeline and want to contribute it as the canonical cartoon example, drop it in `docs/images/example-cartoon-character-sheet.jpg` and we'll wire it in.)*
 
-For the cartoon panel layout — front · 3/4 left · 3/4 right · expressions row · signature pose · detail close-up — see [ai-film-director Step 2.3, "Stylized illustration / cartoon" branch](../ai-film-director/SKILL.md#) for the full guidance and the pre-written ChatGPT prompt. The key difference vs. photoreal: **skip the rear-profile panel** (2D characters look off-model from straight back) and add an expressions row + signature pose instead.
+For the cartoon panel layout — front · 3/4 left · 3/4 right · expressions row · signature pose · detail close-up — see [ai-film-director Step 2.3, "Stylized illustration / cartoon" branch](../ai-film-director/SKILL.md) for the full guidance and the pre-written ChatGPT prompt. The key difference vs. photoreal: **skip the rear-profile panel** (2D characters look off-model from straight back) and add an expressions row + signature pose instead.
 
 ## Anime / comic example
 
@@ -74,9 +76,9 @@ When the orchestrator hands you the pause instruction for character sheet genera
 
 > *"Show me an example sheet."*
 
-The orchestrator will open this file (`docs/character-sheet-examples.md`) in your viewer. Map what you see here to the prompt the orchestrator just composed — same panel structure, same identity-lock-across-cells discipline, just with your character and your wardrobe. Aim to land something at this level of consistency before moving to Phase 3.
+The orchestrator will open this file (`docs/character-sheet-examples.md`) in your viewer. Map the *identity-lock-across-cells discipline* shown here to your own 3-panel sheet — same face, build, and wardrobe holding across LEFT (headless front), CENTER (rear, head on), and RIGHT (chest-up face lock). Aim to land something at this level of consistency before moving to Phase 3.
 
-If your first attempt drifts on a specific panel (most common — Banana Pro panel 3/back, or ChatGPT panel 5/hands), follow up with the orchestrator and we'll either prompt-refine the panel or branch to a tighter mode.
+If your first attempt drifts on a specific panel, the most common culprit on a 3-panel sheet is the CENTER (rear) panel losing wardrobe fidelity, or the RIGHT (face-lock) panel drifting slightly off the LEFT panel's bone structure. Follow up with the orchestrator and we'll either prompt-refine the panel or branch to a tighter mode. (On the legacy 6-panel format pictured above, the common drift points were panel 3/back or panel 5/hands.)
 
 ## See also
 

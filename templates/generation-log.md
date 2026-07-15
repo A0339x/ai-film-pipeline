@@ -21,7 +21,7 @@ The log has two columns sets — **core** (fill every row) and **optional** (fil
 |---|---|---|---|---|---|---|---|---|
 | 1 | YYYY-MM-DD | Soul Cinema | Char A base | none | 0 | `references/characters/char_a/base_v01.png` | no | hair too short |
 | 2 | YYYY-MM-DD | Soul Cinema | Char A base | none | 0 | `references/characters/char_a/base.png` | yes | locked |
-| 3 | YYYY-MM-DD | Banana Pro | Char A 6-panel | `.../base.png` | ~15 | `references/characters/char_a/sheet.png` | yes | canonical |
+| 3 | YYYY-MM-DD | Banana Pro | Char A 3-panel sheet | `.../base.png` | ~15 | `references/characters/char_a/sheet.png` | yes | canonical |
 
 **Optional columns to add when relevant** (extend the table with these as needed):
 

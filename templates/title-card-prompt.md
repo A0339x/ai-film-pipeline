@@ -59,4 +59,4 @@ To animate the locked title card in Seedance: pass the still as a reference imag
 - *"Letter plates unfolding into final position"* (or whatever the motion is) as the dynamic action
 - Diegetic audio: mechanical clicks, plate locks, low hum
 
-M2 Studio's locked camera grammar (Cooke spherical, Black Pro-Mist 1/2, saturated editorial grade) is exactly right for a product-style reveal — the specialist handles all of that.
+M2 Studio's locked camera grammar (clean spherical lens character at a wide aperture, mild diffusion bloom, saturated editorial grade with warm-retained blacks) is exactly right for a product-style reveal — the specialist handles all of that.

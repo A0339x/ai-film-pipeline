@@ -1,8 +1,10 @@
 # ArtCraft UI Guide — How to Run a Seedance Shot
 
-A producer's-eye walkthrough of the ArtCraft web interface ([getartcraft.com](https://getartcraft.com/)) for running Seedance 2.0 shots from this pipeline. Use this when you've just signed up and you're staring at the Generate page wondering where everything is.
+A producer's-eye walkthrough of the ArtCraft interface ([getartcraft.com](https://getartcraft.com/)) for running Seedance 2.0 shots from this pipeline. Use this when you've just signed up and you're staring at the Generate page wondering where everything is.
 
-> **TL;DR for first-time users:** ArtCraft is a single-page web app. The big text field in the middle is where the prompt goes. The bar of pill-shaped buttons across the bottom is where every per-shot setting lives — model, aspect ratio, resolution, runtime, input mode, character anchoring. You don't need any of the desktop app. Everything on this page is everything you need.
+> **What ArtCraft is now:** ArtCraft has repositioned as an open-source desktop app — "the IDE for interactive AI image and video creation" ([github.com/storytold/artcraft](https://github.com/storytold/artcraft)). Pricing is Basic $10/mo (or $96/yr) **or** pay-as-you-go credit packs from $10 for 1,000 credits with no subscription required. It hosts many models beyond Seedance 2.0 — Veo 3.1, Kling 2.6, Sora, Flux, Seedream 4/4.5 — in the same app. The walkthrough below documents the generate-panel UI as last captured here; if the live app has moved things around, trust what's actually on screen over this guide.
+
+> **TL;DR for first-time users:** ArtCraft's generate panel is a single view. The big text field in the middle is where the prompt goes. The bar of pill-shaped buttons across the bottom is where every per-shot setting lives — model, aspect ratio, resolution, runtime, input mode, character anchoring. Everything on this page is everything you need.
 
 ## The toolbar at a glance
 
@@ -14,7 +16,7 @@ Top to bottom:
 
 1. **Start Frame** *(left, "Animate an image")* — drop an image here when you want the video to start from that exact frame and animate forward. Most shots in this pipeline don't use this — we use **Reference mode** (covered below) for character / environment / prop anchoring instead. Leave Start Frame empty unless the orchestrator specifically tells you to animate from a still.
 2. **End Frame** *(right, "How video ends," optional)* — drop an image here when you want the video to end on that exact frame. Useful for locking a final beat (a hero pose, a logo reveal, a specific look). Optional and rarely needed.
-3. **Prompt field** *("Describe the video you want to generate…")* — this is where the Seedance prompt from `cinema-worldbuilder` goes. Paste the entire single-paragraph prompt the orchestrator gives you, exactly as written, including the Style & Mood / Dynamic / Static labels and the hex palette if one is locked. Don't edit it down — `cinema-worldbuilder` writes prompts that fit Seedance's input budget.
+3. **Prompt field** *("Describe the video you want to generate…")* — this is where the Seedance prompt from `cinema-worldbuilder` goes. `cinema-worldbuilder` delivers prompts as a title line plus a single code block of ten labeled blocks (Scene & Mood, Frame Map, Subject Lock, Cross-Frame Rules, Movement, Last Frame, World Plate, Sound Bed, Capture Realism, Camera Capture). Paste the entire code block exactly as written, including the `@tag` references and any distributed color/grade language. Don't edit it down — `cinema-worldbuilder` writes prompts that fit Seedance's input budget.
 4. **Bottom toolbar** *(left to right)* — the seven controls below. Each is a pill you click to open.
 
 ## The bottom toolbar — every per-shot setting
@@ -23,7 +25,7 @@ Top to bottom:
 
 > 📊 **Seedance 2.0** ← click this if it shows a different model.
 
-This is the video model. **Always confirm it's set to Seedance 2.0** before generating — every prompt in this pipeline is written for Seedance 2.0's specific grammar (Style & Mood / Dynamic / Static labels, the photoreal stack, the cinema-mode camera language). If ArtCraft has defaulted to a different model, click and switch.
+This is the video model. **Always confirm it's set to Seedance 2.0** before generating — every prompt in this pipeline is written for Seedance 2.0's specific grammar (the ten labeled blocks, `@tag` references, FOV-degree lens anchor, the photoreal stack, the cinema-mode camera language). If ArtCraft has defaulted to a different model, click and switch.
 
 ### 16:9 (Wide) — aspect ratio
 
@@ -64,9 +66,19 @@ This is the one that's hardest to find on your first shot. **By default, ArtCraf
 - **Keyframe** *(default, currently checked)*
 - **Reference** ← **click this**
 
-Once you switch to Reference mode, the top of the panel changes from "Start Frame / End Frame" slots into a reference upload area. **Drag your locked references into the reference slots** (character sheet, environment plate, prop sheet — whichever the shot calls for, up to 9 individual images per generation). The orchestrator will tell you exactly which references to attach per shot.
+Once you switch to Reference mode, the top of the panel changes from "Start Frame / End Frame" slots into a reference upload area. **Drag your locked references into the reference slots** (character sheet, environment plate, prop sheet — whichever the shot calls for, up to 9 individual images per generation). Match each upload to the `@tag` name `cinema-worldbuilder` used for that reference in the prompt (`@sol_ref`, `@loft_plate`, etc.) — ArtCraft doesn't read the tag names itself, but keeping your own slot order consistent with the tags in the prompt is what prevents attaching the wrong image to the wrong anchor. The orchestrator will tell you exactly which references to attach per shot.
 
 This is the mode you'll use for almost every shot in the pipeline. Set it once at the start of your generate session; ArtCraft will usually remember it for subsequent shots, but **double-check** the toolbar pill says "Reference" before generating each shot — sometimes it reverts.
+
+### Audio Ref (lip-sync / music slices)
+
+> 🎵 **Audio Ref** ← lives in the same reference panel that opens when you switch to Reference mode
+
+Music-video shots where a character is on-camera mouthing the lyric need this slot. It sits in the reference panel alongside the image reference slots — **3 slots × 15s total budget**. Attach the Suno lyric slice for this shot (the `audio/track_v01_slice_<NN>.mp3` file from the track you sliced in `WORKFLOW.md` Phase 6 / `ai-film-director` Step 6.1) into one of the three slots. This is what gives Seedance the audio to sync the character's mouth motion against.
+
+Pair the attached slice with the matching lip-sync line `cinema-worldbuilder` writes into the prompt's **Movement** block — *"lips visibly mouthing the words '[exact lyric]' with exaggerated clarity."* The slice and the prompt line have to agree on the same lyric, or the sync has nothing to lock onto.
+
+*(This slot layout reflects the ArtCraft UI as last documented here — if it looks different when you get to the Generate page, go with what's actually on screen.)*
 
 ### @Characters — identity anchoring (optional)
 
@@ -106,7 +118,7 @@ Then take the result back to your conversation with the orchestrator and say "Sh
 
 ## What you don't need (skip these)
 
-- **Desktop app** — ArtCraft offers a downloadable desktop client. **Don't install it** for this pipeline. The web app has full feature parity and keeps your workflow simple (one browser tab for ArtCraft, one for the orchestrator conversation, one for ChatGPT image work). Adding a desktop app fragments your file paths and adds nothing.
+- **Extra installs beyond the app itself** — ArtCraft now ships as the open-source desktop app ([github.com/storytold/artcraft](https://github.com/storytold/artcraft)); this walkthrough was captured on the generate-panel UI, which is what you'll see whether you're running the desktop build or an in-browser preview of it. Either way, the panel layout below is what matters — don't go hunting for a separate "real" interface.
 - **Other models** in the model picker — the pipeline is Seedance 2.0-specific. Don't switch models mid-project; cinema-worldbuilder prompts won't translate cleanly.
 - **Start Frame / End Frame slots** — these belong to Keyframe input mode (default), not Reference mode (what we use). Once you've switched to Reference mode, those slots disappear and reference slots take their place.
 
@@ -116,6 +128,7 @@ Then take the result back to your conversation with the orchestrator and say "Sh
 - **Credit cost on Generate button is way higher than expected** → check runtime (probably too long), resolution (might have flipped to 1080p), or copy count (might be above 1).
 - **Character looks wrong** → check that the locked character sheet is one of the attached references. If you have a saved character in `@Characters`, bind it.
 - **Wrong aspect ratio in the rendered clip** → the aspect pill must be clicked and confirmed before each generation. Don't trust the previous shot's setting to carry over.
+- **Mouths not syncing to the music** → confirm the Audio Ref slice is actually attached (not just uploaded elsewhere), and that the prompt's lip-sync line in the Movement block quotes the exact lyric the slice contains — a mismatch between the two is the most common cause.
 - **You hit the monthly Basic-tier cap mid-project** → either wait until the cycle resets (date shown in account settings), upgrade tier inside ArtCraft, or for one or two specific shots, spin up a Higgsfield Plus month and use it just for those (see `docs/higgsfield-ui-guide.md`).
 
 ## See also

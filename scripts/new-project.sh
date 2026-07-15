@@ -61,10 +61,12 @@ fi
 # --- create folder structure ---
 mkdir -p "$PROJECT_DIR"/{references/characters,references/environments,references/props,references/titles,clips,audio,prompts,qc-reports}
 
-# --- stub an empty story bible placeholder ---
-cat > "$PROJECT_DIR/story-bible.md" <<'EOF'
-# Story Bible — build with the story-bible-builder skill (say 'build a story bible')
-EOF
+# --- NOTE: story-bible.md is intentionally NOT stubbed here. ---
+# video-qa and the ai-film-director orchestrator use the existence of
+# projects/<name>/story-bible.md as the "a story bible was built" signal.
+# A placeholder stub would falsely trip that check. The file only gets
+# created when the producer actually runs the story-bible-builder skill
+# (say "build a story bible").
 
 # --- copy templates with placeholder names ---
 cp "$REPO_ROOT/templates/character-bible.md"    "$PROJECT_DIR/character-bible-CHARACTER.md"
@@ -86,14 +88,14 @@ Project workspace scaffolded $(date '+%Y-%m-%d') by \`scripts/new-project.sh\`.
 1. **Rename the placeholder bibles.** Currently you have:
    - \`character-bible-CHARACTER.md\` — rename to \`character-bible-<your-character-working-name>.md\` (one file per recurring character, copy this stub for each)
    - \`environment-bible-LOCATION.md\` — rename to \`environment-bible-<your-location-working-name>.md\` (one file per recurring location)
-2. **Open this folder** in Claude Code, or open claude.ai with the four skills installed.
+2. **Open this folder** in Claude Code, or open claude.ai with the five skills installed.
 3. **Tell the orchestrator:** *"Working on $PROJECT_NAME"* (or just describe what you're making — \`ai-film-director\` will pick up from there).
 
 ## Folder map
 
 | Path | Purpose |
 |---|---|
-| \`story-bible.md\` | Optional world + character canon (premise, timeline, factions, locations, per-character voice/movement/stillness locks) — build it with the \`story-bible-builder\` skill (say "build a story bible") |
+| \`story-bible.md\` | Optional world + character canon (premise, timeline, factions, locations, per-character voice/movement/stillness locks) — created by the story-bible-builder skill when you run the interview — say "build a story bible" |
 | \`character-bible-*.md\` | Per-character locked spec (visual descriptor, looks, prompts used, reference filenames) |
 | \`environment-bible-*.md\` | Per-location locked spec (description, lighting, set dressing, plate filename, prompt used) |
 | \`prop-bible.md\` | Shared file with one entry per hero prop/creature/vehicle |
@@ -134,7 +136,7 @@ echo ""
 echo "Folder structure:"
 echo "  projects/$PROJECT_NAME/"
 echo "  ├── README.md (project notes)"
-echo "  ├── story-bible.md                 ← optional, build with story-bible-builder"
+echo "  ├── story-bible.md                 ← not created — build via story-bible-builder skill"
 echo "  ├── character-bible-CHARACTER.md   ← rename per character"
 echo "  ├── environment-bible-LOCATION.md  ← rename per location"
 echo "  ├── prop-bible.md"

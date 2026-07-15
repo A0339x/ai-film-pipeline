@@ -21,17 +21,21 @@
 - **File:** `references/characters/<working-name>/sheet.png`
 - **Prompt used (from banana-pro-director Mode 2):**
   ```
-  [paste the 6-panel prompt here once it's locked]
+  [paste the 3-panel prompt here once it's locked]
   ```
 
-### 6-panel layout — record which panels you locked
+### 3-panel layout (locked default) — record what you locked
 
-`banana-pro-director` Mode 2 ships a default panel layout (full-body front · 3/4 turn · back · waist-up · hands · face) and supports any panel swap the producer requests — "profile side, torso close-up, boot detail, back of head with hair clip," whatever the project needs to lock. Same 3×2 grid, single-prompt format.
+`banana-pro-director` Mode 2A ships the locked default: **LEFT — full-body front, headless** (ghost-mannequin hollow for structured necklines, clean neck cut for dresses and open necklines); **CENTER — full-body rear, head attached**; **RIGHT — tight chest-up face lock**. One face on the whole sheet, roughly double the resolution per cell versus the old 6-panel grid, and far less panel-to-panel drift. 18% gray seamless, flat shadowless grade, stated as applying uniformly across all three panels.
 
-When you generate the sheet, describe your panel pick to banana-pro-director in plain language. Don't worry about named canonical mixes — there aren't any.
+- **Headless treatment used (LEFT panel):** [ghost-mannequin hollow / clean neck cut — note which, and why]
+- **Backdrop:** [gray seamless (default) / white (explicit request)]
+- **Any deviation from default panel pick:** [rare — note here if the project needed a different structure]
 
-- **Panels locked for this character:** [list the six panels actually generated, e.g. "front · 3/4 turn · side profile · hands close-up · face straight · face 3-quarter"]
-- **Reason for the panel pick (if non-default):** [e.g. "front-and-hands carry the read in this film; back view isn't needed"]
+**6-panel (Mode 2B) — legacy, explicit-request only.** Full-body front · 3/4 turn · back · waist-up · hands · face, same 3×2 grid. Only build this if the project specifically needs it — six cells starve the face panels of resolution and drift more between panels than the 3-panel default.
+
+- **Panels locked for this character (if 6-panel was used):** [list the six panels actually generated]
+- **Reason 6-panel was chosen over the 3-panel default:** [e.g. "hands detail was load-bearing for this film"]
 
 ---
 
@@ -89,4 +93,7 @@ For each additional look (festival, press, casual, sleepwear, etc.), copy a bloc
 
 - **Shots this character appears in:** see `shot-list.md` for filter by character.
 - **Other characters seen with:** [list working names of groupmates / co-stars]
-- **Voice / dialogue notes:** [tonal register — dry, flat, warm, sharp; never written into prompts but useful for dialogue lines inside Static Description]
+- **Speech / Movement / Stillness locks:** see `projects/<name>/story-bible.md` § [character] — paste the quoted lines here once locked
+  - **Speech:** [quoted, prompt-ready line — register, cadence, signature phrasing]
+  - **Movement:** [quoted, prompt-ready line — how they move, gestures, tics]
+  - **Stillness:** [quoted, prompt-ready line — what they do when not moving]

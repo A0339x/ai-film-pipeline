@@ -57,7 +57,7 @@ Fields below are split into **core** (fill these for every shot — they're what
 - **Hero props:** [from prop index, if any]
 - **What the viewer hears:** [diegetic only — footsteps, fabric, dialogue line if any, room tone, weather; cinema-worldbuilder writes this from the action description if you skip it]
 - **What this shot delivers / why it's here:** [setup, payoff, transition, beat — useful for your own pacing scan]
-- **Lens length:** 32mm / 50mm / 55mm / 75mm / 100mm *(cinema-worldbuilder picks a sensible default per mode if you don't specify)*
+- **FOV:** 63° (35mm) / 47° (50mm) / 29° (75mm) / 18° (100mm) — degrees first, from the ladder; never mm alone *(cinema-worldbuilder picks a sensible default per mode if you don't specify)*
 - **Aspect ratio (set in Higgsfield UI, not in prompt):** 16:9 / 21:9 / 2.39:1 / 9:16 / 1:1 / 4:5
 - **Mode stack (only if intentional):** e.g. *"M4 environment + M3 camera grammar"* — cinema-worldbuilder writes a separate camera block per stack component. Skip for single-mode shots.
 - **State transition (only if the shot has one):** e.g. *"helmet on (0–3s) → helmet retracts (3–5s) → helmet off (5–end)"*, *"hair-down → hair-up"*, *"clean → bloodied"*, *"day → dusk crossfade"*. Skip if the shot is state-stable.
