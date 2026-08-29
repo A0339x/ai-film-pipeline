@@ -68,7 +68,26 @@ State what happens. Do not state what shouldn't. Negative language weakens the s
 
 **Step 3 — Receive the delivery.** Claude returns a bolded title line with runtime, followed by a single fenced code block containing the labeled prompt blocks with the user's element tags placed inline where each reference anchors.
 
-**Step 4 — Run it in Higgsfield.** Upload the reference files to the Seedance UI under the tag names used in the prompt, paste the code block into the prompt field. Seedance reads the `@tag` references and applies each one at its anchor point.
+**Step 4 — Run it on the producer's chosen Seedance host.** For Higgsfield or ArtCraft, upload the reference files under the tag names used in the prompt and paste the code block into the prompt field. For optional direct Atlas Cloud access, save the code block to a prompt file and use `scripts/atlas-seedance.py`; pass each `@tag=URL` in the same order the references should reach Seedance. The helper translates tags to Atlas's ordered `image N` references, fetches the live model catalog and schema, validates the payload, and stays in dry-run mode unless the producer explicitly supplies `--submit`.
+
+### Optional Atlas Cloud execution
+
+Use this route only when the producer chooses Atlas Cloud instead of a hosted UI. Keep Higgsfield and ArtCraft behavior unchanged.
+
+```bash
+export ATLASCLOUD_API_KEY='<your-key>'
+
+# Validate the live model, schema, tag mapping, and payload without spending credits.
+python3 scripts/atlas-seedance.py \
+  --prompt-file projects/<project-name>/prompts/shot-04.txt \
+  --reference @sol_ref=https://example.com/sol.png \
+  --reference @loft_plate=https://example.com/loft.png \
+  --duration 5
+
+# Add --submit only after reviewing the dry-run payload.
+```
+
+Require public HTTPS URLs, Atlas `asset://` references, or data URIs for inputs. Do not send local file paths. Preserve the command-line reference order: the first `--reference` becomes `image 1`, the second becomes `image 2`, and so on. Treat `--submit` as one billable generation POST with no automatic retry; only bounded prediction GET polling may repeat. Read output URLs from the terminal JSON and save the selected clip using the existing project naming and generation-log rules.
 
 ---
 
