@@ -21,12 +21,13 @@ This skill operates in one of two modes. Pick at the start of the session; the u
 
 **Both modes share:** specialist skill calls (banana-pro-director / cinema-worldbuilder / story-bible-builder / video-qa), source-of-truth hierarchy, routing matrix (single-shot fast lane, escape valves), file path conventions, pitfall flags (drift / runtime overshoot / mode mismatch / brand-name-music leaks). What changes is the *shape* of the orchestration, not the safety rails.
 
-### Platform note — Higgsfield vs ArtCraft
+### Platform note — Higgsfield, ArtCraft, or optional Atlas Cloud
 
-When this skill says *"run this in Higgsfield"* it means *"run this on whatever Seedance 2.0 host the producer uses."* Two hosts are common, and the framing is simple: **if you want the best video generation and the best experience, go to Higgsfield — that's the pro tier. But you can play with the exact same pipeline on ArtCraft for a lot cheaper.**
+When this skill says *"run this in Higgsfield"* it means *"run this on whatever Seedance 2.0 host the producer uses."* Two UI hosts are common, and Atlas Cloud is an optional direct API route for producers who prefer a scriptable workflow. The framing is simple: **if you want the best hosted experience, go to Higgsfield; use ArtCraft for a cheaper desktop workflow; use Atlas Cloud when API automation and explicit per-request control matter.**
 
 - **ArtCraft** ([github.com/storytold/artcraft](https://github.com/storytold/artcraft)) — now an open-source desktop app. Basic ~$10/mo (or ~$96/yr) **or** pay-as-you-go credit packs from $10 for 1,000 credits, no subscription required. Runs the same Seedance 2.0 model plus Veo 3.1, Kling 2.6, Sora, Flux, and Seedream 4/4.5 in the same app. Supports reference attachment, identity anchoring, full prompt-level control, single-shot generation cleanly. Plenty of finished spots, music videos, and short films have shipped end-to-end on ArtCraft alone — the BMW M5 spot in this repo is one of them. **Default recommendation for most projects, and the recommended starting point.**
 - **Higgsfield Plus / Ultra** (~$34–49/mo and up) — the **pro tier.** Same underlying models, plus genuine exclusives: Omni (real-footage editing), voice profiles (announced, rolling out), a dedicated multi-cut auto-edit UI, Cinema Studio collaboration, and larger generation budgets. Earn-its-premium use cases: client work, real-footage edits, voice-sync shots, heavy-iteration shoots — the recommended destination for pro/hero work.
+- **Atlas Cloud** — optional direct API access through `scripts/atlas-seedance.py`. Use it for repeatable command-line generation, explicit request payload review, and ordered reference mapping without changing the prompt grammar. The helper validates the current model catalog and schema on every run, defaults to a no-cost dry run, requires `--submit` for the single billable POST, and bounds GET polling. It does not provide Higgsfield's collaboration UI or ArtCraft's desktop workspace.
 
 The mental model to convey: **ArtCraft does the work, for a lot cheaper. Higgsfield is the pro tier — the best video generation and the best experience.** A first-time producer on ArtCraft is not "doing it the cheap way" — they're doing it the same way a lot of professionals do it for a lot of jobs. Higgsfield earns its premium when the production wants its exclusives, not because it's the "serious" tool.
 
@@ -745,36 +746,37 @@ For each shot in the locked shot list, in delivery order:
 
 ### Step 5.0 — Pick the Seedance host (ask once, on the first shot)
 
-Before the first Seedance prompt of the project, surface the platform choice to the producer. Phrase it conversationally — not as a gate, not as a quiz. The two hosts run the *same* underlying models (Seedance 2.0 by ByteDance, among others); the difference is feature surface and price — and the owner's standing rule applies: **if you want the best video generation and the best experience, go to Higgsfield — that's the pro tier. But you can play with the exact same pipeline on ArtCraft for a lot cheaper.**
+Before the first Seedance prompt of the project, surface the platform choice to the producer. Phrase it conversationally — not as a gate, not as a quiz. The two UI hosts and optional Atlas Cloud route run the *same* underlying Seedance family; the difference is feature surface, workflow, and price — and the owner's standing rule applies: **if you want the best hosted experience, go to Higgsfield; use ArtCraft for a cheaper desktop workflow; use Atlas Cloud when direct API automation matters.**
 
-> Before we generate the first shot — quick choice on where to run Seedance. Both hosts run the same AI model (Seedance 2.0), and both can produce finished, broadcast-quality work.
+> Before we generate the first shot — quick choice on where to run Seedance. All three routes use the same underlying Seedance family and can produce finished work.
 >
 > - **ArtCraft** ([github.com/storytold/artcraft](https://github.com/storytold/artcraft)) — now an open-source desktop app. **~$10/mo Basic, or pay-as-you-go credit packs from $10 for 1,000 credits — no subscription required.** Same Seedance 2.0 model the professionals use, plus Veo, Kling, Sora, Flux, and Seedream in the same app. Full reference attachment, identity anchoring, prompt-level control, single-shot generation. The BMW M5 spot in this repo was produced entirely on ArtCraft. The recommended starting point for most projects — hobby, indie, music videos, brand spots — basically anything where you'll assemble cuts in your NLE anyway.
 > - **Higgsfield Plus / Ultra** (~$34–49/mo and up) — the **pro tier: the best video generation and the best experience.** Same models, same baseline quality, plus genuine exclusives: Omni (real-footage editing), voice profiles (announced, rolling out), a dedicated multi-cut auto-edit UI, Cinema Studio collaboration, larger generation budgets. Earns its premium on client work, real-footage edits, voice-sync shots, heavy-iteration shoots — the recommended destination when the production wants the pro tier.
+> - **Atlas Cloud** — direct API execution through `scripts/atlas-seedance.py`. Best when the producer wants a reviewable JSON payload, command-line automation, and explicit per-request control. It has no production UI: references must be public URLs or Atlas assets, and results return as output URLs. Dry-run is the default; `--submit` makes one billable POST and only bounded status GETs repeat.
 >
-> Both work fine with everything we've built. Which one are you on? (ArtCraft is the safe, cheaper default — including a no-subscription credit-pack option — unless your shot list specifically calls for one of Higgsfield's exclusives.)
+> All three work with the prompt grammar. Which route are you using? (ArtCraft remains the safe UI default unless the project needs Higgsfield's exclusives or direct API automation.)
 
 Wait for the producer's answer. Then:
 
-- **Remember the choice** for the rest of the session. Substitute *"Higgsfield"* / *"ArtCraft"* into Step 5.3's pause grammar accordingly, and replace *"the Higgsfield UI"* with *"the ArtCraft UI"* / *"the Higgsfield UI"* as the producer indicated.
+- **Remember the choice** for the rest of the session. Substitute *"Higgsfield"* / *"ArtCraft"* into Step 5.3's UI pause grammar, or use the Atlas command path when the producer chose direct API execution.
 - **If they picked ArtCraft** and the shot list later includes a multi-cut shot (auto-edit ON, multiple beats inside one prompt), flag it in advance — but **don't treat it as a problem with their choice.** Seedance 2.0's prompt-written timed-cut grammar (what `cinema-worldbuilder` writes) is model behavior, not a Higgsfield-only UI feature, so the honest move is to test it first: *"Heads up — Shot [#] is a multi-cut burst. Higgsfield has a dedicated auto-edit toggle for this, but ArtCraft may handle it fine from the prompt's timed cuts alone — let's try it on ArtCraft first. If the cuts don't land, two options: (a) split it into [N] separate single-shot generations and cut them in your editor (works fine for most multi-cut shots), or (b) spin up a Higgsfield month for just this shot if the single-render polish matters. Which?"*
 - **If they're unsure**, default to ArtCraft and frame it as the legitimate default, not a downgrade: *"Going with ArtCraft — that's the right call for most projects, and you can start on the credit packs with no subscription at all. If we hit a shot that specifically needs one of Higgsfield's pro-tier features, I'll flag it and you can decide per-shot."*
 
 This full version fires **once per project** at the start of Phase 5 to capture the initial choice. Don't re-ask the full version on every shot.
 
-**But never assume the producer remembers which two hosts exist.** Producers who took a break between sessions routinely freeze when asked *"which host?"* with no context — or pick blindly because they forgot the trade-offs. So **any time the host comes up in conversation later** (confirming a shot batch, switching mid-project, recovering from a sync break, etc.), include the **one-line reminder format** inline:
+**But never assume the producer remembers which routes exist.** Producers who took a break between sessions routinely freeze when asked *"which host?"* with no context — or pick blindly because they forgot the trade-offs. So **any time the host comes up in conversation later** (confirming a shot batch, switching mid-project, recovering from a sync break, etc.), include the **one-line reminder format** inline:
 
-> Which host are you on — **ArtCraft** (~$10/mo or no-subscription credit packs, same Seedance 2.0 model, a lot cheaper) or **Higgsfield Plus** (~$34–49/mo+, the pro tier — best video generation and the best experience, Omni, voice profiles, multi-cut auto-edit UI)?
+> Which route are you on — **ArtCraft** (cheaper desktop UI), **Higgsfield Plus** (pro hosted UI), or **Atlas Cloud** (direct API with dry-run and one explicit submit)?
 
 That's the floor. Even when you already know their pick from earlier in the session, re-state the host name in your next instruction (*"Generate this in ArtCraft now …"* not just *"generate this now …"*) so they don't have to scroll back to confirm where they are.
 
-The reasoning: the host pick has real financial consequences (Higgsfield costs several times ArtCraft for features most projects don't need) and real feature consequences (Higgsfield's exclusives — Omni, voice profiles, the auto-edit UI — aren't on ArtCraft, though ArtCraft's own timed-cut prompts may cover basic multi-cut needs). A producer who picks wrong because they forgot the trade-offs has either overspent or missed a feature they needed — both avoidable by costing the orchestrator three seconds of repetition.
+The reasoning: the host pick has real financial consequences (Higgsfield costs several times ArtCraft for features most projects don't need) and real feature consequences (Higgsfield's exclusives aren't on ArtCraft, while Atlas trades both UIs for direct per-request API control). A producer who picks wrong because they forgot the trade-offs has either overspent, missed a feature, or chosen an unsuitable workflow — all avoidable by costing the orchestrator three seconds of repetition.
 
 ### Step 5.0.1 — First-time host setup walkthrough (only if they don't have an account yet)
 
 **Right after Step 5.0's host pick, before the first Step 5.3 pause-and-save fires, ask:**
 
-> Quick check before we drop the first prompt — do you already have an [ArtCraft / Higgsfield] account, signed in, on a paid tier with a payment method on file?
+> Quick check before we drop the first prompt — do you already have an [ArtCraft / Higgsfield] account ready, or an Atlas Cloud API key configured locally for the direct route?
 
 If yes → skip this step entirely and go to Step 5.0.5 (or Step 5.1 if not a music video).
 
@@ -826,10 +828,26 @@ If no, OR they're not sure, OR they want a refresher → walk them through it be
 
 ---
 
+#### Atlas Cloud setup walkthrough
+
+> Use Atlas Cloud only when you want command-line generation rather than a visual workspace.
+>
+> **1. Create an Atlas Cloud API key** in your Atlas Cloud account.
+>
+> **2. Export it locally:** `export ATLASCLOUD_API_KEY='<your-key>'`. Never paste the key into a prompt file, repository, chat, or command argument.
+>
+> **3. Make each reference available as a public HTTPS URL, data URI, or Atlas `asset://` reference.** Local file paths cannot be sent to the API.
+>
+> **4. Save the generated prompt block to `projects/<project-name>/prompts/shot-<NN>.txt`.** Run `python3 scripts/atlas-seedance.py ...` without `--submit` first and review the mapped `image N` references and request settings.
+>
+> **5. Add `--submit` once when the payload is correct.** Do not rerun a failed paid submit automatically. The helper repeats only bounded prediction GETs and prints final output URLs as JSON.
+
+---
+
 **After the producer says "ready":**
 
-- Confirm the host in one line: *"Great — you're on [ArtCraft / Higgsfield], generate page open."*
-- **Offer the UI orientation guide** as a one-line check before the first prompt drops:
+- Confirm the route in one line: *"Great — you're on [ArtCraft / Higgsfield], generate page open"* or *"Great — Atlas Cloud is configured and the dry-run is ready."*
+- **For ArtCraft or Higgsfield, offer the UI orientation guide** as a one-line check before the first prompt drops. For Atlas Cloud, skip UI orientation and proceed after the validated dry run:
 
   > Before I drop the first prompt — want a quick UI orientation? Where the prompt goes, how to switch to Reference mode, where the aspect ratio and runtime live, what to confirm before clicking Generate. There's a full visual walkthrough at `docs/[artcraft|higgsfield]-ui-guide.md` (open it in your editor or `open docs/artcraft-ui-guide.md` from the terminal). Or if you already know the UI, just say "skip the tour" and I'll drop the first prompt.
 
@@ -893,6 +911,14 @@ Issue this instruction:
 > 5. Generate.
 > 6. **Don't worry about saving it to the right folder yourself** — just download the clip wherever your browser puts it (usually `~/Downloads/`). When you tell me "Shot [#] kept," I'll grab it from there and move it to `clips/shot_<##>_v01.mp4` in the project folder, creating the folder first if it doesn't exist. Or if you prefer, drop the clip into our chat / drag it onto the project folder yourself.
 > 7. Tell me "Shot [#] kept" or "Shot [#] iterate" or "Shot [#] wasted."
+
+If the producer chose Atlas Cloud, replace the UI instruction above with:
+
+> **Run this through Atlas Cloud now.**
+> 1. Save the delivered prompt block to `projects/<project-name>/prompts/shot_<NN>.txt`.
+> 2. Run `python3 scripts/atlas-seedance.py --prompt-file ... --reference @tag=URL ... --duration <seconds>` without `--submit` and review the JSON payload. Keep `--reference` values in the same order you want Atlas to label `image 1`, `image 2`, and so on.
+> 3. Add `--submit` once after the payload is correct. Never automatically retry the generation POST.
+> 4. Wait for the helper's bounded GET polling to return terminal JSON, then download the selected output URL to `clips/shot_<NN>_v<NN>.mp4` and record the prediction id, settings, and verdict in `generation-log.md`.
 
 #### Clip intake helper — Claude Code only (filesystem-native clip handling)
 
