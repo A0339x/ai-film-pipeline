@@ -70,5 +70,5 @@ A separate technique for compositing an AI character sheet into an actual filmed
 ## See also
 
 - `WORKFLOW.md` Phase 7 — Post, where this pass sits in the overall pipeline
-- `docs/artcraft-ui-guide.md` / `docs/higgsfield-ui-guide.md` — resolution settings at generation time (480p drafts, 720p, 1080p)
+- `docs/higgsfield-ui-guide.md` — resolution settings at generation time (480p drafts, 720p, 1080p)
 - `CLAUDE.md` — production stack table, Topaz Video's role

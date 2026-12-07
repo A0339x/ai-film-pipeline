@@ -14,7 +14,7 @@
    - Save it as `audio/track_v01_slice_<NN>.mp4`. The full song stays at `audio/track_v01.mp3`.
    - Attach it as a video reference: `@video1`, unless you saved it as an Element with its own handle.
    - Give `shotcaller` the section's length in seconds and the lyrics for exactly that section. The shot's runtime matches the length. `shotcaller` writes the lyrics into the prompt and names the mouth shape on each word (its Lipsync Protocol). `ai-film-director` handles the orchestration in Phase 5 and Phase 6.
-   - This is a `shotcaller` path on Higgsfield. `docs/artcraft-ui-guide.md` says what is and isn't confirmed on ArtCraft.
+   - This is a `shotcaller` path on Higgsfield.
 
 ## Style prompt structure (single line, comma-separated, dense)
 

@@ -6,11 +6,11 @@ A producer's-eye walkthrough of the Higgsfield web interface ([higgsfield.ai](ht
 
 > **Higgsfield is browser-only — no desktop app.** Everything you need is in the web Generate view.
 
-> **Note on screenshots:** This guide is text-first. Screenshots will be added as we capture them — Higgsfield's UI evolves more often than ArtCraft's, so the textual descriptions are the durable reference. If you're a Higgsfield user and want to contribute annotated screenshots, drop them in `docs/images/higgsfield-*.png` and reference them inline.
+> **Note on screenshots:** This guide is text-first. Screenshots will be added as we capture them — Higgsfield's UI changes often, so the textual descriptions are the durable reference. If you're a Higgsfield user and want to contribute annotated screenshots, drop them in `docs/images/higgsfield-*.png` and reference them inline.
 
-## What Higgsfield gives you that ArtCraft doesn't
+## What the pipeline uses on Higgsfield
 
-Higgsfield is the platform Joey works on, and the one the newer skills in this pipeline are written around. It also runs Seedance 2.0, the model ArtCraft documents, at the same baseline quality. What the pipeline uses Higgsfield for:
+Higgsfield is the platform Joey works on, and the one the skills in this pipeline are written around. It runs Seedance 2.0 and 2.5. What the pipeline uses it for:
 
 - **Elements** — saved, named references you can tag in a prompt. A video can be an Element too, which is how a `voicesheet` video character reference is kept. `shotcaller` asks for your Element handles first.
 - **Seedance 2.5** — 30 seconds and up to 50 image references in one generation (Seedance 2.0 is 15 seconds and 9). Joey describes it as available on Higgsfield first, at 1080p. It brings three features: a **480p draft** option, **Extend** and **Edit** (each described below).
@@ -20,9 +20,7 @@ Higgsfield is the platform Joey works on, and the one the newer skills in this p
 - **Cinema Studio** — Joey calls it "basically an enhanced video generation project bank file structure": folders, Elements, an in-app AI Director that can plan scenes from your Elements, and sharing a project with teammates (by email invite or link).
 - **Rerunning a prompt with a tweak** — iterate on the same prompt without re-pasting everything. Tightens the re-roll cycle.
 
-If your project only needs Seedance 2.0 limits and plain image references, **you can run the same pipeline on ArtCraft for a lot cheaper** (see `docs/artcraft-ui-guide.md`).
-
-**What things cost.** Plans and promotions change often; Account / Billing shows your current plan and credits. Joey's figures, as he gave them (his videos since 2026-09-25 are sponsored by Higgsfield, and he says so): Seedance 2.5 at 1080p about 16 credits a second and MAGI-2 about 2.5 credits a second at 1080p, as of 2026-11-27; "roughly $0.04 a credit" in August 2026, before sale pricing. He gives no credit price for a 480p draft or for the regeneration after it.
+**What things cost.** Plans and promotions change often; Account / Billing shows your current plan and credits. Joey's figures, as he gave them (Higgsfield sponsors many of his videos, and he says so in them): Seedance 2.5 at 1080p about 16 credits a second and MAGI-2 about 2.5 credits a second at 1080p, as of 2026-11-27; "roughly $0.04 a credit" in August 2026, before sale pricing. He gives no credit price for a 480p draft or for the regeneration after it.
 
 ## The Workspace at a glance
 
@@ -32,7 +30,7 @@ Higgsfield organizes its tools as a left-rail navigation. The areas that matter 
 - **Cinema Studio** — your project folders and Elements. Joey mirrors the same folder layout on his computer and in his video editor, with drafts and full-resolution takes kept apart.
 - **Soul Cinema** — a Higgsfield image model. In this pipeline it is only for a first test of a brand-new face (`castkit` Step 0.1: cheap variations to pick from), never for outfits.
 - **Image models** — Nano Banana Pro (the default for face locks and character sheets), GPT-2 (the sharpest read on pores, lashes and iris), Seedream 5.0 Pro (scene plates; exact colors and in-world text). `castkit` writes the character prompts and `scenecraft` the plates, and each names the model in its title line.
-- **Library / Workspace history** — your previous generations, organized by project. ArtCraft has the equivalent.
+- **Library / Workspace history** — your previous generations, organized by project.
 - **Account / Billing** — tier management. Your plan shows your monthly generation budget here.
 
 For video shots, you'll spend nearly all your time in the **Generate / Workspace view**.
@@ -50,8 +48,6 @@ An Element is a named image (or video) you can tag in a video prompt. Joey's hab
 Elements are optional: Joey says you can do it either way and the skill handles both. They make multi-reference prompts easier. A video can be saved as an Element too. That is how a `voicesheet` video character reference is kept; tell Claude it is a "video character reference sheet" whenever you tag it.
 
 ## The Generate view — every per-shot setting
-
-Higgsfield's generate panel has the same per-shot controls as ArtCraft's. Layout differs but the same elements are there.
 
 ### Model selector
 
@@ -79,7 +75,7 @@ Look for the references panel attached to the Generate composer (it is sometimes
 
 ### Aspect ratio
 
-Aspect ratio selector — same options as ArtCraft (16:9, 9:16, 1:1, 2.39:1, 4:5, etc.). **Set per shot, in the tool. The prompt never carries the ratio.** The orchestrator tells you which to use for each shot. Don't trust the previous shot's setting to carry over.
+Aspect ratio selector — options such as 16:9, 9:16, 1:1, 2.39:1 and 4:5. **Set per shot, in the tool. The prompt never carries the ratio.** The orchestrator tells you which to use for each shot. Don't trust the previous shot's setting to carry over.
 
 ### Resolution — draft first where you can
 
@@ -107,13 +103,13 @@ A Seedance 2.5 video-to-video edit. The one use Joey shows is removing pedestria
 
 ### Rerunning with a tweak
 
-When a generation comes back almost right, Higgsfield lets you tweak the prompt in place and rerun without re-pasting the whole thing. Useful for tightening: "the bow color is wrong" → edit the color wording where it sits in the prompt (the ASSETS line, or LIGHT & COLOUR) → rerun. ArtCraft requires a full re-paste for the same change. You can also ask `shotcaller` or `magicut` for the full revised prompt and paste that.
+When a generation comes back almost right, Higgsfield lets you tweak the prompt in place and rerun without re-pasting the whole thing. Useful for tightening: "the bow color is wrong" → edit the color wording where it sits in the prompt (the ASSETS line, or LIGHT & COLOUR) → rerun. You can also ask `shotcaller` or `magicut` for the full revised prompt and paste that.
 
 Use this for surgical iterations. For a fundamentally different take, re-paste from scratch so you're not anchored on the previous draft. Joey's advice when a result is bad: don't pile on "don't do this" lines; take the video apart yourself and say how you would film it.
 
 ### Generate (with credit cost preview)
 
-The big Generate button. Higgsfield shows the **credit cost preview** for the configured generation before you click — same as ArtCraft. **Always glance at this number before clicking** to catch misconfigurations (runtime accidentally bumped, resolution flipped to full when you meant a draft).
+The big Generate button. Higgsfield shows the **credit cost preview** for the configured generation before you click. **Always glance at this number before clicking** to catch misconfigurations (runtime accidentally bumped, resolution flipped to full when you meant a draft).
 
 ## MAGI-2 and Genjutsu
 
@@ -150,12 +146,11 @@ Take the result back to the orchestrator conversation: "Shot N kept" / "Shot N i
 - **A speaking character's voice changes from shot to shot** → build a `voicesheet` video character reference for that character, save it as an Element, and tell Claude it is a "video character reference sheet" whenever you tag it. Joey reports the voices then come out the same each time.
 - **Music plays under a clip** → Joey's current position (late 2026) is that Seedance 2.5's background music can't be reliably prompted out. Split the clip into stems in post (he uses Moises), drop the music stem, and rebuild room tone and sound design over it.
 - **An extension resets the scene or changes the light** → the continuation prompt didn't name the final frame of the clip, or didn't say the light continues across the join. Ask `shotcaller` to revise it.
-- **Hit your monthly generation cap** → upgrade tier, wait for cycle reset, or move shots that only need Seedance 2.0 limits and plain image references to ArtCraft (see `docs/artcraft-ui-guide.md`).
+- **Hit your monthly generation cap** → upgrade tier, or wait for the cycle to reset. To spend less on what is left: draft at 480p before the full-resolution pass (Seedance 2.5), send B-roll, establishing shots, crowds and environments to MAGI-2 through `magicut`, do image work in ChatGPT, and generate at 720p and upscale when the budget is tight (see `docs/upscale-guide.md`).
 
 ## See also
 
-- `docs/artcraft-ui-guide.md` — same walkthrough for ArtCraft (the lower-cost desktop option)
 - `docs/upscale-guide.md` — resolution advice and the Topaz recipe
-- `ai-film-director/SKILL.md` Step 5.0.1 — the orchestrator's first-time host setup walkthrough that points here
+- `ai-film-director/SKILL.md` Step 5.0.1 — the orchestrator's first-time Higgsfield setup walkthrough that points here
 - `CLAUDE.md` — the workspace-level overview of where Higgsfield fits in the full production stack
 - `shotcaller/SKILL.md`, `magicut/SKILL.md`, `motiondojo/SKILL.md`, `voicesheet/SKILL.md` — the prompt grammars this guide's features run

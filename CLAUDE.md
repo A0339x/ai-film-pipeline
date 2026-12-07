@@ -76,7 +76,7 @@ The tools Joey names as of November 2026, and where this repo suggests starting.
 | Video | Seedance 2.5 on Higgsfield; Seedance 2.0 | Written by `shotcaller`. On Higgsfield, 2.5 has a 480p draft option, Extend and Edit. |
 | Lower-cost video | MAGI-2 on Higgsfield | Written by `magicut`. In November 2026 Joey put it at 2.5 credits a second at 1080p against about 16 for Seedance 2.5, and 15–18 minutes per generation against about 5. |
 | Motion transfer | Genjutsu on Higgsfield | Written by `motiondojo`. May have no sound. |
-| Video platform | ArtCraft ([github.com/storytold/artcraft](https://github.com/storytold/artcraft)) **or** Higgsfield | Checked 6 December 2026: ArtCraft's price page lists Seedance 2.0 (Basic $10 a month, 1,000 credits, about 63 seconds of Seedance 2.0) and its studio page names Seedance 2.5, but we could not confirm 2.5, drafts, Extend or video references in the app, and nothing names MAGI-2 or Genjutsu. On ArtCraft, plan for Seedance 2.0 limits and plain `@imageN` tags unless the producer can see otherwise, and treat `voicesheet`, `magicut` and `motiondojo` as Higgsfield paths. The BMW M5 spot was made on ArtCraft. Higgsfield is where Joey works: Elements, Cinema Studio, Seedance 2.5 with drafts, Extend and Edit, MAGI-2, Genjutsu. |
+| Video platform | Higgsfield | Where Joey works and where this pipeline runs: Elements, Cinema Studio, Seedance 2.5 with drafts, Extend and Edit, MAGI-2, Genjutsu. Plans and promotions change; the producer's account page shows the current ones. See `docs/higgsfield-ui-guide.md`. |
 | Voices | ElevenLabs, Eleven v4 | Through `voicesheet`. |
 | Music | Suno | Hand-written style prompt + lyric sheet. See `templates/suno-music-prompt.md`. |
 | Stem separation | Moises | Seedance 2.5 can add background music that no prompt removes (Joey, October–November 2026). Split the clip into stems, drop the music, rebuild room tone and sound design. |
@@ -96,7 +96,7 @@ When the user opens this folder and asks for help:
 
 **Don't ask a video skill for a scene cold.** Seed it first. For `shotcaller`, in this order:
 
-1. **Say the Seedance version up front** — 2.0 or 2.5. It sets the limits (2.0: 15 s and 9 image references; 2.5: 30 s and 50). `shotcaller` asks once per session if you don't; the orchestrator records the answer for the project. On ArtCraft, assume 2.0 unless the producer can see 2.5 in their app.
+1. **Say the Seedance version up front** — 2.0 or 2.5. It sets the limits (2.0: 15 s and 9 image references; 2.5: 30 s and 50). `shotcaller` asks once per session if you don't; the orchestrator records the answer for the project.
 2. **Say how references are tagged.** If the producer has Higgsfield Elements, give the handles exactly as they appear (`@zara-ref-sheet`), or a screenshot of the Elements with the handle written on each card; the handle on the card is the tag, copied character for character. Never invent a handle. References attached as plain images are `@image1`, `@image2`… in attach order; videos are `@video1`, `@video2`…. A prompt can mix both.
 3. **Attach the references** — locked character sheets, environment plates, prop sheets. In Claude Code, read them from `references/`; on claude.ai, attach the images. Joey's habit: screenshot all the Elements and say what each one is, so Claude can see every tag next to its picture.
 4. **Mark any video character reference sheet** from `voicesheet` as one ("`@mira-voice` is a video character reference sheet"). `shotcaller` then lets that reference own the character's look, voice and performance.
@@ -207,7 +207,6 @@ Our own advice on top of the skills, and a `video-qa` check: brand marks, logos,
 ├── video-qa/                  — QC skill (ours)
 │   └── SKILL.md
 ├── docs/
-│   ├── artcraft-ui-guide.md
 │   ├── higgsfield-ui-guide.md
 │   ├── character-sheet-examples.md
 │   ├── upscale-guide.md

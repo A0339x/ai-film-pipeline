@@ -1,6 +1,6 @@
 ---
 name: video-qa
-description: "Quality control for AI video projects built on Higgsfield or ArtCraft. Systematically reviews every generated asset (face locks, outfit images, character sheets, scene plates, prop sheets, voicesheet video references, 480p drafts and full-resolution clips from Seedance, MAGI-2 or Genjutsu) against the locked references and bibles, then catches: character drift (face/hair/wardrobe slipping from the face lock and sheet), sheet defects (three-quarter panels, cast shadows on the gray field), environment continuity breaks (geometry, light, fog or rays in plates), prop inconsistency and scale drift, broken shot-to-shot connects (eyelines, screen direction, 30-degree jump cuts), prompt structure breaks (a prompt off its skill's spine, the wrong video skill for the shot), render style slips (plastic skin, CGI sheen, an animated style lock sliding), audio and voice problems (invented or misassigned lines, voice drift from a video character reference, unwanted background music), and brand/IP release risks (logos, plates, real likenesses). Pauses the user with evidence (frame stills paired with locked reference images, quoted prompt text), explains exactly what slipped and why, and walks them through the fix — handing back to castkit, scenecraft, shotcaller, magicut, motiondojo or voicesheet and its repair section, regenerating, returning, re-verifying. Three tiers: Quick (critical/high only), Standard (+medium), Exhaustive (+cosmetic). Produces a project health score with category breakdowns and a ship-readiness summary. Use whenever a user says 'qa my film', 'qc the project', 'review my video', 'check for drift', 'is this ready to ship', 'find issues', 'check consistency', 'audit my shots', 'check my draft', or after any significant generation batch in the ai-film-director pipeline."
+description: "Quality control for AI video projects built on Higgsfield. Systematically reviews every generated asset (face locks, outfit images, character sheets, scene plates, prop sheets, voicesheet video references, 480p drafts and full-resolution clips from Seedance, MAGI-2 or Genjutsu) against the locked references and bibles, then catches: character drift (face/hair/wardrobe slipping from the face lock and sheet), sheet defects (three-quarter panels, cast shadows on the gray field), environment continuity breaks (geometry, light, fog or rays in plates), prop inconsistency and scale drift, broken shot-to-shot connects (eyelines, screen direction, 30-degree jump cuts), prompt structure breaks (a prompt off its skill's spine, the wrong video skill for the shot), render style slips (plastic skin, CGI sheen, an animated style lock sliding), audio and voice problems (invented or misassigned lines, voice drift from a video character reference, unwanted background music), and brand/IP release risks (logos, plates, real likenesses). Pauses the user with evidence (frame stills paired with locked reference images, quoted prompt text), explains exactly what slipped and why, and walks them through the fix — handing back to castkit, scenecraft, shotcaller, magicut, motiondojo or voicesheet and its repair section, regenerating, returning, re-verifying. Three tiers: Quick (critical/high only), Standard (+medium), Exhaustive (+cosmetic). Produces a project health score with category breakdowns and a ship-readiness summary. Use whenever a user says 'qa my film', 'qc the project', 'review my video', 'check for drift', 'is this ready to ship', 'find issues', 'check consistency', 'audit my shots', 'check my draft', or after any significant generation batch in the ai-film-director pipeline."
 ---
 
 # Video QA — Quality Control for AI Video Projects
@@ -237,7 +237,7 @@ The candor disclaimer above still applies — multi-frame inspection makes the s
 
 ## DRAFT PASSES (480p)
 
-Seedance 2.5 on Higgsfield has a draft option: generate the shot at 480p, check it, then regenerate the same shot at full resolution. Joey describes the full-resolution pass as a new generation that keeps what the draft had, not an upscale. Drafts save to `clips/drafts/shot_<NN>_d<NN>.mp4`. Where the option exists, run QC on the draft before the producer pays for full resolution. MAGI-2 renders at 1080p only (as of November 2026), so `magicut` shots have no draft. On ArtCraft, nothing we could check on 2026-12-06 confirms a draft option (its price page lists Seedance 2.0); plan as if there is none unless the producer can see it in their own app.
+Seedance 2.5 on Higgsfield has a draft option: generate the shot at 480p, check it, then regenerate the same shot at full resolution. Joey describes the full-resolution pass as a new generation that keeps what the draft had, not an upscale. Drafts save to `clips/drafts/shot_<NN>_d<NN>.mp4`. Where the option exists, run QC on the draft before the producer pays for full resolution. MAGI-2 renders at 1080p only (as of November 2026), so `magicut` shots have no draft.
 
 **What a 480p frame can show:**
 - Framing and composition: who is in frame, where they stand, what the camera sees
@@ -577,7 +577,7 @@ These offer-to-write moments are where the QC skill earns its keep — it's not 
 
 Once the producer picks a fix path and confirms they want the artifact (re-prompt, new source generation, etc.), deliver it and issue the pause grammar:
 
-> **Run this in [Higgsfield / ArtCraft / ChatGPT, wherever this asset is made] now.**
+> **Run this in [Higgsfield / ChatGPT, wherever this asset is made] now.**
 > 1. [exact action — paste the corrected prompt + attach the corrected references in the order of its numbered reference list]
 > 2. [Seedance 2.5 on Higgsfield, when the fix is about framing, action or dialogue: run it as a 480p draft first and save it to `clips/drafts/shot_<##>_d<N+1>.mp4`.] Save the full-resolution result to `clips/shot_<##>_v<N+1>.mp4` (keep the broken version; don't overwrite)
 > 3. Tell me "Shot [#] fixed" or "Shot [#] still broken" so I can re-check.
@@ -926,7 +926,7 @@ When the producer picks a path, **offer to produce the fix artifact** (re-prompt
 
 On their nod, deliver the artifact + the pause grammar:
 
-> **Run this in [Higgsfield / ArtCraft / ChatGPT] now.**
+> **Run this in [Higgsfield / ChatGPT] now.**
 > 1. [exact action]
 > 2. Save to `clips/shot_<#>_v<N+1>.mp4` (or a draft first to `clips/drafts/shot_<#>_d<N+1>.mp4`)
 > 3. Tell me "Shot [#] fixed" so I can re-verify.

@@ -18,7 +18,7 @@
   <img src="docs/images/hero-m5-spot.jpg" alt="BMW M5 spot — built end-to-end with this pipeline" width="540">
 </p>
 
-<p align="center"><em>A 30-second BMW E39 M5 black-tie commercial — every shot built with this pipeline. Real-photo references → ChatGPT character sheets → Seedance shots on ArtCraft. Roughly one weekend, around $10 in generation credits.</em></p>
+<p align="center"><em>A 30-second BMW E39 M5 black-tie commercial — every shot built with this pipeline. Real-photo references → ChatGPT character sheets → Seedance shots. Roughly one weekend, around $10 in generation credits.</em></p>
 
 ---
 
@@ -86,7 +86,7 @@ Listed in the order a project meets them. A prompt is the text you paste into an
 
 | Skill | By | Role | What it does |
 |---|---|---|---|
-| **`ai-film-director`** | ours | Pipeline orchestrator | Leads you from a one-line idea through every phase of the project. Calls the other skills at the right moments, pauses while you generate on Higgsfield or ArtCraft, tells you where to save each file, and warns before you spend credits on shots that aren't ready. Two modes: guided (phases 0–7) or pro (five-step loop). |
+| **`ai-film-director`** | ours | Pipeline orchestrator | Leads you from a one-line idea through every phase of the project. Calls the other skills at the right moments, pauses while you generate on Higgsfield, tells you where to save each file, and warns before you spend credits on shots that aren't ready. Two modes: guided (phases 0–7) or pro (five-step loop). |
 | **`story-bible-builder`** | Joey | Story canon | Interviews you about your world and assembles one dense canon document: premise, thesis, timeline, factions, locations, world rules, relationships, production rules, and a deep section per character with quoted Speech, Movement and Stillness lines ready to paste into prompts. Saves to `projects/<name>/story-bible.md`. Optional; most useful for a story with a recurring cast. |
 | **`castkit`** | Joey | Character images | Five stations, run in order: face lock, additions (hair, piercings, tattoos, scars, expression sets), outfit build (after you approve a written outfit proposal), outfit replacement (puts your character into an outfit that exists on someone else), and character sheet (3 panels by default, all straight on; 6 panels on request). Photoreal or animated, always on a flat 18% gray field. In this repo it also builds sheets for hero props, vehicles and creatures. |
 | **`voicesheet`** | Joey | Speaking character reference | Walks you from nothing to a video character reference: a pangram (a short text that uses every sound of the language) tagged with emotions, a voice clip made in ElevenLabs, the clip on a black video frame, then a two-panel Seedance 2.5 prompt written with `shotcaller`. Saved as an Element on Higgsfield, the clip locks the character's look, voice and way of speaking in later shots. Optional. |
@@ -107,7 +107,7 @@ Two install paths. Pick whichever matches how you already work with Claude.
 If you're using the Claude desktop app, run this in **Cowork mode** — it's the right fit for AI film production specifically. Three reasons:
 
 1. **The Cowork Progress sidebar mirrors the pipeline's eight tracked phases (0–7).** Discovery → Worldbuilding → Character builds → World builds → Shot list → Generation → Music/Title → Post. Each phase shows up as a tracked step on the right-hand side as the orchestrator works through it. You always know where you are.
-2. **AI film production is async-heavy.** You step away to generate in ArtCraft, edit in your NLE, run Suno, come back the next day to look at locked clips. Cowork tasks persist across that — the plan stays visible, you can queue messages while the agent works, and resuming is one click.
+2. **AI film production is async-heavy.** You step away to generate in Higgsfield, edit in your NLE, run Suno, come back the next day to look at locked clips. Cowork tasks persist across that — the plan stays visible, you can queue messages while the agent works, and resuming is one click.
 3. **The interactive question UI is cleaner.** The orchestrator asks a lot of structured questions (mode pick, runtime, which video skill each shot uses, recurring characters yes/no). Cowork renders these as multi-choice pickers — click instead of type.
 
 **To use it:**
@@ -180,7 +180,7 @@ In a new Claude Code session (or claude.ai chat), say what you want to make:
 `ai-film-director` activates and asks two opening questions:
 
 1. **Are the other skills available?** (In Claude Code: yes, they're sibling folders in the repo — confirm and move on. On claude.ai: are the required zips installed? If not, install them first — handoffs need them.)
-2. **Pro mode or guided mode?** Guided walks you through phases 0–7 with structured gates — the right pick if it's your first time through **this pipeline** (even if you've used Higgsfield or ArtCraft before, the workflow itself is what guided teaches). Pro runs a five-step iterative loop for producers who've already shipped a project through this pipeline and want the gates as safety rails instead of teaching.
+2. **Pro mode or guided mode?** Guided walks you through phases 0–7 with structured gates — the right pick if it's your first time through **this pipeline** (even if you've used Higgsfield before, the workflow itself is what guided teaches). Pro runs a five-step iterative loop for producers who've already shipped a project through this pipeline and want the gates as safety rails instead of teaching.
 
 From there, the orchestrator leads. It will:
 
@@ -188,7 +188,7 @@ From there, the orchestrator leads. It will:
 - Build environment plates and prop sheets as shots call for them
 - Map your shot list beat-by-beat
 - Give each shot its video skill (`shotcaller` for Seedance by default, `magicut` for MAGI-2, `motiondojo` for motion transfer) and call it with the right context loaded
-- Pause for you to generate on Higgsfield or ArtCraft with explicit "save to this path, return when locked" handoffs
+- Pause for you to generate on Higgsfield with explicit "save to this path, return when locked" handoffs
 - Warn before you torch credits on shots that aren't yet earnable
 
 After generating a batch (or before final assembly), invoke `video-qa` to audit drift, continuity, and prompt-rule violations.
@@ -219,7 +219,7 @@ Multiple projects can coexist in one repo without colliding — switch between t
 
 ## Where to generate video — Seedance, MAGI-2 and Genjutsu
 
-The skills run inside Claude. The images and videos themselves are made on a separate platform (a "host"), where you paste the prompt a skill wrote and attach your reference images. The video skills write for four models. These are their limits as the skills state them:
+The skills run inside Claude. The videos themselves are made on a separate platform, where you paste the prompt a skill wrote and attach your reference images. This repo documents one platform for video: **Higgsfield**. The video skills write for four models. These are their limits as the skills state them:
 
 | Model | Skill | Longest clip | References per generation | Worth knowing |
 |---|---|---|---|---|
@@ -228,18 +228,18 @@ The skills run inside Claude. The images and videos themselves are made on a sep
 | MAGI-2 | `magicut` | 30 seconds, 1080p | 10 images, 5 videos, 5 audio clips | About a sixth of the credit cost of Seedance 2.5, and slower to come back. No 480p draft. |
 | Genjutsu | `motiondojo` | the length of your motion video | your character and location images, plus the motion video | Copies the movement or the camera path of a reference video. The clip may come back with no sound. |
 
-### Two hosts
+### What the pipeline uses on Higgsfield
 
-| If you're... | Use | What it can and cannot do (checked 6 December 2026) |
-|---|---|---|
-| **Starting out or on a budget** — a test, a music video, a brand spot, most first projects | **[ArtCraft](https://github.com/storytold/artcraft)**, an open-source desktop app | Its price page lists Seedance 2.0: the Basic plan is $10 a month for 1,000 credits, about 63 seconds of Seedance 2.0 video. It also sells one-time credit packs and can be used without a subscription. Its studio page names Seedance 2.5 too, but we could not confirm that Seedance 2.5, drafts, Extend or video references work in the app, and neither its pages nor its README name MAGI-2 or Genjutsu. So on ArtCraft, plan for Seedance 2.0 limits and plain `@image1`-style tags unless your own app shows otherwise, and treat `voicesheet`, `magicut` and `motiondojo` as Higgsfield paths. The BMW M5 spot at the top of this README was made entirely on ArtCraft. See [docs/artcraft-ui-guide.md](docs/artcraft-ui-guide.md). |
-| **Using Seedance 2.5, voice references, MAGI-2 or motion transfer**, or following Joey's method in full | **Higgsfield** | Joey works here, and this is where he shows each of these: Elements (saved references you tag by name in a prompt), Cinema Studio (projects and folders), Seedance 2.5 with drafts, Extend (continue a clip forward or backward) and Edit (change part of an existing video), MAGI-2, and Genjutsu. In November 2026 he put Seedance 2.5 at about 16 credits a second at 1080p and MAGI-2 at 2.5 credits a second. The CTRL production at the top of this README was made on Higgsfield. Joey's videos have been sponsored by Higgsfield since September 2026. See [docs/higgsfield-ui-guide.md](docs/higgsfield-ui-guide.md). |
+Joey works here, and this is where he shows each of these: Elements (saved references you tag by name in a prompt), Cinema Studio (projects and folders), Seedance 2.5 with drafts, Extend (continue a clip forward or backward) and Edit (change part of an existing video), MAGI-2, and Genjutsu. In November 2026 he put Seedance 2.5 at about 16 credits a second at 1080p and MAGI-2 at 2.5 credits a second. Plans and promotions change, so your account page shows what you pay. The CTRL production at the top of this README was made on Higgsfield. Higgsfield sponsors many of Joey's videos, and he says so in them. See [docs/higgsfield-ui-guide.md](docs/higgsfield-ui-guide.md).
 
-### The default recommendation for new users
+Joey says the prompts his skills write hold on other aggregators if the format is kept (title, references, runtime, prompt in a code block). This repo documents Higgsfield.
 
-Start cheap. Do the image work in ChatGPT (the image skills say how) and generate your first Seedance 2.0 shots on ArtCraft. The 30-second BMW spot above was made that way. Move to Higgsfield, for a month if you like, when a shot needs something this repo only uses there: Seedance 2.5 and its 30-second clips, drafts, Extend, a `voicesheet` voice reference, MAGI-2 or Genjutsu.
+### Ways to spend less
 
-Don't subscribe to several platforms before you know what you need.
+- **Draft at 480p first** (Seedance 2.5). Check framing, action and dialogue, then make the same shot again at full resolution.
+- **Send B-roll, establishing shots, crowds and environments to MAGI-2** through `magicut`.
+- **Do the image work in ChatGPT.** The image skills say how.
+- **Generate at 720p and upscale** when the budget is tight. See [docs/upscale-guide.md](docs/upscale-guide.md).
 
 ---
 
@@ -286,7 +286,7 @@ The two added skills (`ai-film-director` and `video-qa`) and the workspace templ
 │   └── SKILL.md
 ├── video-qa/                  — QC skill (ours)
 │   └── SKILL.md
-├── docs/                      — platform guides, sheet examples, upscale guide, upstream record
+├── docs/                      — Higgsfield guide, sheet examples, upscale guide, upstream record
 ├── templates/                 — empty templates (copied per project)
 │   ├── character-bible.md
 │   ├── environment-bible.md
@@ -341,7 +341,7 @@ For the curious: the tools Joey names in his videos as of November 2026, and whe
 | Prompt writing | Claude, with the skills | |
 | Faces and character sheets | Nano Banana Pro | Soul Cinema for cheap variations of a brand-new face. This repo suggests ChatGPT as the place to start image work. |
 | Outfits and scene plates | Seedream 5.0 Pro | He moves a Seedream outfit onto his character with `castkit`'s outfit replacement. |
-| Video | Seedance 2.5 on Higgsfield | 480p draft first, then the full-resolution pass. Seedance 2.0 on ArtCraft is this repo's lower-cost start. |
+| Video | Seedance 2.5 on Higgsfield | 480p draft first, then the full-resolution pass. |
 | Lower-cost video | MAGI-2 on Higgsfield | B-roll, establishing shots, crowds, environments. |
 | Motion transfer | Genjutsu on Higgsfield | |
 | Voices | ElevenLabs (Eleven v4) | Through `voicesheet`. |

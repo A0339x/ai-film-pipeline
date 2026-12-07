@@ -78,7 +78,7 @@ This phase is what separates a film from "the sickest poster of all time." Shots
 For each shot in the shot list (MAGI-2 and Genjutsu shots run here too):
 
 1. **Hand the shot to its video skill with the context loaded** — version, references, the shot-list entry, script or lyrics, story-bible lines (see the pre-flight list in `CLAUDE.md`). Reference tags are Element handles you give, or `@image1`, `@image2`… in attach order; Claude never invents a handle. Approve the pre-prompt check.
-2. **Paste the prompt into the host and attach the references in the numbered order the skill gives.** Set the aspect ratio in the tool.
+2. **Paste the prompt into Higgsfield and attach the references in the numbered order the skill gives.** Set the aspect ratio in the tool.
 3. **Draft first where you can.** Seedance 2.5 on Higgsfield can generate at 480p; check framing, action and dialogue, then regenerate the same shot at full resolution. Joey describes the full pass as a new generation that keeps what the draft had, not an upscale. Save drafts to `clips/drafts/shot_<NN>_d<NN>.mp4` and full takes to `clips/shot_<NN>_v<NN>.mp4`, never overwriting. MAGI-2 has no draft and takes longer per generation, so get the prompt right before you run it.
 4. **Extend rather than restart.** To carry a shot on, or pick up exactly where a clip ended, ask `shotcaller` to "extend this clip" and use Extend on Higgsfield. It keeps people where they were far better than a fresh prompt. Joey sometimes sees a slight contrast shift at the join, fixed with one slider in post.
 5. **Log every attempt** in `projects/<project-name>/generation-log.md` with the prompt, references used, and the result filename.

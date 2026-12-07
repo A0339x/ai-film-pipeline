@@ -9,7 +9,6 @@
 - **Emotional throughline (one sentence):**
 - **Music role:** scored by Suno track / diegetic only / silent
 - **Anchor moments / payoffs:** the 2–4 beats the whole film is built around — set time codes if known
-- **Video platform:** ArtCraft / Higgsfield. Where you run video. Asked once, at the start of Phase 5.
 - **Seedance version:** Seedance 2.0 / Seedance 2.5 / both. `shotcaller` asks once per session which one you run; write the answer here so every session starts from it. Per-generation caps: Seedance 2.0 is 15 s and 9 image references; Seedance 2.5 is 30 s and 50 image references; MAGI-2 (`magicut`) is 30 s, 1080p, up to 10 images, 5 videos and 5 audio clips.
 - **Color grade palette (optional):** 4–6 swatch hex palette + plain-English captions if locked at Step 0.5, e.g. `["#1a2832", "#4a5b6c", "#d8c8a0", "#e89a5e"]` (deep teal shadow, cool steel midtone, warm dusty highlight, sunset accent). `scenecraft`, `shotcaller` and `magicut` all read this line and tie each swatch to a source in frame. Skip this line if no palette was locked — each skill then uses its own default look.
 
