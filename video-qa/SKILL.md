@@ -703,7 +703,7 @@ A text check on the saved prompt behind each clip (`prompts/shot_<NN>_v<NN>.txt`
 **Right skill for the shot.** Every shot has a video skill in `shot-list.md`:
 - `shotcaller` (Seedance 2.0 or 2.5) is the default: any Seedance shot, and always for dialogue, lipsync, an extension of an existing clip, or a character with a video character reference.
 - `magicut` (MAGI-2 on Higgsfield): B-roll, establishing shots, crowds, environments, when the producer wants the cheaper, slower model.
-- `motiondojo` (Genjutsu on Higgsfield): a shot whose movement or camera path is copied from a reference video. No sound.
+- `motiondojo` (Genjutsu on Higgsfield): a shot whose movement or camera path is copied from a reference video. The clip may come back with no sound.
 
 - [ ] The prompt's spine matches the skill named in the shot list, and the model in `generation-log.md` matches the skill (a `magicut` prompt run on Seedance, or the reverse, is a finding).
 - [ ] Scripted dialogue, lipsync to a track, an extension, or a character tagged with a video character reference sheet in a `magicut` prompt → wrong skill. `magicut` has no section for them; they go to `shotcaller`.
@@ -735,7 +735,7 @@ A text check on the saved prompt behind each clip (`prompts/shot_<NN>_v<NN>.txt`
 - [ ] The motion video is never tagged — always "the attached motion transfer video"; every other reference is `<<<image_N>>>` in attach order.
 - [ ] Runtime equals the motion video's length (measure `references/motion/<label>.mp4` with the ffprobe duration command). Longer makes the model invent motion; shorter compresses it.
 - [ ] Performer count equals character count, roles assigned by labelled screen position; max four CRITICAL blocks.
-- [ ] AUDIO is diegetic with no music or lyrics (or the video's own audio, only when the producer asked). The clip itself comes back silent: Genjutsu does not generate audio.
+- [ ] AUDIO is diegetic with no music or lyrics (or the video's own audio, only when the producer asked). The clip may come back with no audio track, which is not a defect; a `motiondojo` clip that does have sound is checked against this AUDIO block like any other clip.
 
 **Image prompts,** when an image finding traces back to the prompt: a `castkit` prompt carries the right flat close with all five requirements, and a sheet carries each panel's orientation clause word for word; a `scenecraft` prompt is five unlabeled paragraphs (six for Plate B) with the overlay line word for word in paragraph 2.
 
@@ -828,7 +828,7 @@ Read "This skill cannot hear" first. Every item below is either a text check the
 
 - [ ] A lipsync track video (`audio/track_v01_slice_<NN>.mp4`) is whole seconds and the same length as the prompt's HEADER runtime.
 - [ ] A voice video (`references/characters/<working-name>/voice/voice-video.mp4`) is whole seconds, 5 to 15, as `voicesheet` Stage 4 requires.
-- [ ] Does the clip have an audio track? A Seedance or MAGI-2 clip normally does. A `motiondojo` clip is silent by design (Genjutsu does not generate audio; sound is added in the edit), so a missing audio track there is correct.
+- [ ] Does the clip have an audio track? A Seedance or MAGI-2 clip normally does. A `motiondojo` clip with no audio track is not a defect (sound is added in the edit); a `motiondojo` clip that does have sound is checked against its prompt's AUDIO block like any other clip.
 
 **Listening (producer reports, agent records):**
 

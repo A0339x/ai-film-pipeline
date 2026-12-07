@@ -17,13 +17,13 @@ The log has two column sets — **core** (fill every row) and **optional** (fill
 
 **Core columns (fill every row):**
 
-| # | Date | Tool | Purpose (skill, station or plate) | Refs | Credits | Result file | Kept? | Notes |
-|---|---|---|---|---|---|---|---|---|
-| 1 | YYYY-MM-DD | Nano Banana Pro | Char A face lock (`castkit` Station 0) | none | | `references/characters/char_a/face.png` | yes | `lock-01` |
-| 2 | YYYY-MM-DD | Nano Banana Pro | Char A first outfit (`castkit` Station 2) | `.../face.png` | | `references/characters/char_a/base.png` | yes | outfit proposal approved first |
-| 3 | YYYY-MM-DD | Nano Banana Pro | Char A 3-panel sheet (`castkit` Station 4) | `.../base.png` | | `references/characters/char_a/sheet.png` | yes | canonical |
-| 4 | YYYY-MM-DD | Seedream 5.0 Pro | Loft master plate (`scenecraft` Plate A) | none | | `references/environments/loft/wide.png` | yes | |
-| 5 | YYYY-MM-DD | ChatGPT | Loft reverse angle (`scenecraft` Plate C) | `.../wide.png` | | `references/environments/loft/reverse.png` | no | light copied from the master, not rewritten for the new vantage |
+| # | Date | Tool | Purpose (skill, station or plate) | Refs | Lock version | Credits | Result file | Kept? | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | YYYY-MM-DD | Nano Banana Pro | Char A face lock (`castkit` Station 0) | none | `lock-01` | | `references/characters/char_a/face.png` | yes | |
+| 2 | YYYY-MM-DD | Nano Banana Pro | Char A first outfit (`castkit` Station 2) | `.../face.png` | `lock-01` | | `references/characters/char_a/base.png` | yes | outfit proposal approved first |
+| 3 | YYYY-MM-DD | Nano Banana Pro | Char A 3-panel sheet (`castkit` Station 4) | `.../base.png` | `lock-01` | | `references/characters/char_a/sheet.png` | yes | canonical |
+| 4 | YYYY-MM-DD | Seedream 5.0 Pro | Loft master plate (`scenecraft` Plate A) | none | n/a | | `references/environments/loft/wide.png` | yes | |
+| 5 | YYYY-MM-DD | ChatGPT | Loft reverse angle (`scenecraft` Plate C) | `.../wide.png` | n/a | | `references/environments/loft/reverse.png` | no | light copied from the master, not rewritten for the new vantage |
 
 **Optional columns to add when relevant** (extend the table with these as needed):
 
@@ -65,8 +65,9 @@ The tagged pangram and the voice design description live in `references/characte
   - Video skill: `shotcaller` / `magicut` / `motiondojo`
   - Model and version: Seedance 2.0 / Seedance 2.5 / MAGI-2 / Genjutsu
   - Prompt (from the video skill): code block or `prompts/shot_01_v01.txt`
-  - References attached (with tags):
+  - References attached (in attach order, each with its tag, an Element handle or `@image1`, `@video1`…):
   - Resolution: 480p draft / 720p / 1080p
+  - Face lock version of each character in frame (`lock-01`…):
   - Credit cost:
   - Draft file (Seedance 2.5 on Higgsfield; skip if no draft pass): `clips/drafts/shot_01_d01.mp4` — what the draft showed about framing, action and dialogue:
   - Result file: `clips/shot_01_v01.mp4`

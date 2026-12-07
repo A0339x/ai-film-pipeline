@@ -144,7 +144,7 @@ This orchestrator does not write image or video prompts itself, and it does not 
 
 - **`magicut`** — writes MAGI-2 video prompts on a 15-slot spine, for Higgsfield. Owns: B-roll, establishing shots, crowds and environments when the producer wants the cheaper, slower model. Up to 30 seconds at 1080p, whole seconds only, under 15,000 characters. No dialogue system, no extensions, no lipsync.
 
-- **`motiondojo`** — writes Higgsfield Genjutsu prompts that copy the movement or camera path of a reference video onto the producer's characters and world. Owns: the three forms, the mouth lock, role assignment. The clip has no sound; sound comes in the edit.
+- **`motiondojo`** — writes Higgsfield Genjutsu prompts that copy the movement or camera path of a reference video onto the producer's characters and world. Owns: the three forms, the mouth lock, role assignment. Joey's skills page says Genjutsu does not generate sound, while `motiondojo` still writes an AUDIO block for the prompt. So a Genjutsu clip may come back silent. If it does, that is expected: add sound in the edit.
 
 - **`voicesheet`** — walks the producer through a speaking video character reference: a short Seedance 2.5 clip that locks a character's look, voice and way of performing dialogue. Uses ElevenLabs for the voice and `shotcaller` for the prompt. Optional prop scale reference.
 
@@ -169,7 +169,7 @@ Which skills a project needs:
 | `video-qa` | |
 
 - **In Claude Code (this repo):** all nine skills are folders in the repo, so nothing needs installing.
-- **On claude.ai:** the producer uploads the skills the project needs (Settings → Capabilities → Skills). The retired `banana-pro-director` and `cinema-worldbuilder` (the older image and video skills these replace) must be switched off there if they are still installed — they answer the same requests and Claude may load the old one. Switching off is one toggle; nothing is deleted.
+- **On claude.ai:** the producer uploads the skills the project needs (Settings → Customize → Skills → + Add). The retired `banana-pro-director` and `cinema-worldbuilder` (the older image and video skills these replace) must be switched off there if they are still installed — they answer the same requests and Claude may load the old one. Switching off is one toggle; nothing is deleted.
 
 Without the specialists, handoffs degrade silently and the orchestrator falls back to generic Claude prompt-writing — which produces prompts without the flat gray field, the plate structure, the prompt spines, the reference-tag rules, or the music suppression; without story-bible-builder, character voice/movement work degrades to generic description with no drift-resistant lock; without video-qa, drift goes uncaught. The source production team is explicit about this: *"Use the cinema director skill in Claude, not the web version, the skill. That's the whole difference."* (Zara, transcript 2.) Generic Claude writing prompts vs. specialist skill writing prompts is the difference between "your characters drift and you burn credits" and "your prompts land."
 
@@ -804,7 +804,7 @@ This is the phase the breakdown is emphatic about: *"You can generate the sickes
 |---|---|---|
 | `shotcaller` (the default) | Seedance 2.0 or 2.5 | Any Seedance shot. All scripted dialogue, lipsync to a track, extensions of a kept clip, and any character with a `voicesheet` video reference. |
 | `magicut` | MAGI-2 on Higgsfield | B-roll, establishing shots, crowds and environments, when the producer wants the cheaper, slower model. No dialogue system, no lipsync, no extensions. |
-| `motiondojo` | Genjutsu on Higgsfield | A shot whose body movement or camera path is copied from a reference video (a choreographer's routine, footage the producer shot themselves). No sound. |
+| `motiondojo` | Genjutsu on Higgsfield | A shot whose body movement or camera path is copied from a reference video (a choreographer's routine, footage the producer shot themselves). The clip may come back with no sound. |
 
 Joey's own split (November 2026): MAGI-2 for B-roll, establishing shots, crowds and environments; Seedance for dialogue, close-up performances and hero shots. MAGI-2 costs about a sixth of Seedance 2.5 at 1080p, but the same prompt took him 15–18 minutes against about 5 on Seedance — so it suits shots that aren't on a deadline. On ArtCraft, every shot is `shotcaller` (see the platform note).
 
@@ -1070,7 +1070,7 @@ Issue the instruction that matches the shot's video skill and the host the produ
 > 1. Paste the prompt above.
 > 2. Attach the motion video (`references/motion/<label>.mp4`) as the motion transfer video — it's attached separately and isn't tagged in the prompt. Then attach the images in the order the prompt numbers them (`<<<image_1>>>`, `<<<image_2>>>`…).
 > 3. Set the aspect ratio in the UI. The runtime equals the motion video's length exactly: longer makes the model invent motion past the end, shorter rushes it.
-> 4. Generate. The clip comes back with no sound — sound goes on in the edit.
+> 4. Generate. The clip may come back with no sound. If it does, sound goes on in the edit.
 > 5. Download, and tell me "Shot [#] kept" / "iterate" / "wasted." I'll move it to `clips/shot_<##>_v01.mp4`.
 
 #### Clip intake helper — Claude Code only (filesystem-native clip handling)
@@ -1246,7 +1246,7 @@ The director's last job is to make sure the user has everything to assemble the 
 4. **Edit assembly brief.** A short note for their editor of choice (DaVinci Resolve is free; Premiere and Final Cut work too):
    - Cut order from `shot-list.md`'s cut sheet
    - Music bed from `audio/`
-   - Where diegetic generated audio stays vs. where it's muted under music; Genjutsu (`motiondojo`) clips arrive silent and need sound added
+   - Where diegetic generated audio stays vs. where it's muted under music; a Genjutsu (`motiondojo`) clip may arrive with no sound, and if it does, sound is added in the edit
    - Title card placement (intro / outro / lower-third)
    - Color pass needed? (usually light — but an extended clip can shift contrast slightly at the join; one contrast adjustment matches it)
    - Failed generations are takes: a usable few seconds from an "iterate" or "wasted" attempt that was kept can fill a cut.
@@ -1502,14 +1502,14 @@ Respond with this first, before anything else. **In Claude Code**, all nine skil
 > - `magicut` (MAGI-2 prompts — cheaper B-roll, crowds, environments on Higgsfield)
 > - `motiondojo` (Genjutsu motion transfer — copying movement from a reference video, on Higgsfield)
 >
-> They should be installed in claude.ai (Settings → Capabilities → Skills) alongside this one, or my handoffs degrade to generic Claude prompt-writing — which loses the flat gray character plates, the plate structure, the prompt spines, the reference-tag rules, the drift-resistant voice locks, and the QC rigor that make prompts actually land. Zara from the source production team puts it this way: *"Use the skill, not the web version. That's the whole difference."*
+> They should be installed in claude.ai (Settings → Customize → Skills → + Add) alongside this one, or my handoffs degrade to generic Claude prompt-writing — which loses the flat gray character plates, the plate structure, the prompt spines, the reference-tag rules, the drift-resistant voice locks, and the QC rigor that make prompts actually land. Zara from the source production team puts it this way: *"Use the skill, not the web version. That's the whole difference."*
 >
 > One more thing: if you still have the older `banana-pro-director` or `cinema-worldbuilder` installed, switch them off in the same settings list. `castkit`, `scenecraft` and `shotcaller` replace them, and the old ones answer the same requests. It's one toggle each; nothing is deleted.
 >
 > **Quick check — are `castkit`, `scenecraft`, `shotcaller` and `video-qa` installed, and the two old skills switched off? (Add `story-bible-builder`, `voicesheet`, `magicut` or `motiondojo` too if you already know this project needs them.)**
 >
 > - **Yes** → continuing to the mode question.
-> - **No / not sure** → pause here. Head to claude.ai → Settings → Capabilities → Skills, upload what's missing and switch off the old ones, then come back. I'll wait. Better to install now than burn credits on degraded prompts.
+> - **No / not sure** → pause here. Head to claude.ai → Settings → Customize → Skills → + Add, upload what's missing and switch off the old ones, then come back. I'll wait. Better to install now than burn credits on degraded prompts.
 
 If the user confirms install, proceed to Step 2. If they aren't sure, ask them to test by typing into a separate claude.ai chat: *"write me a quick Seedance prompt for a test scene"* — if `shotcaller` is installed, it'll activate and ask which Seedance version you're on and whether you have Higgsfield Elements before its pre-prompt check. If a generic prompt comes back, the skill isn't installed; if it mentions modes M1–M5 or a ten-block format, the old `cinema-worldbuilder` is still on.
 

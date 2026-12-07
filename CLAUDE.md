@@ -54,7 +54,7 @@ Seven are by Joey (YouTube @noisygroup) and are kept word for word as he wrote t
 
 - **`magicut`** — MAGI-2 video prompts on a locked 15-slot spine that opens with a plain-language SYNOPSIS. Up to 30 s at 1080p, up to 10 images, 5 videos and 5 audio clips, every prompt under 15,000 characters, runtime and shot boundaries in whole seconds. One action per shot; every cut changes lens, height and angle together; crowds desynced; environment written as behaviour. `@image1…` tags by default, Element handles if the producer gives them. No dialogue system, no extensions, no lipsync protocol, no 480p draft.
 
-- **`motiondojo`** — Higgsfield Genjutsu motion-transfer prompts. Three forms: **Body Copy** (exact motion, camera matches the video), **Camera Copy** (only the camera path), **Body Copy, New Camera** (exact motion, rebuilt handheld camera). Every prompt opens with a hard mouth lock (closed, exact words from a transcript the producer supplies, or match the mouth). The motion video is attached separately and never tagged; every other reference is `<<<image_N>>>` in attach order. Runtime equals the motion video's length. The clip has no sound.
+- **`motiondojo`** — Higgsfield Genjutsu motion-transfer prompts. Three forms: **Body Copy** (exact motion, camera matches the video), **Camera Copy** (only the camera path), **Body Copy, New Camera** (exact motion, rebuilt handheld camera). Every prompt opens with a hard mouth lock (closed, exact words from a transcript the producer supplies, or match the mouth). The motion video is attached separately and never tagged; every other reference is `<<<image_N>>>` in attach order. Runtime equals the motion video's length. Joey's skills page says Genjutsu does not generate sound, while `motiondojo` still writes an AUDIO block for the prompt. So a Genjutsu clip may come back silent. If it does, that is expected: add sound in the edit.
 
 ### Our two (lead the user, check the work)
 
@@ -75,7 +75,7 @@ The tools Joey names as of November 2026, and where this repo suggests starting.
 | Outfits and scene plates | Seedream 5.0 Pro (also Nano Banana Pro) | Joey builds outfits in Seedream, then moves them onto the character with `castkit` Station 3 (outfit replacement), because Seedream gets faces wrong. `scenecraft` writes for either model; on Seedream it uses HEX colors and quoted in-world text. |
 | Video | Seedance 2.5 on Higgsfield; Seedance 2.0 | Written by `shotcaller`. On Higgsfield, 2.5 has a 480p draft option, Extend and Edit. |
 | Lower-cost video | MAGI-2 on Higgsfield | Written by `magicut`. In November 2026 Joey put it at 2.5 credits a second at 1080p against about 16 for Seedance 2.5, and 15–18 minutes per generation against about 5. |
-| Motion transfer | Genjutsu on Higgsfield | Written by `motiondojo`. No sound. |
+| Motion transfer | Genjutsu on Higgsfield | Written by `motiondojo`. May have no sound. |
 | Video platform | ArtCraft ([github.com/storytold/artcraft](https://github.com/storytold/artcraft)) **or** Higgsfield | Checked 6 December 2026: ArtCraft's price page lists Seedance 2.0 (Basic $10 a month, 1,000 credits, about 63 seconds of Seedance 2.0) and its studio page names Seedance 2.5, but we could not confirm 2.5, drafts, Extend or video references in the app, and nothing names MAGI-2 or Genjutsu. On ArtCraft, plan for Seedance 2.0 limits and plain `@imageN` tags unless the producer can see otherwise, and treat `voicesheet`, `magicut` and `motiondojo` as Higgsfield paths. The BMW M5 spot was made on ArtCraft. Higgsfield is where Joey works: Elements, Cinema Studio, Seedance 2.5 with drafts, Extend and Edit, MAGI-2, Genjutsu. |
 | Voices | ElevenLabs, Eleven v4 | Through `voicesheet`. |
 | Music | Suno | Hand-written style prompt + lyric sheet. See `templates/suno-music-prompt.md`. |
@@ -257,7 +257,7 @@ Our own advice on top of the skills, and a `video-qa` check: brand marks, logos,
         │   │   └── scale.mp4                 — optional prop scale reference (voicesheet Stage 8)
         │   ├── motion/<label>.mp4            — motion transfer source videos (motiondojo)
         │   └── titles/title_card_v01.png
-        ├── prompts/                          — e.g. shot_01_v01.txt
+        ├── prompts/                          — every video prompt, `motiondojo` included: shot_<NN>_v<NN>.txt
         ├── qc-reports/
         └── clips/
             ├── shot_01_v01.mp4               — full-resolution takes, never overwritten

@@ -9,8 +9,9 @@
 - **Emotional throughline (one sentence):**
 - **Music role:** scored by Suno track / diegetic only / silent
 - **Anchor moments / payoffs:** the 2–4 beats the whole film is built around — set time codes if known
-- **Video model for this project:** Seedance 2.0 / Seedance 2.5 / both. `shotcaller` asks once per session which one you run; write the answer here so every session starts from it. Per-generation caps: Seedance 2.0 is 15 s and 9 image references; Seedance 2.5 is 30 s and 50 image references; MAGI-2 (`magicut`) is 30 s, 1080p, up to 10 images, 5 videos and 5 audio clips.
-- **Color grade palette (optional):** 4–6 swatch hex palette + plain-English captions if locked at Phase 0.5, e.g. `["#1a2832", "#4a5b6c", "#d8c8a0", "#e89a5e"]` (deep teal shadow, cool steel midtone, warm dusty highlight, sunset accent). `scenecraft`, `shotcaller` and `magicut` all read this line and tie each swatch to a source in frame. Skip this line if no palette was locked — each skill then uses its own default look.
+- **Video platform:** ArtCraft / Higgsfield. Where you run video. Asked once, at the start of Phase 5.
+- **Seedance version:** Seedance 2.0 / Seedance 2.5 / both. `shotcaller` asks once per session which one you run; write the answer here so every session starts from it. Per-generation caps: Seedance 2.0 is 15 s and 9 image references; Seedance 2.5 is 30 s and 50 image references; MAGI-2 (`magicut`) is 30 s, 1080p, up to 10 images, 5 videos and 5 audio clips.
+- **Color grade palette (optional):** 4–6 swatch hex palette + plain-English captions if locked at Step 0.5, e.g. `["#1a2832", "#4a5b6c", "#d8c8a0", "#e89a5e"]` (deep teal shadow, cool steel midtone, warm dusty highlight, sunset accent). `scenecraft`, `shotcaller` and `magicut` all read this line and tie each swatch to a source in frame. Skip this line if no palette was locked — each skill then uses its own default look.
 
 ## Cast index
 
@@ -42,17 +43,18 @@ Fields below are split into **core** (fill these for every shot — they're what
 
 **Core (fill for every shot):**
 
-- **Video skill:** `shotcaller` (the default: any Seedance shot, all dialogue, lipsync, extensions, and any character with a video character reference) / `magicut` (MAGI-2: B-roll, establishing shots, crowds, environments) / `motiondojo` (Genjutsu: movement or camera path copied from a reference video; the clip has no sound)
+- **Video skill:** `shotcaller` (the default: any Seedance shot, all dialogue, lipsync, extensions, and any character with a video character reference) / `magicut` (MAGI-2: B-roll, establishing shots, crowds, environments) / `motiondojo` (Genjutsu: movement or camera path copied from a reference video; the clip may come back with no sound)
 - **Model and version:** Seedance 2.0 / Seedance 2.5 / MAGI-2 / Genjutsu
 - **Runtime:** Xs, in whole seconds. Within the model's cap (see Concept). Runtime available is not runtime required. Two camera vantages on the same action are two generations. For `motiondojo`, the runtime is exactly the length of the motion video.
 - **Shots inside this generation:** 1 continuous shot / N shots (the count of hard cuts the prompt writes)
 - **In-frame characters & looks:** [working name → look key]; [working name → look key]
+- **What every person in frame is doing:** [the speaker and every listener or bystander, in things you can see: fidgeting with a phone, wiping the counter, slowly pacing. A character with nothing to do tends to stand frozen.]
 - **Location:** [from location index]
 - **References and their tags:** [filename → tag] — the tag is an Element handle you gave Claude, or `@image1`, `@image2`… in attach order; `@video1` for a video such as a lipsync track. Never invent a handle. For `motiondojo`, list the motion video too (`references/motion/<label>.mp4`).
 - **What the viewer sees:** [the action arc across the duration]
 - **Connects from Shot ##:** [what the previous shot ended on that this opens against; if this clip extends an earlier clip, name it, e.g. `extends clips/shot_03_v01.mp4`]
 - **Connects to Shot ##:** [what this shot ends on that the next opens against]
-- **Status:** planned / prompted / generated / locked / cut
+- **Status:** planned / prompted / drafted / generated / locked / cut
 
 **Optional (fill when relevant, skip when not):**
 
@@ -83,5 +85,7 @@ A compressed list once everything is mapped — title + runtime per shot in deli
 | 01 | [shot title] | 10s | `shotcaller` | planned |
 | 02 | [...] | 8s | `magicut` | planned |
 | 03 | [...] | 6s | `shotcaller` | planned |
+
+Status values: planned / prompted / drafted (a 480p draft exists and is being checked) / generated / locked / cut.
 
 **Total mapped runtime:** Xs

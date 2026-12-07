@@ -28,12 +28,15 @@
   [paste the face lock prompt here once it's locked]
   ```
 
+- **Element handle (Higgsfield, as saved; leave blank until it exists):** [`@handle`, copied exactly]
+
 ## Character sheets
 
 > **Why this can't be skipped:** without a locked sheet, the character drifts by Shot 3. Every regeneration trying to recover the face costs credits the shot list can't afford.
 
 - **Sheet of the first outfit:** `references/characters/<working-name>/sheet.png`
 - **Sheet of a further outfit:** `references/characters/<working-name>/sheet_<short-name>.png`
+- **Element handles for the sheets and outfit images (Higgsfield, as saved):** [file → `@handle`; copied exactly; leave blank until it exists]
 - **Prompt used (`castkit` Station 4):**
   ```
   [paste the 3-panel prompt here once it's locked]
@@ -114,6 +117,7 @@ For each additional look (festival, press, casual, sleepwear, etc.), copy a bloc
 
 Skip this section for silent characters and one-off speakers. It needs a finished sheet from `castkit` before the last step, and a Seedance 2.5 project on Higgsfield.
 
+- **Voice lock:** made / skipped (if skipped, say so here, so a later session does not offer it again)
 - **Language:**
 - **Personality (two or three adjectives):** [how they come across — e.g. cool, controlled, dry]
 - **Tagged pangram and voice design description:** `references/characters/<working-name>/voice/pangram.md`

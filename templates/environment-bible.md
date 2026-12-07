@@ -27,6 +27,7 @@ A single paragraph that any future prompt can paste in. Use the structure from t
 
 - **Wide reference:** `references/environments/<location-name>/wide.png`
 - **Plate type and model:** Plate A (environment) on Nano Banana Pro / Seedream 5.0 Pro / ChatGPT
+- **Element handle (Higgsfield, as saved; leave blank until it exists):** [`@handle`, copied exactly]
 - **Prompt used:**
   ```
   [paste the environment plate prompt]

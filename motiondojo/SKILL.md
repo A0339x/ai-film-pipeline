@@ -14,7 +14,7 @@ Genjutsu prompts are **lean**. The references carry identity; the prompt carries
 <!-- ai-film-pipeline: local addition start -->
 ### Where this skill sits in the film pipeline
 
-Use it instead of `shotcaller` for a shot whose movement comes from a reference video. Characters come from `castkit` sheets and locations come from `scenecraft` plates; attach them as the `<<<image_N>>>` references. Genjutsu does not generate audio, so the clip has no sound. Add sound in the edit.
+Use it instead of `shotcaller` for a shot whose movement comes from a reference video. Characters come from `castkit` sheets and locations come from `scenecraft` plates; attach them as the `<<<image_N>>>` references. Joey's skills page says Genjutsu does not generate sound, while `motiondojo` still writes an AUDIO block for the prompt. So a Genjutsu clip may come back silent. If it does, that is expected: add sound in the edit.
 <!-- ai-film-pipeline: local addition end -->
 
 ---
@@ -433,5 +433,5 @@ Save each file under the project root:
 |---|---|
 | Motion transfer source video | `references/motion/<label>.mp4` |
 | Finished clip | `clips/` (for example `clips/shot_01_v01.mp4`) |
-| Prompt | `prompts/` |
+| Prompt | `prompts/shot_<NN>_v<NN>.txt` (for example `prompts/shot_01_v01.txt`) |
 <!-- ai-film-pipeline: local addition end -->

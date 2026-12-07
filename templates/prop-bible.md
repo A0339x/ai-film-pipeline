@@ -9,6 +9,7 @@ For every hero prop, creature, vehicle, weapon, or anchored object that recurs a
 - **Type:** hero prop / creature / vehicle / weapon / signage / wardrobe item
 - **First appearance:** Shot ##
 - **Total appearances:** [count]
+- **Real size:** [centimetres or inches, as measured or as the real object is listed; the video skill states it against a body part]
 - **Real object?** Yes / No. If yes, list the real photos you have (press or product shots, owner photos, listing photos). They lock badging, stitching and gauge numerals that generation tends to get wrong, and cost nothing to generate. Keep each one as its own full-size image, one angle or detail per file, not tiled into a grid, so a later prompt can attach only the one it needs.
 
 ### Locked visual description
@@ -26,6 +27,7 @@ A self-contained paragraph that can paste into a `shotcaller` or `magicut` ASSET
 ### Reference sheet
 
 - **File:** `references/props/<prop-name>/sheet.png`
+- **Element handle (Higgsfield, as saved; leave blank until it exists):** [`@handle`, copied exactly]
 - **Layout:** 3-panel object sheet from the "OBJECT AND CREATURE SHEETS" section of `castkit` — LEFT dead-on front · CENTER true 90-degree side profile (or a dead-on rear when the back carries the identity) · RIGHT signature detail. Skip the sheet if real photos already cover the angles the shots need.
 - **Prompt used:**
   ```

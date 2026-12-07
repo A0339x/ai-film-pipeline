@@ -26,7 +26,7 @@ For any project with recurring characters and a narrative through-line (not a si
 
 The bible saves to `projects/<project-name>/story-bible.md`. Once it exists, the video skills pull each character's Speech line into the voice and delivery of their lines, and the Movement and Stillness lines into how they act, so a character doesn't drift from shot to shot. Skip this step for single-scene or dialogue-free projects.
 
-### Step 1.1 — Script, logline, synopsis, beat sheet
+### Step 1.0.5 — Script and beat sheet (story-driven projects)
 
 Joey's habit before any asset: write the script, boil it down to a logline (one sentence), then a synopsis (the whole story start to finish, briefly), then a beat sheet (a dense, bullet-like list of every key moment, with the important dialogue). In the beat sheet, answer *what is every character doing at this exact moment?* — fast or slow, restless or still — or they will stand and stare. Give the story room to breathe: time to walk somewhere, react, glance. Then go through the beat sheet and tag every asset it needs: main and background characters, the versions of each, locations, props.
 

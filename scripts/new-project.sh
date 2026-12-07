@@ -114,7 +114,7 @@ Project workspace scaffolded $(date '+%Y-%m-%d') by \`scripts/new-project.sh\`.
 | \`clips/\` | Full-resolution video takes (\`shot_01_v01.mp4\`) |
 | \`clips/drafts/\` | 480p draft passes (\`shot_01_d01.mp4\`) |
 | \`audio/\` | Suno track (\`track_v01.mp3\`), whole-second track videos for lipsync (\`track_v01_slice_<NN>.mp4\`), diegetic SFX from libraries |
-| \`prompts/\` | Saved prompt text per shot (optional, for traceability) |
+| \`prompts/\` | Saved video prompts, one per attempt (\`shot_<NN>_v<NN>.txt\`), from every video skill including \`motiondojo\` |
 | \`qc-reports/\` | Saved video-qa reports for this project |
 
 ## What's gitignored
@@ -127,7 +127,7 @@ This entire \`projects/$PROJECT_NAME/\` folder is gitignored by default. Project
 
 ## Inspiration
 
-If you want to see what's possible with this skill set, check out **CTRL** — an AI-generated K-Pop group created by Joey (@acornjoey), a director in NYC. Seven of the nine skills in this repo are Joey's own free skills (his page: https://tinyurl.com/joey-skills); \`ai-film-director\` and \`video-qa\` are ours.
+If you want to see what's possible with this skill set, check out **CTRL** — an AI-generated K-Pop group created by Joey (@joeysnoisygroup), a director in NYC. Seven of the nine skills in this repo are Joey's own free skills (his page: https://tinyurl.com/joey-skills); \`ai-film-director\` and \`video-qa\` are ours.
 
 [Watch CTRL on Instagram](https://www.instagram.com/p/DXb_GzZDmOy/)
 
@@ -162,7 +162,7 @@ echo "  2. Rename the placeholder bibles to match your project's working names"
 echo "  3. Open Claude Code in this folder, or open claude.ai — start the orchestrator"
 echo ""
 echo "Need inspiration? Check out CTRL — an AI-generated K-Pop group by"
-echo "Joey (@acornjoey), a director in NYC. Seven of the nine skills in this"
+echo "Joey (@joeysnoisygroup), a director in NYC. Seven of the nine skills in this"
 echo "repo are his free skills (https://tinyurl.com/joey-skills)."
 echo "  https://www.instagram.com/p/DXb_GzZDmOy/"
 echo "If you follow him, mention that a0339x sent you."

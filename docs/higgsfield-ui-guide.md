@@ -118,7 +118,7 @@ The big Generate button. Higgsfield shows the **credit cost preview** for the co
 ## MAGI-2 and Genjutsu
 
 - **MAGI-2** (`magicut`). Joey's split: MAGI-2 for B-roll, establishing shots, crowds and environments; Seedance for dialogue, close-up performances and the shots that have to be perfect. As of 2026-11-27 he puts it at about a sixth of Seedance 2.5's price at 1080p, with some free generations at launch, but slower: about 15 to 18 minutes against about 5 for the same prompt. He has not shown lipsync, voice consistency, Extend or drafts on MAGI-2, so send those shots to Seedance.
-- **Genjutsu** (`motiondojo`). It copies body motion, camera movement or both from a reference video onto your characters in your world. It makes a clip with no sound, so sound comes in the edit. Joey's own costs: about 900 credits for a mirror-and-dragon scene and about 250 for a dance test. He gives no reference-video length limit, performer count or per-second price. He advises filming your own reference footage (or hiring a choreographer) rather than lifting scenes from films.
+- **Genjutsu** (`motiondojo`). It copies body motion, camera movement or both from a reference video onto your characters in your world. Joey's skills page says Genjutsu does not generate sound, while `motiondojo` still writes an AUDIO block for the prompt. So a Genjutsu clip may come back silent. If it does, that is expected: add sound in the edit. Joey's own costs: about 900 credits for a mirror-and-dragon scene and about 250 for a dance test. He gives no reference-video length limit, performer count or per-second price. He advises filming your own reference footage (or hiring a choreographer) rather than lifting scenes from films.
 
 ## Per-shot generation checklist
 
