@@ -12,7 +12,7 @@
   <img src="docs/images/ctrl-arcade.jpg" width="800" alt="CTRL — BTS arcade scene in the loft, two members at the cabinet with toy light guns, third member visible on the couch">
 </p>
 
-<p align="center"><em>The two specialist skills in this repo are built on top of Joey's original work for <strong>CTRL</strong> — an AI-generated K-Pop group. On-stage performance frames, tight subject portraits, behind-the-scenes life in the loft — every shot AI-built. <a href="https://youtu.be/kIxZJL4snE0">Watch CTRL's new music video "OUR TURN" on YouTube</a> · directed by Joey (<a href="https://www.instagram.com/acornjoey/">@acornjoey</a>), NYC. If you follow him, mention that a0339x sent you.</em></p>
+<p align="center"><em>Seven of the nine skills in this repo are Joey's own. He is the director behind <strong>CTRL</strong>, an AI-generated K-Pop group. On-stage performance frames, tight subject portraits, behind-the-scenes life in the loft — every shot AI-built. <a href="https://youtu.be/kIxZJL4snE0">Watch CTRL's new music video "OUR TURN" on YouTube</a> · directed by Joey (<a href="https://www.instagram.com/acornjoey/">@acornjoey</a>), NYC. If you follow him, mention that a0339x sent you.</em></p>
 
 <p align="center">
   <img src="docs/images/hero-m5-spot.jpg" alt="BMW M5 spot — built end-to-end with this pipeline" width="540">
@@ -48,15 +48,15 @@ The rest of this README (install paths, skill anatomy, platform recommendations,
 
 ---
 
-End-to-end skill set for making cinema-grade AI videos in Higgsfield without burning credits on shots that drift. Five skills work together: two specialists that write the prompts, one content-authoring skill that locks your world and character voices into canon, one orchestrator that leads you through the whole project, and one QC supervisor that catches drift before it ships. Runs in **Claude Code (recommended — easiest install)** or **claude.ai (web/desktop app)**.
+End-to-end skill set for making cinema-grade AI videos in Higgsfield without burning credits on shots that drift. Nine skills work together. Seven are by Joey: six write the image and video prompts, and one interviews you to lock your story world and characters into a canon document. Two are ours: an orchestrator that leads you through the whole project, and a quality-control (QC) supervisor that catches drift before it ships. Runs in **Claude Code (recommended — easiest install)** or **claude.ai (web/desktop app)**.
 
-Built on top of original skills by **Joey** (the creator of the AI-built K-Pop short film [*CTRL: Hunters*](https://youtu.be/sVib0X-PvsY)) — extended with a guided orchestrator + QC layer to walk first-time users through the workflow.
+Built on the free skills of **Joey** (the creator of the AI-built K-Pop short film [*CTRL: Hunters*](https://youtu.be/sVib0X-PvsY)), with a guided orchestrator and a QC layer added to walk first-time users through the workflow.
 
 ---
 
 ## Scope — what this is and what it isn't
 
-**This is the pre-production and asset-generation pipeline.** It gets you everything you need to assemble a finished film: locked character sheets, environment plates, hero prop sheets, Seedance video clips, an original Suno music track, a title card, and a full shot list and generation log to organize it all.
+**This is the pre-production and asset-generation pipeline.** It gets you everything you need to assemble a finished film: locked character sheets, environment plates, hero prop sheets, video clips (from Seedance, MAGI-2 or Genjutsu), an original Suno music track, a title card, and a full shot list and generation log to organize it all.
 
 **This is NOT a video editor.** The skills don't cut, color, conform, master, or assemble. Once you have your clips, music, and title card, you take them into a real NLE (DaVinci Resolve, Premiere, Final Cut, etc.) and edit the film yourself. The pipeline ends at "you have all the parts" — the assembly is on you.
 
@@ -66,29 +66,35 @@ Think of it as the difference between a production crew and a post-production ed
 
 A complete operating system for the *creation* side of AI video projects in Higgsfield:
 
-- **Character consistency across hundreds of generations.** Lock a character once, reuse forever. The skills enforce naming discipline, locked photoreal stacks, and 3-panel reference sheets (headless full-body front, full-body rear with head, tight chest-up face lock — one face on the whole sheet, roughly double the resolution per cell of the old 6-panel format) that keep faces from drifting by Shot 3.
-- **Voice consistency across an entire cast.** `story-bible-builder` interviews you into a per-character canon — locked, prompt-ready quoted Speech / Movement / Stillness lines — so every Seedance shot pulls the same voice instead of reinventing it take to take. Build it once with "build a story bible," then every `cinema-worldbuilder` prompt for that character reads from it.
-- **Cinema-grade camera grammar.** Five locked cinema modes (Narrative / Studio / Action / Performance / Atmospheric), each with its own ARRI body, lens stack, filtration, and Kodak film emulation grade. Prompts come out looking like they were shot, not rendered.
-- **Credit savings by design.** Pitfall flags fire before you generate shots that won't earn — character not locked, runtime overshoot past Seedance's 15s reliability window, mode mismatch, music language leaking into video prompts, brand contamination. The source production team burned ~7,500 credits on their first project; their post-mortem said they could have done it in 3,000 with this workflow in hand.
-- **Guided pipeline for first-timers, lean iterative loop for pros.** Two operating modes per skill, switchable mid-project. Newbies get walked through seven structured phases. Pros run a five-step iterative loop with just-in-time builds.
-- **QC before ship.** A dedicated skill audits the project against locked bibles — eight scored categories in guided mode, three lean checks (drift / continuity / prompt audit) in pro mode. Pause-with-evidence, prescribed fix path, hand back to the right specialist to regenerate.
+- **Character consistency across hundreds of generations.** Lock a character once, reuse it in every shot. `castkit` builds each character in a fixed order: a face lock (a chest-up reference image of the face), then each outfit on that face, then a 3-panel character sheet (headless full-body front, full-body rear, tight chest-up face, every panel straight on). Every reference image sits on a flat 18% gray background with no shadows, so no lighting gets baked in and carried into later shots.
+- **Voice consistency across an entire cast.** `story-bible-builder` interviews you into a per-character canon with prompt-ready Speech, Movement and Stillness lines, so the video prompts describe each character the same way every time. For a character who speaks in several shots, `voicesheet` goes further: it builds a short video reference that locks the face, outfit and the actual voice (made in ElevenLabs), for Seedance 2.5 on Higgsfield.
+- **Cinema-grade camera grammar.** The video skills write every prompt on a fixed order of sections (16 in `shotcaller`, 15 in `magicut`): who is where, what each person does second by second, the lens in degrees of field of view, how the camera moves, how light and air behave, what is heard, and what must not drift. Prompts come out looking like they were shot, not rendered.
+- **Credit savings by design.** Pitfall flags fire before you generate shots that won't earn: a character not locked yet, a runtime past the model's limit, music language in a video prompt, the wrong video skill for the shot. The workflow also builds in Joey's money-saving habits: a cheap 480p draft before the full-resolution take where the model offers one, and the lower-cost MAGI-2 model for B-roll.
+- **Guided pipeline for first-timers, lean iterative loop for pros.** The orchestrator and the QC skill each have two operating modes, switchable mid-project. Newbies get walked through eight structured phases (0–7). Pros run a five-step iterative loop with just-in-time builds.
+- **QC before ship.** A dedicated skill audits the project against locked bibles — eight scored categories in guided mode, three lean checks (drift / continuity / prompt audit) in pro mode. Pause-with-evidence, prescribed fix path, hand back to the right skill to regenerate.
 - **Multi-frame drift detection.** QC uses `ffmpeg` to extract frames at 1 fps from every generated clip, then compares each frame against the locked references. Catches within-clip drift that single-thumbnail audit misses — wrong-generation prop slips (e.g. an E39 M5 with E46 taillights), identity wobble across a long take, animation artifacts at specific moments, hand-through-wheel clipping, etc. Cross-platform install paths documented; graceful fallback paths for users who can't install ffmpeg.
 - **Multi-project workspace.** One repo, many films. Each project lives in its own `projects/<project-name>/` folder with isolated bibles, references, clips, and QC reports. A single `scripts/new-project.sh` command scaffolds a fresh project workspace from the bundled templates. Projects don't collide; you can be running a music video, a brand spot, and a short film concurrently without their assets stepping on each other.
-- **Real-world references over AI-generated, when available.** If your subject exists in the real world — a specific car, a specific watch, a specific architectural style, a real location — **use real photos as your reference assets rather than generating new ones**. A multi-panel grid built from real photographs of an E39 M5 cockpit locks identity tighter than any AI-generated cockpit plate, costs zero credits, takes 5 minutes to assemble, and gives you fine detail (M-tri-color stitching, H-pattern shift gate, gauge cluster numerals) that's hard to prompt accurately. The pipeline treats real-world reference photos as first-class anchors — drop them into `references/` exactly as you would an AI-generated plate.
+- **Real-world references over AI-generated, when available.** If your subject exists in the real world — a specific car, a specific watch, a specific architectural style, a real location — **use real photos as your reference assets rather than generating new ones**. A handful of real photographs of an E39 M5 cockpit locks identity tighter than any AI-generated cockpit plate, costs zero credits, takes 5 minutes to gather, and gives you fine detail (M-tri-color stitching, H-pattern shift gate, gauge cluster numerals) that's hard to prompt accurately. The pipeline treats real-world reference photos as first-class anchors — keep them as separate full-size images and drop them into `references/` exactly as you would an AI-generated plate.
 
 What you get out at the end: a folder of locked references, a folder of generated clips, a music track, a title card image, and the bibles + shot list + generation log that document how the project was built. You bring that bundle into your NLE of choice and cut the film.
 
 ---
 
-## The five skills
+## The nine skills
 
-| Skill | Role | Owns |
-|---|---|---|
-| **`banana-pro-director`** | Image prompts | Character outfits on 18% gray seamless (flat, shadowless grade — white is explicit-request only), 3-panel character sheets (the locked default — headless full-body front, full-body rear with head, tight chest-up face lock), scene plates, GPT-2 detail face shots, plus Mode 0 face-lock and Mode 5 outfit-replacement. Enforces the locked photoreal stack. 6-panel sheets are legacy, built only on explicit request. |
-| **`cinema-worldbuilder`** | Seedance video prompts | Five cinema modes with locked camera/lens/filtration/grade, per-shot runtime, diegetic audio rule, multi-shot per-shot timing. Two-part delivery: a bolded title line with runtime, then a single code block of ten labeled blocks (Scene & Mood, Frame Map, Subject Lock, Cross-Frame Rules, Movement, Last Frame, World Plate, Sound Bed, Capture Realism, Camera Capture). References attach via user-named element tags (`@sol_ref`) instead of image indices; lens choice anchors to FOV in degrees first, millimeters parenthetical. |
-| **`story-bible-builder`** | Story canon / voice consistency | Interview-driven world + character bible — premise, thesis, timeline/eras, factions, locations, world rules, and per-character function/visual-lock/backstory/psychology plus prompt-ready quoted Speech / Movement / Stillness lines, ensemble dynamics, structural engines, production rules. Saves to `projects/<name>/story-bible.md`. Feeds `cinema-worldbuilder` directly so character voice stays locked across every shot. |
-| **`ai-film-director`** | Pipeline orchestrator | Leads users from a one-line intention through every phase of the project. Calls the specialists (and, for narrative projects, `story-bible-builder`) at the right moments. Pauses for Higgsfield generation. Protects against credit-burning pitfalls. Two modes: guided (seven phases) or pro (five-step loop). |
-| **`video-qa`** | QC supervisor | Audits the project against locked character/environment/prop bibles. Uses `ffmpeg` for **multi-frame extraction at 1 fps per clip** so drift within a single shot gets caught — wrong-generation prop slips, identity wobble, animation artifacts at specific moments, hand-through-object clipping. Pauses with evidence (specific frame numbers), prescribes fixes, hands back to specialists to regenerate. Two modes: guided (eight scored categories, Ship/Hold/Block verdict) or pro (drift + continuity + prompt scan, no score). Graceful fallback if ffmpeg can't be installed. |
+Listed in the order a project meets them. A prompt is the text you paste into an image or video tool.
+
+| Skill | By | Role | What it does |
+|---|---|---|---|
+| **`ai-film-director`** | ours | Pipeline orchestrator | Leads you from a one-line idea through every phase of the project. Calls the other skills at the right moments, pauses while you generate on Higgsfield or ArtCraft, tells you where to save each file, and warns before you spend credits on shots that aren't ready. Two modes: guided (phases 0–7) or pro (five-step loop). |
+| **`story-bible-builder`** | Joey | Story canon | Interviews you about your world and assembles one dense canon document: premise, thesis, timeline, factions, locations, world rules, relationships, production rules, and a deep section per character with quoted Speech, Movement and Stillness lines ready to paste into prompts. Saves to `projects/<name>/story-bible.md`. Optional; most useful for a story with a recurring cast. |
+| **`castkit`** | Joey | Character images | Five stations, run in order: face lock, additions (hair, piercings, tattoos, scars, expression sets), outfit build (after you approve a written outfit proposal), outfit replacement (puts your character into an outfit that exists on someone else), and character sheet (3 panels by default, all straight on; 6 panels on request). Photoreal or animated, always on a flat 18% gray field. In this repo it also builds sheets for hero props, vehicles and creatures. |
+| **`voicesheet`** | Joey | Speaking character reference | Walks you from nothing to a video character reference: a pangram (a short text that uses every sound of the language) tagged with emotions, a voice clip made in ElevenLabs, the clip on a black video frame, then a two-panel Seedance 2.5 prompt written with `shotcaller`. Saved as an Element on Higgsfield, the clip locks the character's look, voice and way of speaking in later shots. Optional. |
+| **`scenecraft`** | Joey | Scene plates | Writes "plates" (still images of a location) for Nano Banana Pro, Seedream 5.0 Pro or any other image model. Four types: A, an empty environment (the default); B, people placed in a scene, which can also serve as a video's first frame; C, a coverage set of several angles that agree on geometry and light; D, an edit to an existing plate. In this repo it also writes the title card still. |
+| **`shotcaller`** | Joey | Seedance video prompts | The default video skill. Writes Seedance 2.0 and 2.5 prompts on a fixed 16-section structure. Handles action, performance, product shots, dialogue (every line word for word, assigned to the right speaker), lipsync to an attached track, and extensions of an existing clip. Asks the Seedance version first, because it sets the limits. |
+| **`magicut`** | Joey | MAGI-2 video prompts | Writes prompts for MAGI-2, a lower-cost, slower video model on Higgsfield, on a fixed 15-section structure: a plain synopsis at the top, one clear action per shot, a new lens, height and angle at every cut. Joey uses it for B-roll, establishing shots, crowds and environments. Optional. |
+| **`motiondojo`** | Joey | Motion transfer prompts | Writes prompts for Genjutsu on Higgsfield, which copies the movement or the camera path of a reference video onto your own characters in your own world. Three forms: body copy, camera copy, or body copy with a new camera. The clip has no sound. Optional. |
+| **`video-qa`** | ours | QC supervisor | Audits the project against the locked character, environment and prop bibles. Uses `ffmpeg` for **multi-frame extraction at 1 fps per clip** so drift within a single shot gets caught: wrong-generation prop slips, identity wobble, animation artifacts at specific moments, hand-through-object clipping. Pauses with evidence (specific frame numbers), prescribes fixes, hands back to the right skill to regenerate. Two modes: guided (eight scored categories, Ship/Hold/Block verdict) or pro (drift + continuity + prompt scan, no score). Graceful fallback if ffmpeg can't be installed. |
 
 ---
 
@@ -102,7 +108,7 @@ If you're using the Claude desktop app, run this in **Cowork mode** — it's the
 
 1. **The Cowork Progress sidebar mirrors the pipeline's eight tracked phases (0–7).** Discovery → Worldbuilding → Character builds → World builds → Shot list → Generation → Music/Title → Post. Each phase shows up as a tracked step on the right-hand side as the orchestrator works through it. You always know where you are.
 2. **AI film production is async-heavy.** You step away to generate in ArtCraft, edit in your NLE, run Suno, come back the next day to look at locked clips. Cowork tasks persist across that — the plan stays visible, you can queue messages while the agent works, and resuming is one click.
-3. **The interactive question UI is cleaner.** The orchestrator asks a lot of structured questions (mode pick, runtime, cinema mode picks, recurring characters yes/no). Cowork renders these as multi-choice pickers — click instead of type.
+3. **The interactive question UI is cleaner.** The orchestrator asks a lot of structured questions (mode pick, runtime, which video skill each shot uses, recurring characters yes/no). Cowork renders these as multi-choice pickers — click instead of type.
 
 **To use it:**
 
@@ -121,35 +127,43 @@ cd ai-film-pipeline
 claude
 ```
 
-Then in the session, describe what you want to make. Claude Code reads `CLAUDE.md` automatically, finds the five `SKILL.md` files in their per-skill folders at the repo root, and follows the right one as its operating instructions when the matching trigger fires.
+Then in the session, describe what you want to make. Claude Code reads `CLAUDE.md` automatically, finds the nine `SKILL.md` files in their per-skill folders at the repo root, and follows the right one as its operating instructions when the matching trigger fires. Nothing needs installing; the same is true in Cowork.
 
 Bonus: the scaffold script runs natively, `ffmpeg` (needed for QC multi-frame extraction) auto-installs in-session, and bibles/references/clips/QC reports all live in the same workspace the agent operates on with no copy-paste.
 
-**When to pick Code mode over Cowork mode:** if you're also extending the skills themselves (editing `SKILL.md` files, debugging the orchestrator's logic, adding new cinema modes). For *using* the pipeline to make a film, Cowork wins.
+**When to pick Code mode over Cowork mode:** if you're also extending the skills themselves (editing `SKILL.md` files, debugging the orchestrator's logic, bringing in a newer version of one of Joey's skills). For *using* the pipeline to make a film, Cowork wins.
 
 ### Path B — claude.ai (web app / desktop app)
 
-If you'd rather work in [claude.ai](https://claude.ai) (web or desktop), upload the five skills as `.zip` files via **Settings → Capabilities → Skills → +**. Each zip must contain a folder named after the skill (e.g. `ai-film-director/`) with `SKILL.md` directly inside it (`story-bible-builder/` also carries its reference files — zip the whole folder, not just `SKILL.md`).
+If you'd rather work in [claude.ai](https://claude.ai) (web or desktop), upload the skills you need as `.zip` files. Each zip must contain a folder named after the skill (e.g. `ai-film-director/`) with `SKILL.md` directly inside it (`story-bible-builder/` also carries three reference files — zip the whole folder, not just `SKILL.md`).
+
+**Which skills to upload:**
+
+| Upload | Skills |
+|---|---|
+| Always | `ai-film-director`, `castkit`, `scenecraft`, `shotcaller`, `video-qa` |
+| When the project needs it | `story-bible-builder` (a story with a recurring cast), `voicesheet` (characters who speak in several shots, on Seedance 2.5), `magicut` (MAGI-2 shots), `motiondojo` (motion transfer with Genjutsu) |
+
+**If you installed this repo's skills before:** switch off `banana-pro-director` and `cinema-worldbuilder`. They are the older versions of `castkit` + `scenecraft` and `shotcaller`. Left on, they answer the same requests and Claude may load the old one. Switching a skill off is a single toggle in the skills list; nothing is deleted.
 
 #### Zip each folder by platform
 
 | Platform | Command / action |
 |---|---|
-| macOS Finder | Right-click each of the five folders → **Compress**. Produces `<skill>.zip`. |
-| macOS / Linux Terminal | `zip -r ai-film-director.zip ai-film-director/` (repeat for the other four, including `zip -r story-bible-builder.zip story-bible-builder/`) |
+| macOS Finder | Right-click each folder you need → **Compress**. Produces `<skill>.zip`. |
+| macOS / Linux Terminal | `zip -r ai-film-director.zip ai-film-director/` (repeat for each folder you need, e.g. `zip -r story-bible-builder.zip story-bible-builder/`) |
 | Windows File Explorer | Right-click → **Send to** → **Compressed (zipped) folder**. Verify the zip contains the folder (not just `SKILL.md` flattened). |
-| Windows PowerShell | `Compress-Archive -Path ai-film-director -DestinationPath ai-film-director.zip` (repeat for the other four) |
+| Windows PowerShell | `Compress-Archive -Path ai-film-director -DestinationPath ai-film-director.zip` (repeat for each folder you need) |
 | iPad / browser-only | Use the Files app's **Compress** option on each folder. Upload via claude.ai on a desktop browser. |
 
 #### Upload to claude.ai
 
 1. Open [claude.ai](https://claude.ai) in a browser or the desktop app.
-2. Go to **Settings → Capabilities → Skills**.
-3. Click **+** and select **Upload skill**.
-4. Drop each `.zip` in individually.
-5. Skills auto-activate based on conversation context — no manual invocation needed.
+2. Open **Settings**, find **Customize**, then the **Skills** tab. (These are the menu names Joey gives on his skills page in November 2026; they change from time to time.)
+3. Use **+ Add** and upload each `.zip` file whole. Do not extract it first.
+4. Skills auto-activate based on conversation context — no manual invocation needed.
 
-You need all five installed for the orchestrator and QC to work properly (`story-bible-builder` is optional per-project but recommended for any narrative work with recurring characters). Without the specialists installed, handoffs degrade silently to generic Claude prompt-writing.
+Without the five required skills installed, handoffs degrade silently to generic Claude prompt-writing.
 
 **Trade-offs vs Claude Code:** you'll attach reference images to chats manually (vs filesystem-native in Claude Code), you'll need to run the scaffold script on a separate desktop machine if you want it (or create project folders by hand), and you'll need to install `ffmpeg` yourself before invoking `video-qa` (Claude Code can do this in-session for you).
 
@@ -165,16 +179,16 @@ In a new Claude Code session (or claude.ai chat), say what you want to make:
 
 `ai-film-director` activates and asks two opening questions:
 
-1. **Are the other specialists available?** (In Claude Code: yes, they're sibling files in the repo — confirm and move on. On claude.ai: are the other four zips installed? If not, install them first — handoffs need them.)
-2. **Pro mode or guided mode?** Guided walks you through seven phases with structured gates — the right pick if it's your first time through **this pipeline** (even if you've used Higgsfield or ArtCraft before, the workflow itself is what guided teaches). Pro runs a five-step iterative loop for producers who've already shipped a project through this pipeline and want the gates as safety rails instead of teaching.
+1. **Are the other skills available?** (In Claude Code: yes, they're sibling folders in the repo — confirm and move on. On claude.ai: are the required zips installed? If not, install them first — handoffs need them.)
+2. **Pro mode or guided mode?** Guided walks you through phases 0–7 with structured gates — the right pick if it's your first time through **this pipeline** (even if you've used Higgsfield or ArtCraft before, the workflow itself is what guided teaches). Pro runs a five-step iterative loop for producers who've already shipped a project through this pipeline and want the gates as safety rails instead of teaching.
 
 From there, the orchestrator leads. It will:
 
 - Help you develop characters (or lock the ones you already have from reference images)
 - Build environment plates and prop sheets as shots call for them
 - Map your shot list beat-by-beat
-- Call `cinema-worldbuilder` for every Seedance prompt with the right context loaded
-- Pause for you to generate in Higgsfield with explicit "save to this path, return when locked" handoffs
+- Give each shot its video skill (`shotcaller` for Seedance by default, `magicut` for MAGI-2, `motiondojo` for motion transfer) and call it with the right context loaded
+- Pause for you to generate on Higgsfield or ArtCraft with explicit "save to this path, return when locked" handoffs
 - Warn before you torch credits on shots that aren't yet earnable
 
 After generating a batch (or before final assembly), invoke `video-qa` to audit drift, continuity, and prompt-rule violations.
@@ -191,7 +205,7 @@ Each project lives in its own folder under `projects/`. The bundled scaffold scr
 
 Replace `bmw-m5-spot` with whatever lowercase-with-hyphens working name fits your project (e.g. `kpop-music-video`, `perfume-brand-30s`, `coffee-roastery-doc`). The script:
 
-- Creates `projects/<project-name>/` with the standard subfolder layout (`references/{characters,environments,props,titles}/`, `clips/`, `audio/`, `prompts/`, `qc-reports/`)
+- Creates `projects/<project-name>/` with the standard subfolder layout (`references/`, `clips/`, `audio/`, `prompts/`, `qc-reports/`; the full layout is under [File structure](#file-structure))
 - Copies the empty templates from `templates/` (bibles, shot list, generation log, Suno prompt, title card brief)
 - Stubs a per-project `README.md` with folder map + start-here notes
 
@@ -203,46 +217,43 @@ Multiple projects can coexist in one repo without colliding — switch between t
 
 ---
 
-## Where to run Seedance — platform recommendations
+## Where to generate video — Seedance, MAGI-2 and Genjutsu
 
-The five skills run inside Claude (Claude Code or claude.ai). But the actual **video generation happens on a Seedance 2.0 host** — that's a separate platform where you paste the Seedance prompt that `cinema-worldbuilder` produces. Several platforms host Seedance 2.0; the right one depends on your budget and feature needs.
+The skills run inside Claude. The images and videos themselves are made on a separate platform (a "host"), where you paste the prompt a skill wrote and attach your reference images. The video skills write for four models. These are their limits as the skills state them:
 
-### Recommended by use case
+| Model | Skill | Longest clip | References per generation | Worth knowing |
+|---|---|---|---|---|
+| Seedance 2.0 | `shotcaller` | 15 seconds | 9 images | |
+| Seedance 2.5 | `shotcaller` | 30 seconds | 50 images | On Higgsfield it has a draft option: a 480p pass to check framing, action and dialogue, then the same shot made again at full resolution. It can also add background music that no prompt removes; the fix is in post (see [WORKFLOW.md](WORKFLOW.md), Phase 7). |
+| MAGI-2 | `magicut` | 30 seconds, 1080p | 10 images, 5 videos, 5 audio clips | About a sixth of the credit cost of Seedance 2.5, and slower to come back. No 480p draft. |
+| Genjutsu | `motiondojo` | the length of your motion video | your character and location images, plus the motion video | Copies the movement or the camera path of a reference video. The clip has no sound. |
 
-| If you're... | Use | Why |
+### Two hosts
+
+| If you're... | Use | What it can and cannot do (checked 6 December 2026) |
 |---|---|---|
-| **Most projects** — hobbyist, indie commercial, music video, brand spot, single test, anything budget-conscious | **[ArtCraft](https://github.com/storytold/artcraft)** — open-source desktop app, Basic $10/mo (or $96/yr) **or** pay-as-you-go credit packs from $10 for 1,000 credits, no subscription required | Runs the **same Seedance 2.0 model** the professionals use, alongside Veo 3.1, Kling 2.6, Sora, Flux, and Seedream 4/4.5 in the same app. Supports reference attachment (up to 9 images + 3 video clips + 3 audio clips per generation via Seedance 2.0's element-tag system), identity anchoring via `@Characters`, full prompt-level control. This is the same pipeline as Higgsfield for a lot cheaper. The BMW M5 spot at the top of this README was produced entirely on ArtCraft. **On multi-cut:** historically no auto-edit toggle, but Seedance 2.0's prompt-written timed cuts (what `cinema-worldbuilder` writes) are model behavior, not a Higgsfield-only UI feature — run one timed multi-shot prompt on ArtCraft to verify before assuming you need Higgsfield for it. |
-| **Best video generation and the best experience** — client hero work, real-footage editing, voice-profile sync, heavy-iteration shoots, anywhere the pro tier is the brief | **Higgsfield** Plus / Ultra ($34–49/mo+ depending on region) | The **pro tier.** Same underlying models, plus genuine exclusives: **Omni** (real-footage editing), voice profiles (announced, rolling out), a dedicated multi-cut auto-edit UI, Cinema Studio collaboration, and larger generation budgets. The CTRL K-pop production at the top of this README was made on Higgsfield. This is where you go for the best result and the smoothest path to it, not just the cheapest one. |
-| **One-off project, no subscription commitment** | **fal.ai** pay-per-use (~$0.24–0.30/sec at 720p) | Official Seedance 2.0 API mirror. Pay per generation, no monthly floor. Watch the resolution setting — 1080p costs ~3× the advertised 720p rate. |
-| **Power user willing to work the API** | **ByteDance / BytePlus ModelArk direct** (~$0.14/sec) | Cheapest possible. ~$0.37 per 4s clip. 3,500-character prompt limit is the catch — our cinema-worldbuilder prompts are denser than that, so prompts need compression (which trades fidelity). Right for ongoing high-volume work after you know which prompt sections you can safely trim. |
-
-> **Seedance 2.5 note:** Seedance 2.5 is rolling out (previewed at Volcano Engine's FORCE conference, expected early July 2026) with 30-second native 4K generations and chat-based direction. It's a model upgrade, not a host-exclusive feature — expect ArtCraft, Higgsfield, and the other hosts above to inherit it.
+| **Starting out or on a budget** — a test, a music video, a brand spot, most first projects | **[ArtCraft](https://github.com/storytold/artcraft)**, an open-source desktop app | Its price page lists Seedance 2.0: the Basic plan is $10 a month for 1,000 credits, about 63 seconds of Seedance 2.0 video. It also sells one-time credit packs and can be used without a subscription. Its studio page names Seedance 2.5 too, but we could not confirm that Seedance 2.5, drafts, Extend or video references work in the app, and neither its pages nor its README name MAGI-2 or Genjutsu. So on ArtCraft, plan for Seedance 2.0 limits and plain `@image1`-style tags unless your own app shows otherwise, and treat `voicesheet`, `magicut` and `motiondojo` as Higgsfield paths. The BMW M5 spot at the top of this README was made entirely on ArtCraft. See [docs/artcraft-ui-guide.md](docs/artcraft-ui-guide.md). |
+| **Using Seedance 2.5, voice references, MAGI-2 or motion transfer**, or following Joey's method in full | **Higgsfield** | Joey works here, and this is where he shows each of these: Elements (saved references you tag by name in a prompt), Cinema Studio (projects and folders), Seedance 2.5 with drafts, Extend (continue a clip forward or backward) and Edit (change part of an existing video), MAGI-2, and Genjutsu. In November 2026 he put Seedance 2.5 at about 16 credits a second at 1080p and MAGI-2 at 2.5 credits a second. The CTRL production at the top of this README was made on Higgsfield. Joey's videos have been sponsored by Higgsfield since September 2026. See [docs/higgsfield-ui-guide.md](docs/higgsfield-ui-guide.md). |
 
 ### The default recommendation for new users
 
-**If you want the best video generation and the best experience, go to Higgsfield — that's the pro tier. But you can play with the exact same pipeline on ArtCraft for a lot cheaper**, and for most projects that's the right call to start with. ArtCraft is now an open-source desktop app (Basic $10/mo, or pay-as-you-go credit packs from $10 with no subscription at all), it runs the same Seedance 2.0 model plus Veo, Kling, Sora, Flux, and Seedream, and it covers a 30-second spot end-to-end with credits to spare. The BMW M5 commercial above was made entirely on ArtCraft.
+Start cheap. Do the image work in ChatGPT (the image skills say how) and generate your first Seedance 2.0 shots on ArtCraft. The 30-second BMW spot above was made that way. Move to Higgsfield, for a month if you like, when a shot needs something this repo only uses there: Seedance 2.5 and its 30-second clips, drafts, Extend, a `voicesheet` voice reference, MAGI-2 or Genjutsu.
 
-If during shot planning you want what the pro tier adds — Omni real-footage editing, voice-profile sync, the dedicated multi-cut auto-edit UI, bigger generation budgets — spin up a Higgsfield month for that phase of the project, pay-per-month, cancel when done.
-
-The trap to avoid: don't subscribe to multiple platforms before you know what you need. Start on ArtCraft's credit packs (zero subscription commitment) and upgrade to Higgsfield only once a specific shot proves you need the pro-tier features.
-
-### The ArtCraft / Higgsfield trade-off in one line
-
-**If you want the best video generation and the best experience, go to Higgsfield — that's the pro tier. But you can play with the exact same pipeline on ArtCraft for a lot cheaper.** ArtCraft is the recommended starting point — open-source, cheap, no-subscription option available; Higgsfield is the recommended destination for pro/hero work, where Omni, voice profiles, the multi-cut auto-edit UI, and bigger budgets are the genuine reasons to pay the premium.
+Don't subscribe to several platforms before you know what you need.
 
 ---
 
 ## Source attribution
 
-The two specialist skills (`banana-pro-director` and `cinema-worldbuilder`) come from **Joey**, the creator of the AI-built K-pop short *CTRL: Hunters*. He published them free on his YouTube channel and Notion, in his own words:
+Seven of the nine skills are by **Joey** (YouTube [@noisygroup](https://www.youtube.com/@noisygroup); his studio is NOISY GROUP), the creator of the AI-built K-pop short *CTRL: Hunters*. They are `story-bible-builder`, `castkit`, `scenecraft`, `shotcaller`, `voicesheet`, `motiondojo` and `magicut`. He publishes them free on his skills page, [tinyurl.com/joey-skills](https://tinyurl.com/joey-skills), and teaches them on his channel. His terms, from his video descriptions:
 
-> *"The pipeline is the actual product. The video is just a demo showcasing it being used. Take them, use them, modify them, build your own off of them. I don't care."*
+> *"The skills are free and always will be. No course, no upsell, no Patreon. Take them, tweak them, make them yours."*
 
-His full project breakdown (the 133-generation, 7,500-credit post-mortem that produced the workflow patterns in this repo) lives in his [YouTube release video](https://youtu.be/sVib0X-PvsY) and the linked Notion playbook. Watch them — they're the source material.
-
-Both specialists are now built on **Joey's v3.0 releases (July 2026)** — the 3-panel character sheet default and 18% gray flat grade for `banana-pro-director`, and the ten-block two-part delivery / element-tag / FOV-degree grammar for `cinema-worldbuilder`. `story-bible-builder` is Joey's newer skill, included here under the same "take it, use it, modify it" release. Joey has also announced an upcoming **outfit-builder skill** (built in collaboration with KY) — not yet released; it's coming soon upstream and will be evaluated for inclusion in this repo when it ships.
+Joey renamed his earlier skills: Banana Pro Director became `castkit` (characters) and `scenecraft` (scene plates), and Cinema Worldbuilder became `shotcaller`. This repo carries his files word for word. Our own additions sit between marker comments so they are easy to tell apart. [docs/upstream-sources.md](docs/upstream-sources.md) records which version of each skill the repo carries and how to bring in a newer one.
 
 The two added skills (`ai-film-director` and `video-qa`) and the workspace templates are derivative work built on top of Joey's pipeline, designed to walk first-time users through it without re-deriving the patterns from scratch.
+
+**To learn the method from Joey himself,** start with [How We Make AI Videos In A Day](https://www.youtube.com/watch?v=LOUEH3DzLro) (October 2026), which runs the story bible, `castkit`, `scenecraft` and `shotcaller` in order, and [Expert's Only Guide to Cinematic AI Video Making](https://www.youtube.com/watch?v=8g3Z1geC8BU) (October 2026), a full short film from script to edit. His tutorials on `voicesheet`, `motiondojo`, `magicut` and draft mode are listed in [docs/upstream-sources.md](docs/upstream-sources.md).
 
 ---
 
@@ -254,19 +265,28 @@ The two added skills (`ai-film-director` and `video-qa`) and the workspace templ
 ├── LICENSE                    — MIT
 ├── CLAUDE.md                  — workspace entry doc for Claude
 ├── WORKFLOW.md                — the full pipeline narrative
-├── banana-pro-director/       — Joey's image-prompt skill
+├── ai-film-director/          — orchestrator skill (ours)
 │   └── SKILL.md
-├── cinema-worldbuilder/       — Joey's Seedance video-prompt skill
-│   └── SKILL.md
-├── story-bible-builder/       — Joey's story-bible / voice-consistency skill
+├── story-bible-builder/       — Joey's story-bible skill
 │   ├── SKILL.md
 │   ├── character-interview.md
 │   ├── character-section-format.md
 │   └── example-bible-excerpts.md
-├── ai-film-director/          — orchestrator skill
+├── castkit/                   — Joey's character image skill
 │   └── SKILL.md
-├── video-qa/                  — QC skill
+├── voicesheet/                — Joey's speaking character reference skill
 │   └── SKILL.md
+├── scenecraft/                — Joey's scene plate skill
+│   └── SKILL.md
+├── shotcaller/                — Joey's Seedance video skill
+│   └── SKILL.md
+├── magicut/                   — Joey's MAGI-2 video skill
+│   └── SKILL.md
+├── motiondojo/                — Joey's Genjutsu motion transfer skill
+│   └── SKILL.md
+├── video-qa/                  — QC skill (ours)
+│   └── SKILL.md
+├── docs/                      — platform guides, sheet examples, upscale guide, upstream record
 ├── templates/                 — empty templates (copied per project)
 │   ├── character-bible.md
 │   ├── environment-bible.md
@@ -274,11 +294,13 @@ The two added skills (`ai-film-director` and `video-qa`) and the workspace templ
 │   ├── shot-list.md
 │   ├── generation-log.md
 │   ├── suno-music-prompt.md
-│   └── title-card-prompt.md
+│   ├── title-card-prompt.md
+│   └── color-palette-preview.html
 ├── scripts/
 │   └── new-project.sh         — scaffold a new project workspace
 └── projects/                  — one folder per project (gitignored)
     └── <project-name>/        — your workspace per film
+        ├── README.md
         ├── story-bible.md         — optional, built with story-bible-builder
         ├── character-bible-*.md
         ├── environment-bible-*.md
@@ -287,33 +309,45 @@ The two added skills (`ai-film-director` and `video-qa`) and the workspace templ
         ├── generation-log.md
         ├── suno-music-prompt.md
         ├── title-card-prompt.md
-        ├── references/{characters,environments,props,titles}/
-        ├── clips/
-        ├── audio/
+        ├── audio/                 — track_v01.mp3, plus track_v01_slice_NN.mp4 for lipsync
+        ├── references/
+        │   ├── characters/<working-name>/
+        │   │   ├── face.png, base.png, look_*.png, sheet.png, sheet_*.png
+        │   │   └── voice/         — pangram.md, voice_v01.mp3, voice-video.mp4, voicesheet.mp4
+        │   ├── environments/<location-name>/   — wide.png, medium.png, reverse.png
+        │   ├── props/<prop-name>/              — sheet.png, scale.mp4 (optional)
+        │   ├── motion/            — motion transfer source videos
+        │   └── titles/            — title_card_v01.png
         ├── prompts/
-        └── qc-reports/
+        ├── qc-reports/
+        └── clips/                 — full-resolution takes
+            └── drafts/            — 480p draft passes
 ```
 
 ---
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The two specialist skills (`banana-pro-director`, `cinema-worldbuilder`) and `story-bible-builder` are Joey's original work, included here per his explicit "take them, use them, modify them" release. The added orchestrator and QC layer plus templates are derivative work licensed under the same terms.
+MIT. See [LICENSE](LICENSE). The seven skills by Joey (`story-bible-builder`, `castkit`, `scenecraft`, `shotcaller`, `voicesheet`, `motiondojo`, `magicut`) are his original work, included here under his own terms: free, to take, tweak and make your own. The added orchestrator and QC layer plus templates are derivative work licensed under the same terms.
 
 ---
 
 ## Production stack reference
 
-For the curious — the tools the source production used and which this pipeline assumes:
+For the curious: the tools Joey names in his videos as of November 2026, and where this repo suggests starting.
 
-| Stage | Tool |
-|---|---|
-| Character faces (unlimited rerolls) | Soul Cinema |
-| Outfits / fuses / merges | Nano Banana Pro |
-| Detail face / chest-up portraits | Higgsfield GPT-2 |
-| Video generation | Seedance 2.0 |
-| Music | Suno |
-| Upscale | Topaz Video |
-| Edit / assembly | Any NLE (DaVinci Resolve, Premiere, Final Cut) |
+| Stage | Joey's tool | Notes |
+|---|---|---|
+| Prompt writing | Claude, with the skills | |
+| Faces and character sheets | Nano Banana Pro | Soul Cinema for cheap variations of a brand-new face. This repo suggests ChatGPT as the place to start image work. |
+| Outfits and scene plates | Seedream 5.0 Pro | He moves a Seedream outfit onto his character with `castkit`'s outfit replacement. |
+| Video | Seedance 2.5 on Higgsfield | 480p draft first, then the full-resolution pass. Seedance 2.0 on ArtCraft is this repo's lower-cost start. |
+| Lower-cost video | MAGI-2 on Higgsfield | B-roll, establishing shots, crowds, environments. |
+| Motion transfer | Genjutsu on Higgsfield | |
+| Voices | ElevenLabs (Eleven v4) | Through `voicesheet`. |
+| Music | Suno | |
+| Stem separation | Moises | Removes unwanted background music from a clip. |
+| Upscale | Usually none | Since October 2026 he renders at 1080p and enlarges in the edit. For a lower budget he suggests 720p and an upscaler; in August 2026 he named Topaz Video. See [docs/upscale-guide.md](docs/upscale-guide.md). |
+| Edit / assembly | Premiere Pro, or DaVinci Resolve (free) | |
 
 If Higgsfield ships UI changes or new model variants, the skills are written to flex around them as long as the underlying model behavior is intact.

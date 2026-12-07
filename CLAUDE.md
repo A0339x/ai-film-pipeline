@@ -1,6 +1,6 @@
 # AI Video Making — Workspace Guide for Claude
 
-This folder is a Higgsfield-first AI video production workspace. When the user opens this folder, they are starting (or continuing) a high-end AI video project — character builds, scene plates, Seedance video shots, optional music + title card, final upscale.
+This folder is a Higgsfield-first AI video production workspace. When the user opens this folder, they are starting (or continuing) a high-end AI video project — character builds, scene plates, video shots (Seedance, MAGI-2 or Genjutsu), optional music + title card, and the handoff to post.
 
 ## How this repo activates — two paths
 
@@ -8,83 +8,108 @@ This repo is designed to run in **either** of two Claude environments. The behav
 
 ### If you're running in Claude Code CLI (recommended path for users)
 
-**You do not need to tell the user to upload anything to claude.ai.** The five `SKILL.md` files (`banana-pro-director/SKILL.md`, `cinema-worldbuilder/SKILL.md`, `story-bible-builder/SKILL.md`, `ai-film-director/SKILL.md`, `video-qa/SKILL.md`) are right here in the repo — read them directly with the `Read` tool when the matching trigger fires, and follow them as your operating instructions:
+**You do not need to tell the user to upload anything to claude.ai.** The nine skill folders are right here in the repo. Read the matching `SKILL.md` with the `Read` tool when its trigger fires, and follow it as your operating instructions. In the order a project meets them:
 
-- User says *"I want to make an AI video / music video / commercial / short film / spot"* → read `ai-film-director/SKILL.md` and follow it as the orchestrator.
-- User asks for an **image prompt** (character sheet, environment plate, prop sheet, GPT-2 detail shot) → read `banana-pro-director/SKILL.md` and follow it.
-- User asks for a **Seedance video prompt** (any single shot or sequence) → read `cinema-worldbuilder/SKILL.md` and follow it.
-- User says *"build a story bible" / "story bible" / "lock my characters" / "canon doc"* → read `story-bible-builder/SKILL.md` and follow it.
-- User says *"QA my project / check for drift / is this ready to ship"* → read `video-qa/SKILL.md` and follow it.
+1. User says *"I want to make an AI video / music video / commercial / short film / spot"* → read `ai-film-director/SKILL.md` and follow it as the orchestrator.
+2. User says *"build a story bible" / "story bible" / "lock my characters" / "canon doc"* → read `story-bible-builder/SKILL.md` (it also loads its three reference files when their step comes up).
+3. User asks for a **character image**: a new face, a face lock, a hair or marking change, an expression set, an outfit on a character, an outfit swap, a character sheet, an animated version of a character, or a sheet for a hero prop, vehicle or creature → read `castkit/SKILL.md`.
+4. User wants a **speaking character's voice locked**: a voice reference, a pangram, an ElevenLabs voice for a character, a "voicesheet", or a prop scale reference → read `voicesheet/SKILL.md`.
+5. User asks for a **scene plate**: an environment, a location, a background, an establishing still, reverse or matching angles of a place, characters placed into a still scene, a first frame for a video, an edit to an existing plate, or the title card still → read `scenecraft/SKILL.md`.
+6. User asks for a **video prompt** for Seedance (any shot or sequence, dialogue, lipsync to a track, an extension of an existing clip) → read `shotcaller/SKILL.md`. This is the default video skill.
+7. User asks for a **MAGI-2 prompt**, or a B-roll, establishing, crowd or environment shot where they want the cheaper, slower model → read `magicut/SKILL.md`.
+8. User mentions **Genjutsu or motion transfer**, or wants the movement or camera path of a reference video copied onto their characters → read `motiondojo/SKILL.md`.
+9. User says *"QA my project / check for drift / is this ready to ship"* → read `video-qa/SKILL.md`.
 
-When the orchestrator instructs you to "call cinema-worldbuilder" or "hand off to banana-pro-director," that means: read the relevant specialist `SKILL.md` and adopt its prompt-grammar rules for the next output. You are the one agent — there is no separate skill invocation step in Claude Code.
+If a request could be a still or a moving shot ("make me a plate of the rooftop"), ask once: a still (`scenecraft`) or a video shot (`shotcaller` / `magicut`)?
+
+When the orchestrator instructs you to "hand off to `castkit`" or "have `shotcaller` write Shot 4," that means: read the relevant `SKILL.md` and adopt its rules for the next output. You are the one agent — there is no separate skill invocation step in Claude Code.
 
 In Claude Code you also get **filesystem-native reference handling** (no upload — Read tool picks up images directly), **can run `./scripts/new-project.sh` natively**, and **can install `ffmpeg` in-session** when QC needs it. Use these advantages.
 
 ### If you're running in claude.ai (web / desktop)
 
-The five skills exist as installed claude.ai skills (Settings → Capabilities → Skills, uploaded as `.zip` files). They auto-activate based on conversation context. You don't read the `SKILL.md` files directly — the skill system loads them when the matching trigger fires. This folder's job at the workspace level is everything around the skills.
+The skills exist as installed claude.ai skills (uploaded as `.zip` files in the skills settings). They auto-activate based on conversation context. You don't read the `SKILL.md` files directly — the skill system loads them when the matching trigger fires. This folder's job at the workspace level is everything around the skills.
+
+The producer needs five installed always (`ai-film-director`, `castkit`, `scenecraft`, `shotcaller`, `video-qa`) and the other four when the project calls for them (`story-bible-builder`, `voicesheet`, `magicut`, `motiondojo`). If the retired `banana-pro-director` or `cinema-worldbuilder` still shows up among the available skills, tell the producer once to switch it off: it answers the same requests as its replacement and Claude may load the old one.
 
 In claude.ai you cannot run shell scripts and cannot auto-install dependencies. Direct the user to run scaffold scripts on a desktop machine if they need them, and remind them to `brew install ffmpeg` (or platform equivalent) before invoking `video-qa`.
 
 ---
 
-## The five skills
+## The nine skills
 
-### The two specialists (compose prompts)
+Seven are by Joey (YouTube @noisygroup) and are kept word for word as he wrote them; our additions inside them sit between `<!-- ai-film-pipeline: local addition start -->` and `<!-- ai-film-pipeline: local addition end -->`. Two are ours. See `docs/upstream-sources.md` for versions.
 
-- **`banana-pro-director`** — image prompt director for Higgsfield's Banana Pro (Nano Banana Pro), Soul Cinema, and GPT-2. Owns: single-image character outfits on 18% gray seamless, 3-panel character sheets (the locked default), scene plates (with or without characters), GPT-2 face/chest-up detail, plus a Mode 0 face-lock step and a Mode 5 outfit-replacement step. The 3-panel sheet is LEFT: full-body front, headless (ghost-mannequin or clean neck cut depending on garment); CENTER: full-body rear with the head attached; RIGHT: tight chest-up face lock — one face on the whole sheet, roughly double the resolution per cell versus the old format, far less panel-to-panel drift. 6-panel sheets are legacy — built only on explicit request. Enforces the locked flat-shadowless gray-seamless grade for all character work (white seamless is now the explicit-request exception). Never names. Never brands. Pre-prompt confirmation on every prompt.
+### Joey's seven (write the prompts, build the canon)
 
-- **`cinema-worldbuilder`** — Seedance video prompt director. Five cinema modes (M1 Narrative / M2 Studio / M3 Action / M4 Performance / M5 Atmospheric), each with locked camera/lens/movement/filtration/grade. Diegetic audio only (no music, no lyrics). Delivers every prompt as a two-part package — a bolded title line with runtime, then a single English code block containing ten labeled blocks (Scene & Mood, Frame Map, Subject Lock, Cross-Frame Rules, Movement, Last Frame, World Plate, Sound Bed, Capture Realism, Camera Capture). References are attached via user-named element tags (`@sol_ref`, `@berlin_plate`, etc.) instead of image indices. Lens choice is anchored to FOV in degrees first, millimeters parenthetical only — "degrees snap, millimeters suggest." Runtime always asked, never defaulted.
+- **`story-bible-builder`** — interview-driven content skill, not a prompt writer. Builds the project's canon: premise, thesis, timeline and aesthetic eras, factions, locations, world rules, a deep section per character (visual lock, function, backstory, present-tense psychology, and quoted **Speech / Movement / Stillness** lines ready to paste into prompts), ensemble dynamics, structural engines, production rules. Saves to `projects/<project-name>/story-bible.md`. The Speech line feeds `shotcaller`'s ASSETS voice clause and AUDIO delivery, and `voicesheet`'s personality step; Movement and Stillness feed ACTION TIMING and ACTING in `shotcaller` and `magicut`.
 
-- **`story-bible-builder`** — the third category: a content-authoring skill, not a prompt specialist and not an orchestrator. Interview-driven; builds a project's canon — world premise, thesis, timeline/eras, factions, locations, world rules, and a deep per-character section (function, visual lock, backstory, present-tense psychology, and prompt-ready quoted **Speech / Movement / Stillness** lines), plus ensemble dynamics, structural engines, and production rules. Saves to `projects/<project-name>/story-bible.md`. This is the voice-consistency mechanism — feed the bible into a session and `cinema-worldbuilder` pulls the locked Speech/Movement/Stillness lines straight into Sound Bed and Subject Lock instead of a character voice drifting take to take.
+- **`castkit`** — character reference images for Nano Banana Pro and other image models (Seedream, ChatGPT), photoreal or animated. Asks first whether the character is photoreal or animated; an animated character gets a style lock repeated word for word in every prompt. Five stations in order, never skipping ahead: **0 face lock** (a chest-up canonical image; text spec first, then a tool fork of Nano Banana Pro, GPT-2, or a Soul Cinema test pass for a brand-new face), **1 additions** (hair, piercings, scars, tattoos, expression sets, re-locks), **2 outfit build** (a written outfit proposal the producer approves, then one full-body image built directly on the locked character), **3 outfit replacement** (two references: the outfit and pose source first, the character second), **4 character sheet** (from an approved outfit image; 3 panels by default — headless full-body front, full-body rear with the head, tight chest-up face — every panel dead-on; 6 panels only on request). Every plate is on a flat 18% neutral gray field with shadowless light and zero cast shadow. Local additions: ChatGPT or Higgsfield as the host, real photos as the starting point for a face lock, object and creature sheets, save paths.
 
-### The two orchestrators (lead the user)
+- **`voicesheet`** — builds a speaking video character reference for Seedance 2.5 in eight stages: language and phonetic pangram → personality and ElevenLabs emotion tags, plus a voice design description → voice clip in ElevenLabs (Eleven v4 or the newest tag-capable model) → the clip on a black frame, whole seconds (5–15), 720p → the 3-panel sheet from `castkit` → intake → a two-panel prompt written with `shotcaller` → optional prop scale reference. The producer saves the render as a Higgsfield Element and tells `shotcaller` it is a "video character reference sheet"; from then on it locks look, voice and performance. The audio stages can run early; the final render needs the finished sheet.
 
-- **`ai-film-director`** — pipeline orchestrator. Activates on any "I want to make an AI video / music video / brand spot / short film" intention. Asks at the start: **guided mode** (default — full seven phases with strict gates, for users who haven't made AI videos in Higgsfield before) or **pro mode** (lean five-step iterative loop — idea → character sheet → scene/reference → shot/prompt → generate/log, for users who know the workflow and want to move fast). Calls `banana-pro-director` and `cinema-worldbuilder` at the right moments, pauses for Higgsfield generation, protects against credit-burning pitfalls (drift, runtime overshoot, mode mismatch, music in video prompts, brand contamination). **Mode is switchable mid-project** — say "switch to pro" or "switch to guided" any time.
+- **`scenecraft`** — scene plates for Nano Banana Pro (default), Seedream 5.0 Pro, or any other image model. Plans composition silently, then writes five paragraphs of cinematographer prose (six for Plate B) with the NO ON-SCREEN TEXT line second. Four plate types: **A** environment (empty location, the default), **B** people in scene (also a first frame for video), **C** coverage set (master first, then matching angles), **D** plate edit (target, change, protected). Registers instead of labels: Narrative, Editorial, Action, Performance, Empty, two night registers. Light by direction, quality and temperature; atmosphere as full-frame density, never fog. Local additions: ChatGPT as a host, real places first, project palette, the title card still, save paths.
 
-- **`video-qa`** — quality-control supervisor. Activates on "QA my film," "is this ready to ship," "check for drift." Asks at the start: **guided QC** (default — three-tier sweep across eight weighted categories, 0–100 health score with Ship/Hold/Block verdict, saved report — for ship-readiness checks and hero projects) or **pro QC** (three checks only — drift screening, continuity audit, prompt rule scan — no score, no report, for in-flight checks during a generation session). Pauses the producer with evidence (frame still + reference image side-by-side), diagnoses the cause from `generation-log.md`, prescribes a fix path, hands back to the right specialist skill. **Mode is switchable mid-pass.**
+- **`shotcaller`** — Seedance 2.0 and 2.5 video prompts on a locked 16-slot spine (HEADER, STYLE PREFIX, NO ON-SCREEN TEXT, up to four CRITICAL blocks, ASSETS, GEOMETRY MAP, FIRST FRAME, OPTICS, CAMERA, LIGHT & COLOUR, ATMOSPHERE, ACTION TIMING, PHYSICS, ACTING, AUDIO, LOCKS). Asks the Seedance version once per session (2.0: 9 image references, 15 s; 2.5: 50 image references, 30 s) and asks for the producer's Higgsfield Element handles before the pre-prompt check. Has the Dialogue System (script intake, every line verbatim, one mouth at a time), video extension, the Lipsync Protocol (track as a whole-second video tagged `@video1`, lyrics for exactly that section), strobe, and video character reference sheets. Delivers a numbered reference list, a bolded title with shot count and runtime, and one code block. The default video skill.
 
-**Do not duplicate these skills.** When the user asks for an image prompt, `banana-pro-director` handles it. When they ask for a video prompt, `cinema-worldbuilder` handles it. When they want to lock their world and characters into canon, `story-bible-builder` handles it. When they want to start or run a project end-to-end, `ai-film-director` leads. When they want to QC what they've built, `video-qa` audits. This folder's job is everything *around* the skills: planning artifacts, music, title cards, tracking, file organization.
+- **`magicut`** — MAGI-2 video prompts on a locked 15-slot spine that opens with a plain-language SYNOPSIS. Up to 30 s at 1080p, up to 10 images, 5 videos and 5 audio clips, every prompt under 15,000 characters, runtime and shot boundaries in whole seconds. One action per shot; every cut changes lens, height and angle together; crowds desynced; environment written as behaviour. `@image1…` tags by default, Element handles if the producer gives them. No dialogue system, no extensions, no lipsync protocol, no 480p draft.
 
-## The production stack (from the K-Pop breakdown)
+- **`motiondojo`** — Higgsfield Genjutsu motion-transfer prompts. Three forms: **Body Copy** (exact motion, camera matches the video), **Camera Copy** (only the camera path), **Body Copy, New Camera** (exact motion, rebuilt handheld camera). Every prompt opens with a hard mouth lock (closed, exact words from a transcript the producer supplies, or match the mouth). The motion video is attached separately and never tagged; every other reference is `<<<image_N>>>` in attach order. Runtime equals the motion video's length. The clip has no sound.
+
+### Our two (lead the user, check the work)
+
+- **`ai-film-director`** — pipeline orchestrator. Activates on any "I want to make an AI video / music video / brand spot / short film" intention. Asks at the start: **guided mode** (default — Phases 0–7 with strict gates, for users who haven't run this pipeline before) or **pro mode** (lean five-step loop — idea → character sheet → scene/reference → shot/prompt → generate/log, for users who know the workflow and want to move fast). Hands work to the seven skills above at the right moments, gives each shot its video skill, pauses for generation, and protects against credit-burning pitfalls. **Mode is switchable mid-project** — say "switch to pro" or "switch to guided" any time.
+
+- **`video-qa`** — quality-control supervisor. Activates on "QA my film," "is this ready to ship," "check for drift." Asks at the start: **guided QC** (default — three-tier sweep across eight weighted categories, 0–100 health score with Ship/Hold/Block verdict, saved report) or **pro QC** (drift screening, continuity audit, prompt rule scan — no score, no report, for in-flight checks). Pauses the producer with evidence (frame still + reference image side by side), diagnoses the cause from `generation-log.md`, prescribes a fix path, hands back to the right skill. **Mode is switchable mid-pass.**
+
+**Do not duplicate these skills.** Character images go to `castkit`; plates and the title card still go to `scenecraft`; Seedance prompts go to `shotcaller`, MAGI-2 prompts to `magicut`, Genjutsu prompts to `motiondojo`; voice references to `voicesheet`; canon to `story-bible-builder`; whole projects to `ai-film-director`; QC to `video-qa`. This folder's job is everything *around* the skills: planning artifacts, music, title card briefs, tracking, file organization.
+
+## The production stack
+
+The tools Joey names as of November 2026, and where this repo suggests starting. Prices change; dates are given where a figure is stated.
 
 | Stage | Tool | Notes |
 |---|---|---|
-| Image generation host (recommended default) | **ChatGPT Plus** (~$20/mo flat) | Practically unlimited generations within rate limits, identity-preserving edits (drop in a character image, ask "make a 3-panel character sheet of this person — headless front, full rear, tight chest-up face lock" — face stays intact), conversational refinement, real-photo inspiration uploads. Saves substantial Higgsfield credits for the entire image phase. Same banana-pro-director prompt grammar works here directly. |
-| Character faces (Higgsfield path) | Soul Cinema (Soul Cast) | Locks the face first (Mode 0), then builds the outfit on top (Mode 1B) — regenerate freely at either step, Soul is unlimited. Use as fallback when ChatGPT refuses content. |
-| Outfits / fuses / merges (Higgsfield path) | Nano Banana Pro | Use for compositing a face ref + outfit ref. Heavier credit cost — prefer ChatGPT when possible. |
-| Multi-angle sheet (Higgsfield path) | Banana Pro 3-panel (Mode 2A) | Fallback only. ChatGPT's identity-preserving edit is dramatically more reliable for this step — Banana Pro often drifts faces panel-to-panel and forces multiple rerolls. 6-panel (Mode 2B) is legacy, explicit-request only. |
-| Environments / props / creatures | ChatGPT (preferred) or Banana Pro Mode 3B (fallback) | Build as pure-environment plates first, then composite humans in later. Upload real-world inspiration photos when the location/prop exists in reality — ground-truth lock at zero generation credits. |
-| Video generation | Seedance 2.0 | Auto-edit ON for multi-shot. OFF only when you need a sustained single take. |
-| Video generation platform | ArtCraft ([github.com/storytold/artcraft](https://github.com/storytold/artcraft)) **or** Higgsfield (pro tier) | **If you want the best video generation and the best experience, go to Higgsfield — that's the pro tier. But you can play with the exact same pipeline on ArtCraft for a lot cheaper**, which is why it's the recommended default. ArtCraft is now an open-source desktop app — Basic ~$10/mo or pay-as-you-go credit packs from $10, no subscription required — running the same Seedance 2.0 model plus Veo, Kling, Sora, Flux, and Seedream. The BMW M5 spot in this repo was produced entirely on ArtCraft. **Higgsfield Plus/Ultra (~$34–49/mo+)** is the pro tier — same models, plus genuine exclusives: Omni (real-footage editing), upcoming voice profiles, a dedicated multi-cut auto-edit UI, Cinema Studio collaboration, and larger generation budgets. Reach for it on client hero work and heavy-iteration shoots. |
-| Upscale | Topaz Video | Final pass. 720p → higher. Optional if generating at 4K natively (Seedance 2.0 / Higgsfield now supports 4K-native generation). See `docs/upscale-guide.md` for the recipe. |
+| Image work, suggested start | **ChatGPT Plus** ($20 a month flat as of July 2026) | Rerolls cost nothing extra. Good at changing only what you ask, so a locked character survives a follow-up edit. Paste the skill's full prompt; ChatGPT has no ratio control, so ask for the shape in your own line above the prompt ("Make this a wide 16:9 image."). Move to Higgsfield when ChatGPT refuses the content (edgy fashion, weapons, real public figures, visible brand marks) or the project's other images were made there. The local blocks in `castkit` and `scenecraft` say how. |
+| Faces and character sheets | Nano Banana Pro | `castkit` default. GPT-2 for the sharpest read on pores, lashes and iris (more credits). Soul Cinema only for cheap variations of a brand-new face. |
+| Outfits and scene plates | Seedream 5.0 Pro (also Nano Banana Pro) | Joey builds outfits in Seedream, then moves them onto the character with `castkit` Station 3 (outfit replacement), because Seedream gets faces wrong. `scenecraft` writes for either model; on Seedream it uses HEX colors and quoted in-world text. |
+| Video | Seedance 2.5 on Higgsfield; Seedance 2.0 | Written by `shotcaller`. On Higgsfield, 2.5 has a 480p draft option, Extend and Edit. |
+| Lower-cost video | MAGI-2 on Higgsfield | Written by `magicut`. In November 2026 Joey put it at 2.5 credits a second at 1080p against about 16 for Seedance 2.5, and 15–18 minutes per generation against about 5. |
+| Motion transfer | Genjutsu on Higgsfield | Written by `motiondojo`. No sound. |
+| Video platform | ArtCraft ([github.com/storytold/artcraft](https://github.com/storytold/artcraft)) **or** Higgsfield | Checked 6 December 2026: ArtCraft's price page lists Seedance 2.0 (Basic $10 a month, 1,000 credits, about 63 seconds of Seedance 2.0) and its studio page names Seedance 2.5, but we could not confirm 2.5, drafts, Extend or video references in the app, and nothing names MAGI-2 or Genjutsu. On ArtCraft, plan for Seedance 2.0 limits and plain `@imageN` tags unless the producer can see otherwise, and treat `voicesheet`, `magicut` and `motiondojo` as Higgsfield paths. The BMW M5 spot was made on ArtCraft. Higgsfield is where Joey works: Elements, Cinema Studio, Seedance 2.5 with drafts, Extend and Edit, MAGI-2, Genjutsu. |
+| Voices | ElevenLabs, Eleven v4 | Through `voicesheet`. |
 | Music | Suno | Hand-written style prompt + lyric sheet. See `templates/suno-music-prompt.md`. |
+| Stem separation | Moises | Seedance 2.5 can add background music that no prompt removes (Joey, October–November 2026). Split the clip into stems, drop the music, rebuild room tone and sound design. |
+| Upscale | Optional | Joey renders at 1080p and enlarges in the edit; the budget route is 720p plus an upscaler (he named Topaz Video in August 2026). See `docs/upscale-guide.md`. |
+| Edit | Premiere Pro or DaVinci Resolve (free) | The producer cuts the film; no skill edits. |
 
 ## How to work in this folder
 
 When the user opens this folder and asks for help:
 
 1. **Figure out where they are in the pipeline** — character development, world building, shot list, prompt generation, post.
-2. **Use the templates in `templates/`** to capture project state (character bibles, shot list, generation log). Fill them in as the project develops. Treat each new project as either using this folder directly or cloned into a sibling folder.
+2. **Use the templates in `templates/`** to capture project state (character bibles, shot list, generation log). Fill them in as the project develops. Each project lives in its own `projects/<project-name>/` folder.
 3. **For image and video prompts, the skills do the prompting.** In Claude Code, read the matching `SKILL.md` and compose the prompt right here; on claude.ai, the installed skills handle it and the user runs the result there. Either way, if they paste a prompt back here, you can help refine, log it, and plan the next shot.
-4. **For everything else (story flow, scene-by-scene mapping, music prompt, title card prompt, generation tracking, post pipeline), help directly** using the patterns in `WORKFLOW.md` and the templates.
+4. **For everything else (story flow, scene-by-scene mapping, music prompt, title card brief, generation tracking, post pipeline), help directly** using the patterns in `WORKFLOW.md` and the templates.
 
 ### Pre-flight: load the context before asking for a scene prompt
 
-The single biggest workflow unlock from the production debrief: **don't ask the skill for a scene cold.** Seed it first.
+**Don't ask a video skill for a scene cold.** Seed it first. For `shotcaller`, in this order:
 
-Before requesting any new scene prompt on claude.ai:
+1. **Say the Seedance version up front** — 2.0 or 2.5. It sets the limits (2.0: 15 s and 9 image references; 2.5: 30 s and 50). `shotcaller` asks once per session if you don't; the orchestrator records the answer for the project. On ArtCraft, assume 2.0 unless the producer can see 2.5 in their app.
+2. **Say how references are tagged.** If the producer has Higgsfield Elements, give the handles exactly as they appear (`@zara-ref-sheet`), or a screenshot of the Elements with the handle written on each card; the handle on the card is the tag, copied character for character. Never invent a handle. References attached as plain images are `@image1`, `@image2`… in attach order; videos are `@video1`, `@video2`…. A prompt can mix both.
+3. **Attach the references** — locked character sheets, environment plates, prop sheets. In Claude Code, read them from `references/`; on claude.ai, attach the images. Joey's habit: screenshot all the Elements and say what each one is, so Claude can see every tag next to its picture.
+4. **Mark any video character reference sheet** from `voicesheet` as one ("`@mira-voice` is a video character reference sheet"). `shotcaller` then lets that reference own the character's look, voice and performance.
+5. **Paste the shot-list entry** for the shot — what happens, who is in it, runtime in whole seconds, number of hard cuts, what it connects from and to.
+6. **For dialogue, paste the script with speaker labels.** `shotcaller` writes every line word for word and assigns it to the right speaker. It flags lines that won't fit the runtime (natural speech runs about 2.5–3 words a second), names spoken inside a line, and numbers or invented words whose pronunciation it needs.
+7. **For lipsync, say the track is attached.** The track goes in as a video (the audio on a black frame), cut to a whole number of seconds, tagged `@video1`, with the lyrics for exactly that section pasted. It becomes the only audio source.
+8. **For an extension, say "extend this clip"** and describe what happens next.
+9. **Paste the story-bible lines** if a story bible exists: the character's quoted Speech, Movement and Stillness lines. For a character with a video character reference sheet, the reference owns the voice, so the Speech line does not set it.
+10. **Approve the pre-prompt check** (References, Version, Scene, Dialogue, Camera, Audio, Runtime, then "Run it?"). The runtime it quotes back is also your credit-cost preview.
 
-1. **Attach the actual reference images** — locked character sheet(s), environment plate(s), prop sheet(s) — to the claude.ai conversation. The skill reads images natively; pasting text descriptions alone leaves identity detail on the table.
-2. **Name your element tags when attaching references.** `cinema-worldbuilder` 3.0 anchors every reference to a user-named tag (`@sol_ref`, `@daye_ref`, `@berlin_bunker_plate`) instead of an image index. Decide the tag names up front and state them alongside the attachments — the skill will ask if you don't, but naming them first keeps the pre-prompt check moving.
-3. **Paste the matching bible blocks** alongside the images — the locked-identity paragraph + the specific look needed for the shot, the environment paragraph, any prop entry. **For any dialogue-bearing shot, also paste the character's locked Speech / Movement / Stillness lines from `projects/<name>/story-bible.md`** (if a story bible exists for the project) — these feed Sound Bed and Subject Lock directly and are what keep a character's voice from drifting take to take.
-4. **Paste the shot-list entry** for the shot you're about to prompt — including what it connects from and what it connects to.
-5. **State the format explicitly** using the cuts & timing scale: oner (one continuous take), sequential cuts (beats matter, seconds don't — `CUT 1 / CUT 2 / CUT 3`), timed multishot (every cut lands on a stated second), or freestyle b-roll (rare, explicit ask only).
-6. **Confirm runtime.** The runtime the skill quotes back is also your credit-cost preview — every second is spend. If a 15s ask comes back looking thinner than expected, push back before generating.
+`magicut` needs the same context minus the version, the dialogue script and the lipsync steps: say up front whether to use Element handles or `@imageN`, say which references are three-panel sheets, say if it is a crowd, and say if a track is attached. `motiondojo` needs a screenshot of the motion video, the character and location references, which character takes which performer (left, center, right), and the exact transcript if anyone speaks.
 
-Once that context is in the conversation, the skill ("write me the stadium scene" / "write me Shot 12") returns a prompt an order of magnitude sharper than asking from scratch. The skill is a director — it works best when the director has the script bible in hand.
-
-A clean starting message looks like: *"Attached: character sheet for [working name] (tag @sol_ref), environment plate for the loft (tag @loft_plate), prop sheet for the arcade (tag @arcade_ref). Bibles pasted below, Speech/Movement/Stillness lines included. Write me Shot 04 — 12 seconds, timed multishot with two hard cuts."* — then paste the bibles + shot-list entry under the message.
+A clean starting message for `shotcaller` looks like: *"Seedance 2.5. Elements: `@mira-voice` (video character reference sheet), `@loft-wide`. Plain upload: the arcade cabinet sheet as @image1. Write Shot 04 — 12 seconds, three shots with two hard cuts. Script with speaker labels, shot-list entry and Movement lines below."* — then paste them under the message. The handles here are examples; use the producer's own.
 
 ## Real-world references > AI-generated, when available
 
@@ -94,59 +119,63 @@ A clean starting message looks like: *"Attached: character sheet for [working na
 
 - **Real vehicles** (E39 M5, Porsche 911 SC, Jaguar XKE, etc.) — manufacturer press photos, owner photos from forums/Bring a Trailer, real auction listings
 - **Real architecture** (a specific building style, an iconic interior, a historical location) — stock photography, your own photos, location scout shots
-- **Real watches, jewelry, branded objects you want to evoke** (described brand-neutrally in prompts) — manufacturer product photography
+- **Real watches, jewelry, branded objects** — manufacturer product photography
 - **Real fashion/wardrobe** (a specific tux cut, a particular leather jacket) — editorial shoots, brand lookbooks, your own photos
 - **Real environments you've actually been to** — your own photos beat anything AI can imagine
 
 ### Why this works
 
-- **Tighter identity lock.** AI references are interpretations; real photos are ground truth. Seedance reading a real photo of an E39 M5 cockpit will preserve fine details (M-tri-color stitching, H-pattern shift gate, specific gauge cluster numerals) that are hard to prompt accurately and hard for an image AI to nail without multiple iterations.
+- **Tighter identity lock.** AI references are interpretations; real photos are ground truth. A video model reading a real photo of an E39 M5 cockpit will preserve fine details (M-tri-color stitching, H-pattern shift gate, specific gauge cluster numerals) that are hard to prompt accurately and hard for an image AI to nail without multiple iterations.
 - **Zero credits.** Real photos cost nothing. AI-generated reference plates cost credits per attempt.
-- **Faster workflow.** Five minutes assembling a real-photo reference grid beats 20–40 minutes iterating on AI-generated plates that may still drift on key details.
+- **Faster workflow.** Five minutes gathering real photos beats 20–40 minutes iterating on AI-generated plates that may still drift on key details.
 - **Better fine-detail catches by `video-qa`.** The QC skill compares generated clips against locked references. Real-photo references give QC a higher-fidelity baseline to catch wrong-generation slips (e.g. the E39/E46 taillight case the source production hit).
 
 ### How to use them in the pipeline
 
-Drop real-world reference photos into the project's `references/` folder using the same naming conventions as AI-generated plates. The skills treat them as first-class anchors — no special handling required:
+Drop real-world reference photos into the project's `references/` folder using the same naming conventions as AI-generated plates. Keep them as **separate full-size images, one angle or detail each**, not tiled into a grid, so a later prompt can attach only the one it needs.
 
-- `references/characters/<name>/sheet.png` — could be an AI-generated 3-panel sheet (the current default; legacy 6-panel if that's what was built) OR a multi-panel grid built from real photos of a real person (with their permission) or a stylized character composite
-- `references/props/<prop-name>/sheet.png` — for the M5 specifically in the source production, this was a 6-panel grid built from real BMW press photos and detail shots (built before the 3-panel default existed — still a valid historical example of the real-photo-grid pattern)
-- `references/props/<prop-name>/cockpit.png` etc. — same pattern for interior detail sheets, dashboard macros, signature element close-ups
-- `references/environments/<location-name>/wide.png` — could be an AI plate OR a real photograph of an actual location
-
-For **multi-panel reference grids built from real photos**, the same rule applies as for AI-generated grids: **individual high-resolution images often work better than a tiled grid** (covered in the panel grid vs. individual images guidance in this doc and in the QC skill). Real photos at full resolution let Seedance pick the relevant detail per shot.
+- **Real people (with their permission):** `castkit`'s local step "does the face already exist?" reads the photos, mirrors back a text spec, and runs the Station 0 face lock with the clearest photo attached. The face lock relights the face onto the flat gray field, so the photos' own light and background don't carry over. The result saves to `references/characters/<working-name>/face.png`, and the stations continue from there.
+- **Real objects, vehicles, props:** `castkit`'s local "Object and creature sheets" section asks for real photos first. If they cover the angles the shots need, they are the reference and no sheet is generated: save them under `references/props/<prop-name>/`. The BMW M5 spot used real BMW press photos and detail shots as its car reference.
+- **Real locations:** `scenecraft`'s local step "Real places first." If the photos show the angles the shots need, they are the plate (`references/environments/<location-name>/wide.png`); if not, they go in as location references for a Plate A or C.
 
 ### When AI generation IS the right choice
 
-- **Original characters** — your specific creative person who doesn't exist in the real world. Soul Cinema's face-first flow (Mode 0 face lock, then Mode 1B outfit build) is the right tool here — unlimited rerolls at both steps.
+- **Original characters** — your specific creative person who doesn't exist in the real world. `castkit` Station 0 (text spec, then the face lock; a Soul Cinema test pass first if the producer wants cheap variations), then Station 2 for each outfit.
 - **Fictional or stylized environments** — alien planets, cyberpunk corridors, near-future versions of real cities, anything in the world you're inventing for the film
 - **Hero props that don't exist** — the alien creature, the bespoke prop, the imagined vehicle
 - **When real photos don't match your specific creative vision** — e.g. a real M5 photographed in studio lighting, but you want it in a cinematic editorial register that no real photo captures
 
-The Step 0 character development flow in `banana-pro-director` is for the "develop from scratch" case. The "reference exists" path is exactly for the real-photo-as-reference pattern — that's a feature, not a workaround.
-
 ### One caveat — brand / IP visibility
 
-Real photos often include readable brand marks, license plates, copyrighted designs. These will propagate into your generated clips. For personal/test projects this is usually fine; for **public release or client work**, plan to mask/blur in post or pick references that don't carry the brand mark prominently. The same caveat applies to AI-generated outputs that inherit brand marks from real-photo references — covered in the brand/IP/naming category of `video-qa`'s QC checks.
+Real photos often include readable brand marks, license plates, copyrighted designs. These will propagate into your generated clips. The skills allow brand names and logos when the producer asks for them (`magicut` accepts a brand name the producer uses; `castkit` writes requested garment text and logos exactly). For personal/test projects this is usually fine; for **public release or client work**, brand marks, logos, plates and real people's likenesses that appear in clips need clearing, or masking in post. The same caveat applies to AI-generated outputs that inherit brand marks from real-photo references — covered in the Brand / IP / naming category of `video-qa`'s QC checks.
 
 ---
 
-## Iron rules carried from the skills
+## Rules carried from the skills
 
-> **Source of truth:** the two specialist skills (`banana-pro-director` and `cinema-worldbuilder`) are the canonical source for these rules. The summary below is a workspace-level mirror for quick reference — if the specialists update and this section disagrees, the specialists win. When in doubt, defer to the specialist `SKILL.md` files in their per-skill folders at the repo root.
+> **Source of truth:** the seven skill files by Joey. This list is a workspace-level summary of what they say today, worded as they word it. If a skill and this list disagree, the skill wins. When in doubt, read the `SKILL.md`.
 
 These apply anywhere a prompt is composed in this workspace, even when the skills aren't active:
 
-- **No proper names** in any prompt going to Higgsfield. Describe by visual markers (hair color, outfit, identity markers).
-- **No real brand names** — "three-stripe athletic sneakers," not the brand. Internal chat is fine; prompt body is brand-neutral.
-- **Age-blind** — no "young," "teen," "middle-aged." Describe by build, role, and clothing.
-- **Every prompt is standalone.** Higgsfield has no memory between generations. Re-state the world every time.
-- **Photoreal default.** Real skin texture, individual hair strands, fabric weave, film emulation. The skill files have the canonical block.
-- **Flat, shadowless grade on every character plate.** 18% gray seamless is the locked default backdrop for face locks, outfit plates, and character sheets — no key/fill modelling, no cast shadow. White seamless is opt-in, explicit-request only, and keeps the flat grade even then.
-- **Element tags are the reference mechanic.** Seedance prompts anchor every attached reference to a user-named `@tag`, never a bare image index. Name tags before the prompt is written; carry them forward for the rest of the session.
-- **FOV in degrees, not millimeters.** `cinema-worldbuilder` anchors lens choice to a discrete degree ladder (180°/107°/84°/63°/47°/29°/18°/12°/8°) — millimeters ride along in parentheses as a reader aid only.
-- **No music language in Seedance prompts.** Only diegetic audio in the video prompt itself. Music is layered later from Suno.
-- **No aspect ratios written into prompts.** The user sets aspect in the Higgsfield UI.
+- **No character names in a prompt.** People are described by visual handles (hair, wardrobe, identity markers) and reference tags. `shotcaller` allows names only in the reference list above the code block, never in the prompt body.
+- **No aspect ratio in a prompt.** Framing is described in words; the ratio is set in the tool. ChatGPT has no ratio control, so the producer asks for the shape in their own chat line above the pasted prompt, and the prompt stays as the skill wrote it.
+- **Every prompt stands alone.** No references to other scenes, earlier plates, projects or worlds. (`shotcaller`'s extension prompts refer only to the attached clip they continue; `magicut` takes no continuation language at all.)
+- **Age-blind.** Describe people by build, bearing, role and wardrobe, never by an age word (`castkit`, `scenecraft`, `shotcaller`, `motiondojo`). The voice design description `voicesheet` writes for ElevenLabs is not a video prompt and may name an age register.
+- **No negative prompt block.** Negations live inline in the prose of their slot.
+- **One code block per prompt.** Pre-prompt checks are plain chat text, never in a code block. Once a prompt is approved, a tweak comes back as the full revised prompt, without a new check.
+- **Reference tags follow the skill.** `shotcaller` and `magicut`: Element handles exactly as the producer gives them, never invented; `@image1…` and `@video1…` in attach order for plain uploads. `castkit` and `scenecraft`: no tags; references are named in prose ("the attached character reference"). `motiondojo`: `<<<image_N>>>`, and the motion video is never tagged.
+- **Character references are flat.** Every `castkit` face lock, outfit image and sheet sits on a flat 18% neutral gray field with shadowless light, zero cast shadow and zero light bleed. White only when the producer asks, and it stays flat. Sheet panels are dead-on; a three-quarter turn only when asked for by name.
+- **Light by direction, quality and temperature, never a fixture.** Color carries a source in frame.
+- **Atmosphere is full-frame density, never fog.** No fog, mist, smoke, volumetric shafts or rays unless the producer asks (`magicut`) or something in frame emits it (`shotcaller`).
+- **NO ON-SCREEN TEXT** sits high in every scene plate and video prompt, with no exception carved into it. Text that exists in the world (a sign, a garment print, a can label) is described as a physical object, with the exact words in quotes.
+- **Lens in degrees first, millimeters in brackets** for video (`shotcaller`, `magicut`, `motiondojo`), from the skill's own ladder. `scenecraft` describes the lens by feel and field of view in plain words, never by make or model.
+- **No music language in a video prompt.** No song titles, artists, lyrics or music descriptions. Default audio is diegetic: every sound names a surface or material in frame. Two exceptions, both in `shotcaller` (the second also in `magicut`): the producer's lyrics for a lipsync section, verbatim inside THE SINGING block; and an attached track as the only audio source.
+- **Runtime fits the model.** Seedance 2.0 up to 15 s, Seedance 2.5 up to 30 s, MAGI-2 up to 30 s in whole seconds, Genjutsu exactly the motion video's length. `shotcaller` splits anything past its cap into separate prompts.
+- **English only in the code block**, except dialogue in another language written verbatim (THE LANGUAGE in `shotcaller`, THE SCRIPT in `motiondojo`) and lipsync lyrics in THE SINGING.
+- **No tool or platform names in a video prompt body** (`shotcaller`, `motiondojo`).
+- **At most four CRITICAL blocks** in a video prompt (`shotcaller`, `magicut`, `motiondojo`).
+
+Our own advice on top of the skills, and a `video-qa` check: brand marks, logos, plates and real people's likenesses that appear in clips need clearing or removing before public or client release.
 
 ## What lives where
 
@@ -156,19 +185,34 @@ These apply anywhere a prompt is composed in this workspace, even when the skill
 ├── LICENSE                    — MIT, with attribution to Joey
 ├── CLAUDE.md                  — this file (workspace entry doc)
 ├── WORKFLOW.md                — the full pipeline, step by step
-├── banana-pro-director/       — Joey's image-prompt skill (zip + upload)
+├── ai-film-director/          — orchestrator skill (ours)
 │   └── SKILL.md
-├── cinema-worldbuilder/       — Joey's Seedance video-prompt skill (zip + upload)
-│   └── SKILL.md
-├── story-bible-builder/       — Joey's story-bible / voice-consistency skill (zip + upload)
+├── story-bible-builder/       — Joey's story-bible skill
 │   ├── SKILL.md
 │   ├── character-interview.md
 │   ├── character-section-format.md
 │   └── example-bible-excerpts.md
-├── ai-film-director/          — orchestrator skill (zip + upload)
+├── castkit/                   — Joey's character image skill
 │   └── SKILL.md
-├── video-qa/                  — QC skill (zip + upload)
+├── voicesheet/                — Joey's speaking character reference skill
 │   └── SKILL.md
+├── scenecraft/                — Joey's scene plate skill
+│   └── SKILL.md
+├── shotcaller/                — Joey's Seedance video skill
+│   └── SKILL.md
+├── magicut/                   — Joey's MAGI-2 video skill
+│   └── SKILL.md
+├── motiondojo/                — Joey's Genjutsu motion transfer skill
+│   └── SKILL.md
+├── video-qa/                  — QC skill (ours)
+│   └── SKILL.md
+├── docs/
+│   ├── artcraft-ui-guide.md
+│   ├── higgsfield-ui-guide.md
+│   ├── character-sheet-examples.md
+│   ├── upscale-guide.md
+│   ├── upstream-sources.md    — which version of each of Joey's skills the repo carries
+│   └── images/
 ├── templates/                 — empty templates (copied per project)
 │   ├── character-bible.md
 │   ├── environment-bible.md
@@ -176,13 +220,14 @@ These apply anywhere a prompt is composed in this workspace, even when the skill
 │   ├── shot-list.md
 │   ├── generation-log.md
 │   ├── suno-music-prompt.md
-│   └── title-card-prompt.md
+│   ├── title-card-prompt.md
+│   └── color-palette-preview.html
 ├── scripts/
 │   └── new-project.sh         — scaffold a new project workspace
 └── projects/                  — one folder per project (gitignored — your workspaces)
     └── <your-project>/            — scaffolded by `scripts/new-project.sh <project-name>`
         ├── README.md                     — per-project notes, stubbed by the scaffold script
-        ├── story-bible.md                — not stubbed by the scaffold; created by story-bible-builder when run
+        ├── story-bible.md                — created by story-bible-builder when run
         ├── character-bible-CHARACTER.md  — placeholder stub, rename per recurring character
         ├── environment-bible-LOCATION.md — placeholder stub, rename per recurring location
         ├── prop-bible.md
@@ -190,11 +235,34 @@ These apply anywhere a prompt is composed in this workspace, even when the skill
         ├── generation-log.md
         ├── suno-music-prompt.md
         ├── title-card-prompt.md
-        ├── references/{characters,environments,props,titles}/
-        ├── clips/
         ├── audio/
-        ├── prompts/
-        └── qc-reports/
+        │   ├── track_v01.mp3
+        │   └── track_v01_slice_<NN>.mp4      — whole-second track videos for lipsync
+        ├── references/
+        │   ├── characters/<working-name>/
+        │   │   ├── face.png                  — the face lock (castkit Station 0)
+        │   │   ├── base.png                  — the first outfit image, full body
+        │   │   ├── look_<short-name>.png     — each further outfit image
+        │   │   ├── sheet.png                 — sheet of the first outfit (castkit Station 4)
+        │   │   ├── sheet_<short-name>.png    — sheet of a further outfit
+        │   │   └── voice/
+        │   │       ├── pangram.md            — tagged pangram + voice design description
+        │   │       ├── voice_v01.mp3         — the ElevenLabs voice clip
+        │   │       ├── voice-video.mp4       — the clip on a black frame, whole seconds, 720p
+        │   │       └── voicesheet.mp4        — the rendered two-panel video character reference
+        │   ├── environments/<location-name>/
+        │   │   └── wide.png | medium.png | reverse.png
+        │   ├── props/<prop-name>/
+        │   │   ├── sheet.png
+        │   │   └── scale.mp4                 — optional prop scale reference (voicesheet Stage 8)
+        │   ├── motion/<label>.mp4            — motion transfer source videos (motiondojo)
+        │   └── titles/title_card_v01.png
+        ├── prompts/                          — e.g. shot_01_v01.txt
+        ├── qc-reports/
+        └── clips/
+            ├── shot_01_v01.mp4               — full-resolution takes, never overwritten
+            └── drafts/
+                └── shot_01_d01.mp4           — 480p draft passes (Seedance 2.5 on Higgsfield)
 ```
 
 `projects/bmw-m5-spot/` also exists locally as a legacy example — it predates some of the conventions above (no `README.md`, `story-bible.md`, `generation-log.md`, `audio/`, `prompts/`, or `qc-reports/`, and it has an extra `environment-bible-wet-street.md`).
@@ -211,26 +279,32 @@ These apply anywhere a prompt is composed in this workspace, even when the skill
 ```bash
 ./scripts/new-project.sh <project-name>
 ```
-…where `<project-name>` is lowercase-with-hyphens (e.g. `bmw-m5-spot`, `kpop-music-video`, `perfume-brand-30s`). The script creates `projects/<project-name>/` with all the standard templates copied in, a per-project README stubbed, and the right subfolders (`references/`, `clips/`, `audio/`, `qc-reports/`, `prompts/`) pre-created.
+…where `<project-name>` is lowercase-with-hyphens (e.g. `bmw-m5-spot`, `kpop-music-video`, `perfume-brand-30s`). The script creates `projects/<project-name>/` with the standard templates copied in, a per-project README stubbed, and the project subfolders pre-created.
 
 **On claude.ai (no shell access):** the agent can't run the script for you. Create the folder structure manually following the layout above, or run the script once on a desktop machine and sync the result via cloud storage.
 
 ### Where the orchestrator works
 
-Once a project folder exists, the producer opens that folder (in Claude Code) or just references it conversationally (on claude.ai). All the skills' relative paths (`references/characters/<name>/sheet.png`, `clips/shot_NN_v01.mp4`, etc.) work relative to the project root — same conventions as before, just rooted in `projects/<project-name>/` instead of the repo root.
+Once a project folder exists, the producer opens that folder (in Claude Code) or just references it conversationally (on claude.ai). All the skills' relative paths (`references/characters/<working-name>/sheet.png`, `clips/shot_NN_vNN.mp4`, etc.) work relative to the project root — rooted in `projects/<project-name>/`, not the repo root.
 
 ### Gitignore
 
 `projects/` is **gitignored entirely** by default. Project content is personal — bibles, locked references, generated clips, QC reports — none of it gets committed to the public repo. If you ever want to share a project as an example, force-add it (`git add -f projects/<name>/...`).
 
-**To use the skills, zip each of the five skill folders and upload to claude.ai (Settings → Capabilities → Skills → +).** Each zip must contain a folder named after the skill (e.g. `ai-film-director/`) with `SKILL.md` directly inside it (`story-bible-builder/` also carries its three reference files — `character-interview.md`, `character-section-format.md`, `example-bible-excerpts.md` — include the whole folder, not just `SKILL.md`). By platform:
+### Installing the skills on claude.ai
 
-- **macOS Finder:** right-click `banana-pro-director/` → Compress. Produces `banana-pro-director.zip`. Repeat for the other four (`cinema-worldbuilder/`, `ai-film-director/`, `video-qa/`, `story-bible-builder/`).
-- **macOS / Linux Terminal:** `cd` into this workspace and run `zip -r banana-pro-director.zip banana-pro-director/`, then repeat for the other four (`cinema-worldbuilder/`, `ai-film-director/`, `video-qa/`, `story-bible-builder/`).
-- **Windows File Explorer:** right-click the folder → Send to → Compressed (zipped) folder. Verify the resulting `.zip` contains the folder (not just `SKILL.md` at the root) — Windows occasionally flattens. Repeat for all five folders (`banana-pro-director/`, `cinema-worldbuilder/`, `ai-film-director/`, `video-qa/`, `story-bible-builder/`).
-- **Windows PowerShell:** `Compress-Archive -Path banana-pro-director -DestinationPath banana-pro-director.zip` and repeat for the other four (`cinema-worldbuilder`, `ai-film-director`, `video-qa`, `story-bible-builder`).
-- **iPad / browser-only:** use Files app's "Compress" option on each folder. If working from a synced cloud drive, ensure sync completed before zipping. If the workspace lives only in claude.ai chat scratch space, paste each `SKILL.md` (and story-bible-builder's reference files) into a desktop machine first — claude.ai's Skills uploader needs a real `.zip` from your filesystem.
+**In Claude Code and Cowork nothing needs installing.** On claude.ai, zip each skill folder the producer needs and upload it in the skills settings (Settings → Customize → Skills → + Add, as Joey describes it in November 2026; menu names change). Each zip must contain a folder named after the skill (e.g. `ai-film-director/`) with `SKILL.md` directly inside it (`story-bible-builder/` also carries its three reference files — `character-interview.md`, `character-section-format.md`, `example-bible-excerpts.md` — include the whole folder, not just `SKILL.md`).
 
-Upload all five zips to claude.ai the same way.
+- **Always:** `ai-film-director/`, `castkit/`, `scenecraft/`, `shotcaller/`, `video-qa/`.
+- **When the project needs them:** `story-bible-builder/` (narrative depth), `voicesheet/` (speaking characters, Seedance 2.5), `magicut/` (MAGI-2 shots), `motiondojo/` (motion transfer).
+- **Switch off** `banana-pro-director` and `cinema-worldbuilder` if they were installed earlier.
 
-When starting a new project: copy the relevant templates into a project-named subfolder, fill them in. On claude.ai, say "I want to make an AI video for X" — `ai-film-director` activates and leads you through. For narrative projects, consider running `story-bible-builder` early ("build a story bible") before character builds — it locks the world and voices that everything downstream reads from. After any major batch of generations, say "QA the project" — `video-qa` audits.
+By platform:
+
+- **macOS Finder:** right-click a skill folder (e.g. `castkit/`) → Compress. Produces `castkit.zip`. Repeat for each folder needed.
+- **macOS / Linux Terminal:** `cd` into this workspace and run `zip -r castkit.zip castkit/`, then repeat for each folder needed.
+- **Windows File Explorer:** right-click the folder → Send to → Compressed (zipped) folder. Verify the resulting `.zip` contains the folder (not just `SKILL.md` at the root) — Windows occasionally flattens.
+- **Windows PowerShell:** `Compress-Archive -Path castkit -DestinationPath castkit.zip`, and repeat for each folder needed.
+- **iPad / browser-only:** use Files app's "Compress" option on each folder. If working from a synced cloud drive, ensure sync completed before zipping. If the workspace lives only in claude.ai chat scratch space, paste each `SKILL.md` (and story-bible-builder's reference files) into a desktop machine first — claude.ai's skills uploader needs a real `.zip` from your filesystem.
+
+When starting a new project on claude.ai, say "I want to make an AI video for X" — `ai-film-director` activates and leads you through. For narrative projects, consider running `story-bible-builder` early ("build a story bible") before character builds — it locks the world and voices that everything downstream reads from. After any major batch of generations, say "QA the project" — `video-qa` audits.
