@@ -33,18 +33,18 @@ For this mode, the bible needs to be **dense, opinionated, and self-contained** 
 
 ### Mode 2 — Context source for a video prompt director skill
 
-Many users pair the bible with a video prompt director skill (in this pipeline, `cinema-worldbuilder`). In this pairing, the director skill handles the cinematography grammar, mode selection, frame composition, and prompt syntax. The bible provides the identity, voice, movement, aesthetic era locks, and canon that the director skill can't get from a reference image alone.
+Many users pair the bible with a video prompt director skill (in this pipeline, `shotcaller` or `magicut`). In this pairing, the director skill handles the cinematography grammar, mode selection, frame composition, and prompt syntax. The bible provides the identity, voice, movement, aesthetic era locks, and canon that the director skill can't get from a reference image alone.
 
 The director skill reads uploaded reference images for wardrobe, hair, and identity. It cannot read *voice*, *movement quality*, *stillness*, *what era's aesthetic applies*, or *what production rules are locked for this world*. Those come from the bible.
 
 **When both skills are active in the same session**, the director skill should pull directly from the bible for:
-- **Character voice descriptors** (goes into Sound Bed / dialogue direction)
-- **Character movement and stillness descriptors** (goes into Subject Lock block)
-- **Aesthetic era differentiation** (goes into World Plate / grade selection)
+- **Character voice descriptors** (goes into the ASSETS voice clause and AUDIO delivery in `shotcaller`, and into `voicesheet`'s personality and tag step when the character gets a speaking video character reference)
+- **Character movement and stillness descriptors** (goes into ACTION TIMING and ACTING)
+- **Aesthetic era differentiation** (goes into STYLE PREFIX and LIGHT & COLOUR)
 - **Production rules** (locked visual traits that must appear in every render — piercings, scars, permanent hair features, "never" clauses)
-- **Ensemble dynamics** (informs Cross-Frame Rules when multiple canonical characters share a shot)
+- **Ensemble dynamics** (informs the GEOMETRY MAP and ACTING when multiple canonical characters share a shot)
 
-The bible's job is to make every one of those descriptors **copy-paste-ready** — quoted, tight, prompt-facing. If a descriptor in the bible can't be pasted verbatim into a Seedance Sound Bed or Subject Lock block, it's written wrong.
+The bible's job is to make every one of those descriptors **copy-paste-ready** — quoted, tight, prompt-facing. If a descriptor in the bible can't be pasted verbatim into a `shotcaller` ASSETS voice clause, ACTION TIMING or ACTING slot, it's written wrong.
 
 ---
 
@@ -156,12 +156,12 @@ Assistant now assembles the full SKILL.md. The final section — "When this skil
 4. Use the quoted Speech/Movement/Stillness descriptors verbatim when writing prompts
 
 **Paired-with-director-skill mode:**
-1. If a video prompt director skill is also active in the session (in this pipeline, `cinema-worldbuilder`), the director skill handles cinematography, mode selection, frame composition, and prompt syntax
-2. The bible feeds the director skill: character voice → Sound Bed; movement/stillness → Subject Lock; aesthetic era locks → World Plate / grade; ensemble dynamics → Cross-Frame Rules; production rules → cross-frame rules and locked traits
+1. If a video prompt director skill is also active in the session (in this pipeline, `shotcaller` for Seedance or `magicut` for MAGI-2), the director skill handles cinematography, mode selection, frame composition, and prompt syntax
+2. The bible feeds the director skill (slot names from `shotcaller`; `magicut` uses the same names, with STYLE for STYLE PREFIX and no voice clause): character voice → ASSETS voice clause and AUDIO delivery; movement/stillness → ACTION TIMING and ACTING; aesthetic era locks → STYLE PREFIX and LIGHT & COLOUR; ensemble dynamics → GEOMETRY MAP and ACTING; production rules → ASSETS declarations and LOCKS
 3. When the user asks for a video prompt in this world, pull the relevant character's voice, movement, and stillness lines and the correct aesthetic era block, and hand them to the director skill's prompt structure
 4. Named canonical character references (uploaded reference images the user always attaches) get called out here so the director skill knows to expect them
 
-Ask the user what production companion skills they use (if any) and name them explicitly in this closing section so future Claude knows the paired workflow. In this pipeline, the usual companions are `cinema-worldbuilder` (video prompt director — reads the bible's voice/movement/aesthetic/ensemble locks per the mapping above) and `banana-pro-director` (visual identity and character/environment plates), with `ai-film-director` orchestrating the overall session across skills.
+Ask the user what production companion skills they use (if any) and name them explicitly in this closing section so future Claude knows the paired workflow. In this pipeline, the usual companions are `shotcaller` (Seedance video prompt director — reads the bible's voice/movement/aesthetic/ensemble locks per the mapping above), `magicut` (MAGI-2 video prompt director, same mapping), `castkit` (character reference images), `scenecraft` (scene plates) and `voicesheet` (speaking video character reference — the bible's Speech line feeds its personality and tag step), with `ai-film-director` orchestrating the overall session across skills.
 
 **Where to save the file:**
 - **In Claude Code (this repo):** save one bible per project to `projects/<project-name>/story-bible.md`, alongside that project's `character-bible-*.md`, `environment-bible-*.md`, `shot-list.md`, etc. Present the path once saved.
