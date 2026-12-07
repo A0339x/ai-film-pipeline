@@ -1,6 +1,12 @@
 # AI Film Pipeline — guided skill set for high-end AI video production in Higgsfield
 
 <p align="center">
+  <a href="https://youtu.be/iwuKQpLiE6c?t=343"><img src="docs/images/hero-swing-and-a-miss.gif" width="800" alt="A four-second shot from the short film Swing and a Miss: a close-up from below of a woman with long silver-blonde hair, her head tilting back with her eyes closed as her hair lifts, against a soft blue background"></a>
+</p>
+
+<p align="center"><em>One shot from <strong>Swing and a Miss</strong>, a short film by Joey and his team, made with his Claude skills and Seedance 2.5 on Higgsfield. This repo carries those skills. <a href="https://youtu.be/iwuKQpLiE6c?t=343">Watch the film from this shot</a>.</em></p>
+
+<p align="center">
   <img src="docs/images/ctrl-performance.jpg" width="800" alt="CTRL — on-stage performance close-up, mic and IEM, generated in Higgsfield">
 </p>
 
