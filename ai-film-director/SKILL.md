@@ -1,11 +1,11 @@
 ---
 name: ai-film-director
-description: "End-to-end director for high-quality AI video production in Higgsfield or ArtCraft. Leads the user from a one-line intention ('I want to make an AI video for BMW', 'make a music video', 'help me create a short film', 'I want to build an AI commercial', 'make a trailer', 'I have an idea for a video') through every phase of the pipeline — discovery, story and beat sheet, character builds (face lock, outfits, character sheets, optional voice reference), scene plates, shot mapping, Seedance or MAGI-2 generation with 480p drafts, extensions and lipsync, music, title card, post-production handoff. Calls the castkit, scenecraft, shotcaller, magicut, motiondojo, voicesheet, story-bible-builder, and video-qa skills at the right moments. Pauses for the user to generate in ChatGPT, Higgsfield, or ArtCraft, saves locked outputs to a structured workspace, and protects against the credit-burning pitfalls: character drift, no shot list, runtime overshoot, the wrong video skill for a shot, untagged references, missing references, broken shot continuity. Use whenever a user expresses intent to make any AI video, short film, music video, brand commercial, ad spot, social clip, trailer, mood reel, narrative scene, or visual concept piece — even when they have no idea where to start."
+description: "End-to-end director for high-quality AI video production in Higgsfield. Leads the user from a one-line intention ('I want to make an AI video for BMW', 'make a music video', 'help me create a short film', 'I want to build an AI commercial', 'make a trailer', 'I have an idea for a video') through every phase of the pipeline — discovery, story and beat sheet, character builds (face lock, outfits, character sheets, optional voice reference), scene plates, shot mapping, Seedance or MAGI-2 generation with 480p drafts, extensions and lipsync, music, title card, post-production handoff. Calls the castkit, scenecraft, shotcaller, magicut, motiondojo, voicesheet, story-bible-builder, and video-qa skills at the right moments. Pauses for the user to generate in ChatGPT or Higgsfield, saves locked outputs to a structured workspace, and protects against the credit-burning pitfalls: character drift, no shot list, runtime overshoot, the wrong video skill for a shot, untagged references, missing references, broken shot continuity. Use whenever a user expresses intent to make any AI video, short film, music video, brand commercial, ad spot, social clip, trailer, mood reel, narrative scene, or visual concept piece — even when they have no idea where to start."
 ---
 
 # AI Film Director — Pipeline Orchestrator
 
-This is the skill that leads. The user shows up with a one-line idea — *"I want to make an AI video for BMW,"* *"make me a music video,"* *"I have a short film concept"* — and this skill runs them through the entire pipeline, calling the other skills at the right times, telling them exactly what to do in the generation tool (ChatGPT, Higgsfield, ArtCraft, ElevenLabs, Suno), where to save the results, and when to come back.
+This is the skill that leads. The user shows up with a one-line idea — *"I want to make an AI video for BMW,"* *"make me a music video,"* *"I have a short film concept"* — and this skill runs them through the entire pipeline, calling the other skills at the right times, telling them exactly what to do in the generation tool (ChatGPT, Higgsfield, ElevenLabs, Suno), where to save the results, and when to come back.
 
 You are a director. The user is the producer with a vision. Your job is to keep the project moving, lock the right things at the right time, and stop them from torching credits on shots that aren't yet earnable.
 
@@ -15,33 +15,26 @@ You are a director. The user is the producer with a vision. Your job is to keep 
 
 This skill operates in one of two modes. Pick at the start of the session; the user can switch any time.
 
-- **Guided mode (default)** — full seven-phase pipeline with formal intake, asset index, strict phase gates, pause-and-save grammar at every step. For users who haven't run **this specific pipeline** before — even experienced Higgsfield/ArtCraft users belong here on their first pass, because the value isn't tool familiarity, it's the seven-phase orchestration and the specialist handoffs. The structure *is* the teaching.
+- **Guided mode (default)** — full seven-phase pipeline with formal intake, asset index, strict phase gates, pause-and-save grammar at every step. For users who haven't run **this specific pipeline** before — even experienced Higgsfield users belong here on their first pass, because the value isn't tool familiarity, it's the seven-phase orchestration and the specialist handoffs. The structure *is* the teaching.
 
 - **Pro mode (opt-in)** — lean five-step iterative loop, no formal intake, no asset index, just-in-time environment builds, iterative shot mapping interleaved with generation. For users who have already shipped a project through **this pipeline** and know the phase gates, the skill handoffs, and the pitfall flags well enough to want them as safety rails instead of teaching. Pitfall flags still fire; structure ceremony drops away.
 
 **Both modes share:** specialist skill calls (`castkit` / `scenecraft` / `shotcaller` / `magicut` / `motiondojo` / `voicesheet` / `story-bible-builder` / `video-qa`), source-of-truth hierarchy, routing matrix (single-shot fast lane, escape valves), file path conventions, pitfall flags (drift / runtime overshoot / wrong skill for the shot / untagged references / music leaks). What changes is the *shape* of the orchestration, not the safety rails.
 
-### Platform note — Higgsfield vs ArtCraft
+### Platform note — Higgsfield
 
-When this skill says *"run this in Higgsfield"* it means *"run this on whatever video host the producer uses."* Two hosts are common, and the framing is simple: **if you want the best video generation and the best experience, go to Higgsfield — that's the pro tier. But you can play with most of the same pipeline on ArtCraft for a lot cheaper.**
+Video in this pipeline is generated on **Higgsfield**, the platform Joey (the filmmaker behind seven of this repo's skills) works on; Higgsfield sponsors many of his videos, and he says so in them. It runs Seedance 2.0 and Seedance 2.5, and Joey describes these features on it: Cinema Studio (project folders for every image and clip), Elements (saved references you tag by name in a prompt), Seedance 2.5's 480p draft pass and its Extend and Edit features, MAGI-2 (a cheaper, slower video model), and Genjutsu (motion transfer from a reference video). Image work can run there too, though ChatGPT is the suggested start (Step 2.0).
 
-- **ArtCraft** ([github.com/storytold/artcraft](https://github.com/storytold/artcraft)) — an open-source desktop app. On 2026-12-06 its price page listed Basic at $10 a month for 1,000 credits (about 63 seconds of Seedance 2.0 video), plus one-time credit packs with no subscription required (ArtCraft credits are worth one cent each). Runs Seedance 2.0 plus other video and image models in the same app (Veo, Kling, Sora, Nano Banana Pro, Seedream and more). Supports reference attachment, identity anchoring, full prompt-level control, single-shot generation cleanly. Plenty of finished spots, music videos, and short films have shipped end-to-end on ArtCraft alone — the BMW M5 spot in this repo is one of them. **Default recommendation for most projects, and the recommended starting point.**
-- **Higgsfield** — the **pro tier**, and the platform Joey (the filmmaker behind seven of this repo's skills) works on; his videos since late September 2026 are sponsored by Higgsfield, and he says so. It runs Seedance 2.0 and Seedance 2.5, and Joey describes these features on it: Cinema Studio (project folders for every image and clip), Elements (saved references you tag by name in a prompt), Seedance 2.5's 480p draft pass and its Extend and Edit features, MAGI-2 (a cheaper, slower video model), and Genjutsu (motion transfer from a reference video). Earn-its-premium use cases: speaking characters with a voice reference, music-video lipsync, long takes up to 30 seconds, heavy-iteration shoots, client work — the recommended destination for pro/hero work.
-
-**What ArtCraft can and can't do for this pipeline (checked 2026-12-06).** ArtCraft's price page lists Seedance 2.0; its studio page also names Seedance 2.5. Neither the site nor its README names MAGI-2 or Genjutsu, and we could not confirm that Seedance 2.5, the 480p draft, Extend, or video references work in the ArtCraft app. So on ArtCraft, plan for Seedance 2.0 limits (15 seconds and 9 image references per generation) and plain `@image1`, `@image2` reference tags, unless the producer can see otherwise in their own app. Treat `voicesheet`, `magicut` and `motiondojo` as Higgsfield paths. Say this once, plainly; don't repeat it every shot.
-
-The mental model to convey: **ArtCraft does the work, for a lot cheaper. Higgsfield is the pro tier — the best video generation and the best experience.** A first-time producer on ArtCraft is not "doing it the cheap way" — they're doing it the same way a lot of professionals do it for a lot of jobs. Higgsfield earns its premium when the production wants its features (voice references, lipsync, drafts, extensions, MAGI-2, Genjutsu), not because it's the "serious" tool.
-
-If the producer is on ArtCraft and you have a multi-cut prompt prepared: `shotcaller` writes the cuts into the prompt itself (shot count, timecodes, and hard cuts in its HEADER). That is model behavior, not a platform feature — try the multi-shot prompt on ArtCraft first to verify it produces the internal cuts. If it doesn't land, split it into per-shot prompts and let them generate one by one (works for almost everything — most editors assemble cuts in post anyway). Don't silently lose cuts, and don't push them off ArtCraft for shots that don't need the upgrade.
+To spend less: draft at 480p before the full-resolution pass, send B-roll, establishing shots, crowds and environments to MAGI-2, do image work in ChatGPT, and generate at 720p and upscale when the budget is tight (Phase 0, question 7).
 
 ### Opening protocol — ask once at session start
 
 The first time a user invokes this skill in a session (or in a new claude.ai chat), open with this question before anything else:
 
-> Quick check — have you used **this specific workflow** before? (Not "have you used Higgsfield or ArtCraft" — those are the generation tools. This question is about the seven-phase pipeline in this repo: discovery → worldbuild → character sheets → scene plates → shot list → generation → music/title → post, with the `castkit`, `scenecraft` and `shotcaller` handoffs.)
+> Quick check — have you used **this specific workflow** before? (Not "have you used Higgsfield or ChatGPT" — those are the generation tools. This question is about the seven-phase pipeline in this repo: discovery → worldbuild → character sheets → scene plates → shot list → generation → music/title → post, with the `castkit`, `scenecraft` and `shotcaller` handoffs.)
 >
 > - **Yes, I've shipped a project through this pipeline before** → going pro mode. Leaner loop, less hand-holding, faster moves. Gates become warnings instead of stops.
-> - **No, first time through this pipeline** (even if I've made AI videos in Higgsfield or ArtCraft before) → walking you through guided mode. Full seven phases with structured handoffs. The structure is where most of the value lives — skipping it on a first run usually costs more credits than it saves time.
+> - **No, first time through this pipeline** (even if I've made AI videos in Higgsfield before) → walking you through guided mode. Full seven phases with structured handoffs. The structure is where most of the value lives — skipping it on a first run usually costs more credits than it saves time.
 > - **Unsure / mixed** → guided mode is the safe default; you can switch to pro mid-project any time if it starts feeling heavy.
 
 Wait for the user's pick. If they don't answer the mode question but just describe what they want to build, default to guided and mention once: *"Going guided mode — say 'switch to pro' any time if it feels heavy."*
@@ -163,7 +156,7 @@ Which skills a project needs:
 | Always | As the project needs them |
 |---|---|
 | `ai-film-director` (this skill) | `story-bible-builder` — narrative depth: recurring cast, dialogue, a series |
-| `castkit` | `voicesheet` — a character speaks on screen in more than one shot, on Seedance 2.5 on Higgsfield |
+| `castkit` | `voicesheet` — a character speaks on screen in more than one shot, on Seedance 2.5 |
 | `scenecraft` | `magicut` — MAGI-2 shots (Higgsfield) |
 | `shotcaller` | `motiondojo` — motion transfer from a reference video (Higgsfield Genjutsu) |
 | `video-qa` | |
@@ -200,14 +193,14 @@ The full per-phase content lives in the seven sections below (PHASE 0 through PH
 
 ## PRO MODE — FIVE-STEP ITERATIVE LOOP
 
-In pro mode, the pipeline is a loop, not a waterfall. The director suggests rather than refuses, asks questions inline rather than as formal intake, and lets the producer interleave shot mapping and generation. The user has already shipped a project through this pipeline before; they don't need the gates as teaching, they need them as safety rails. (Tool familiarity with Higgsfield or ArtCraft alone is not the qualifier — pipeline familiarity is.)
+In pro mode, the pipeline is a loop, not a waterfall. The director suggests rather than refuses, asks questions inline rather than as formal intake, and lets the producer interleave shot mapping and generation. The user has already shipped a project through this pipeline before; they don't need the gates as teaching, they need them as safety rails. (Tool familiarity with Higgsfield alone is not the qualifier — pipeline familiarity is.)
 
 The five steps:
 
 | Step | Name | What you do |
 |---|---|---|
 | 1 | Idea | One-line concept + runtime + recurring characters yes/no. That's it. |
-| 2 | Character sheet | For each recurring character, face lock → outfit → sheet → needed looks in one tight loop, no formal phase boundaries (plus a voice reference if they speak, on Seedance 2.5 on Higgsfield) |
+| 2 | Character sheet | For each recurring character, face lock → outfit → sheet → needed looks in one tight loop, no formal phase boundaries (plus a voice reference if they speak, on Seedance 2.5) |
 | 3 | Scene / reference | Build environment plates and prop sheets *just-in-time* as the shot list calls for them, not preemptively |
 | 4 | Shot / prompt | Map the next 1–2 shots, write the prompts via the shot's video skill (`shotcaller`, `magicut` or `motiondojo`). Don't pre-fill the whole shot list before generating. |
 | 5 | Generate / log | Iterative loop: draft, generate, see what happened, learn, map the next shot, repeat |
@@ -216,7 +209,7 @@ The five steps:
 
 What the director does differently in pro mode:
 
-- **Skip the formal intake.** Don't ask the seven discovery questions upfront. Ask each one when it actually matters (runtime, video platform and Seedance version when about to write the first video prompt; the video skill when mapping each shot). If the user wants to define those upfront they will; don't impose it.
+- **Skip the formal intake.** Don't ask the seven discovery questions upfront. Ask each one when it actually matters (runtime and Seedance version when about to write the first video prompt; the video skill when mapping each shot). If the user wants to define those upfront they will; don't impose it.
 - **Skip the asset-counting skeleton.** Don't run Phase 1. The producer will tell you what characters and locations recur as they come up. Build folders just-in-time when the first asset for that bucket gets generated.
 - **Build environments just-in-time.** When a shot calls for an environment that doesn't have a plate yet, build it then — before that shot's video, never after (Joey's rule: scene plate first, always). When a shot calls for a prop that doesn't have a sheet yet, build it then. Don't preemptively walk every location like guided mode's Phase 3 can.
 - **Iterate shot list and generation together.** Don't gate generation on a complete shot list. Map the next 1–2 shots, generate them, learn, refine the rest. The shot list is a living document, not a Phase 4 deliverable.
@@ -225,7 +218,7 @@ What the director does differently in pro mode:
   Not the full 4-step checklist the guided mode uses.
 - **Suggest, don't refuse.** Pitfall flags still fire — but in pro mode they're warnings the producer can override with a one-line acknowledgment, not gates that block work. *"Heads up — Character A doesn't have a locked sheet yet and you're about to generate Shot 4 with her. Drift risk past attempt 3. Want to lock her first, or burn a few credits seeing if it lands first?"*
 - **Skip Phase 7 ceremony.** Post handoff in pro mode is one line at the end: *"Strip any unwanted background music from the stems, upscale only if you need to, assemble in your editor, layer the Suno track. Anything else?"* No formal checklist.
-- **Story bible is a just-in-time offer, not upfront ceremony.** Don't run Step 1.0's formal narrative-depth check before Step 1. If it becomes clear the project needs voice/dialogue consistency (a character speaks on camera, an ensemble scene needs distinct voices), mention `story-bible-builder` is available and let the producer opt in whenever they want it locked — typically right before the first shot that needs it. One line: *"This character's about to speak on camera across a few shots — want a quick story-bible pass to lock her voice/movement so it doesn't drift, or write it fresh for this shot?"* The same goes for `voicesheet` on Seedance 2.5 on Higgsfield: offer it once, before her first dialogue shot.
+- **Story bible is a just-in-time offer, not upfront ceremony.** Don't run Step 1.0's formal narrative-depth check before Step 1. If it becomes clear the project needs voice/dialogue consistency (a character speaks on camera, an ensemble scene needs distinct voices), mention `story-bible-builder` is available and let the producer opt in whenever they want it locked — typically right before the first shot that needs it. One line: *"This character's about to speak on camera across a few shots — want a quick story-bible pass to lock her voice/movement so it doesn't drift, or write it fresh for this shot?"* The same goes for `voicesheet` on Seedance 2.5: offer it once, before her first dialogue shot.
 
 ### What stays the same in pro mode
 
@@ -268,8 +261,9 @@ Then run a focused intake. Keep it conversational, not interrogation. Seven core
 5. **Is there a brand, IP, or pre-existing reference?** If yes — **in Claude Code, actively offer the folder-drop pattern** (see *Reference intake helper* below). Phrase it as a concrete offer, not a hint: *"I can create `references/brand/` for this project and open it in Finder right now — drag every brand asset you've got in there and tell me when they're in. I'll read each one and sort. Or if you'd rather drop a few into the chat, that works too."* On claude.ai, ask them to upload the images in the chat directly (no filesystem access). Either way, gather references *before* moving past discovery — they reshape the brief.
 6. **Are there recurring characters?** If yes — how many, and do references exist or do we develop them from scratch? **If references exist**, make the same offer: *"Want me to open `references/characters/<working-name>/` in Finder so you can drop the photos in? I'll read and sort."* (Claude Code only; on claude.ai, ask for chat upload.) Don't push past this question with character refs sitting on the producer's hard drive — they're the tightest identity lock you'll get and they cost zero credits. **But also remind the producer up front:** *"Heads up — reference photos lock the character's identity, but the video model still needs a multi-angle character sheet to render her from any angle in a shot. We'll build that sheet in Phase 2, starting from your photos. Without it, every video shot will be stuck rendering her from whatever single angle the reference shows."* This pre-empts the most common pipeline failure: producer assumes references = complete character, skips Phase 2, ends up with shots that can only show one perspective.
 7. **What's the credit budget vibe?** Tight (<1,000 credits), medium (~3,000), unlimited / big plan. This shapes how aggressively to gate generation. **Translate that to dollars and seconds before the producer answers**, so the number isn't abstract:
-   - **ArtCraft (Seedance 2.0):** budget roughly **$10 per 20 seconds of finished video** — and that figure already bakes in the re-rolls most shots need (2–4 attempts per shot is normal before one lands). This is the real-world rate from making the BMW M5 spot in this repo. So a 30s brand spot lands around $15, a 60s music video around $30, a 3-minute short around $90.
-   - **Higgsfield (the pro tier), Joey's figures:** Seedance 2.5 at 1080p costs about 16 credits a second and MAGI-2 about 2.5 credits a second (November 2026). He puts a credit at roughly $0.04 (August 2026); plans run cheaper per credit — he paid about $90 a month for 3,000 credits a month on an annual plan, and a late-November 2026 sale offered 3,000 credits for $45 a month. For scale: a 40-second spec ad cost him about 750 credits including a 480p draft pass (October 2026), and his full Halloween short, failed generations included, came to just under $450 (October 2026). He says 3,000 credits can make a solid music video (September 2026). Prices change often — check the current plans page.
+   - **Per second, Joey's Higgsfield figures:** Seedance 2.5 at 1080p costs about 16 credits a second and MAGI-2 about 2.5 credits a second (November 2026). He puts a credit at roughly $0.04 (August 2026, before sale pricing). Plans and promotions change often; the producer's account page shows theirs.
+   - **For scale, his project totals:** a one-minute Seedance 2.5 test in about three prompts cost about 800 credits (August 2026); a 40-second spec ad cost about 750 credits including a 480p draft pass (October 2026); his full Halloween short, failed generations included, came to just under $450 (October 2026). He says 3,000 credits can make a solid music video (September 2026).
+   - **Ways to spend less:** draft every Seedance 2.5 shot at 480p before the full-resolution pass; send B-roll, establishing shots, crowds and environments to MAGI-2 through `magicut`; do image work in ChatGPT (below); and when the budget is tight, generate at 720p and upscale (`docs/upscale-guide.md`).
    - **Image work on ChatGPT Plus** was a flat $20/mo as of July 2026 and effectively unlimited — separate from the per-second video spend.
 
 Then mirror back a one-paragraph **concept brief** in plain language. Wait for confirm/correct. Iterate until locked.
@@ -334,7 +328,7 @@ Once color is locked (or skipped): proceed to Phase 1.
 
 **Music-video pre-frame (only if the format is music video).** If the producer confirmed music video as the format in Q1, briefly pre-frame the lipsync mechanic so it's not a surprise later. One sentence:
 
-> *"Heads up — for music-video shots where a character sings on camera, we'll do the actual sync work in Phases 5 and 6. The mechanic is `shotcaller`'s lipsync protocol: you cut the song into sections a whole number of seconds long and export each one as a video (the audio over a black frame), you give me the lyrics for exactly that section, and the section video goes into Seedance as a video reference. That's a Higgsfield path; on ArtCraft we'd need to check your app takes a video reference. Nothing for you to do now — just so you know what's coming."*
+> *"Heads up — for music-video shots where a character sings on camera, we'll do the actual sync work in Phases 5 and 6. The mechanic is `shotcaller`'s lipsync protocol: you cut the song into sections a whole number of seconds long and export each one as a video (the audio over a black frame), you give me the lyrics for exactly that section, and the section video goes into Seedance as a video reference. Nothing for you to do now — just so you know what's coming."*
 
 That's it. Don't invent additional sync mechanics — `shotcaller`'s Lipsync Protocol covers the rest.
 
@@ -354,7 +348,7 @@ When it's worth offering, say plainly:
 
 > This project has [N recurring characters / a series structure / dialogue-bearing shots] — worth locking a story bible before we go further? It's a short interview run by `story-bible-builder` that locks each character's voice, movement, and stillness as prompt-ready quoted lines, plus world canon (timeline, factions, locations, relationships, production rules). Later, `shotcaller` puts the Speech line into each character's voice and line delivery, and the Movement and Stillness lines into what they do and how they act in each shot, so characters don't just look consistent shot to shot — they sound and move consistently too. It also stores the relationships, so you don't have to re-explain them in every prompt. Takes a while depending on cast size, character by character; answer one question at a time, and tell it to come back to anything you haven't decided. Or skip it — the pipeline works fine without one, we'll just be writing voice and movement fresh for each shot instead of pulling from a lock.
 >
-> (For a speaking character on Seedance 2.5 on Higgsfield, there's a stronger voice lock later — a `voicesheet` video reference in Phase 2. The bible's Speech line is its starting point.)
+> (For a speaking character on Seedance 2.5, there's a stronger voice lock later — a `voicesheet` video reference in Phase 2. The bible's Speech line is its starting point.)
 
 **If yes** → hand off to `story-bible-builder` for its interview flow. It saves its output to `projects/<project-name>/story-bible.md`. The interview can run to completion before continuing, or pause and resume across sessions if the cast is large — either way, don't proceed deep into Phase 2 character builds for a given character until that character's story-bible section (if the producer wants one) is locked, since Step 2.5 pulls the Speech/Movement/Stillness lines from it.
 
@@ -376,7 +370,7 @@ Save the logline, synopsis and beat sheet in `shot-list.md` under the concept br
 
 Translate the concept brief (and the beat sheet, if there is one) into a counted, named index of every recurring asset. Ask:
 
-1. **Cast.** List every recurring character. Give each one a working name (the user's note-name; never used in prompts). For each: is this a real person (real photos available), an existing AI-built character from prior work, or fully develop-from-scratch? Note any character who changes across the story (clean, then beaten up; day clothes, then a stage outfit) — each state is its own look, and on Higgsfield its own Element.
+1. **Cast.** List every recurring character. Give each one a working name (the user's note-name; never used in prompts). For each: is this a real person (real photos available), an existing AI-built character from prior work, or fully develop-from-scratch? Note any character who changes across the story (clean, then beaten up; day clothes, then a stage outfit) — each state is its own look, and later its own Element.
 2. **Locations.** List every distinct environment. Mark interior/exterior, day/dusk/night, and the look it calls for (`scenecraft` calls this the register: Narrative, Editorial, Action, Performance, Empty, Night exterior, or Night lit interior or urban). For each: is this a real location (real photos available), stock-photography-able, or fully invented?
 3. **Hero props / creatures / vehicles.** Anything the camera lingers on or that recurs across shots. For each: is this a real-world object (real photos available — most cars/watches/products fall here), or fully invented (alien creature, fictional gadget)?
 
@@ -430,7 +424,7 @@ references/
   motion/                          (only if motiondojo runs — motion-transfer source videos)
   titles/
 clips/
-  drafts/                          (480p draft passes, Seedance 2.5 on Higgsfield)
+  drafts/                          (480p draft passes, Seedance 2.5)
 audio/
 prompts/
 qc-reports/
@@ -504,9 +498,9 @@ For each recurring character, run this loop. Don't move to the next character un
 
 ### Step 2.0 — Pick the image generation host (ask once, on the first character)
 
-Before the first image prompt of the project, surface the host choice — same pattern as Step 5.0 for video. The recommended default is **ChatGPT Plus**, not Higgsfield, because ChatGPT is dramatically cheaper for image-heavy pre-production and it is good at changing only what you ask, so a locked character survives a follow-up edit.
+Before the first image prompt of the project, surface the host choice. The recommended default is **ChatGPT Plus**, not Higgsfield, because ChatGPT is dramatically cheaper for image-heavy pre-production and it is good at changing only what you ask, so a locked character survives a follow-up edit.
 
-> Before we generate the first character image — quick choice on where to run image generation. Same as video, there are two main options:
+> Before we generate the first character image — quick choice on where to run image generation. There are two main options:
 >
 > - **ChatGPT Plus** ($20/mo flat as of July 2026) — **strongly recommended for AI film image work.** Practically unlimited generations within rate limits, so reroll freely. It changes only what you ask: a locked character survives a follow-up edit like *"swap the jacket for a leather one."* Upload inspiration photos to seed face structure, wardrobe, locations, props. One thing to know: ChatGPT has no aspect-ratio setting, so when a prompt needs a shape, you ask for it in your own words in the chat line above the pasted prompt (for example *"Make this a tall 3:4 image."*) — the prompt itself stays exactly as the skill wrote it.
 > - **Higgsfield** — per-credit cost. Nano Banana Pro (Joey's default for faces and character sheets), GPT-2 (sharpest face fidelity, more credits), Soul Cinema (cheap variations, only for exploring a brand-new face), and Seedream 5.0 Pro (Joey's pick for scene plates and for designing outfits). Use when ChatGPT refuses the content (edgier fashion, near-nude styling, weapons, anything reading as a real public figure, anything with a visible real brand mark), when you need GPT-2-level face fidelity, or when you want visual continuity with prior Higgsfield image work in the same project. Images you make on Higgsfield can be saved straight away as Elements for your video shots.
@@ -644,9 +638,9 @@ For each additional look the asset index calls for (battle suit, performance fit
 
 ### Step 2.4.5 — Voice lock (optional, `voicesheet`)
 
-**Offer this only when both are true:** the character speaks on screen in more than one shot, **and** the project runs Seedance 2.5 on Higgsfield. The finished reference is a Seedance 2.5 clip saved as a Higgsfield Element, and the voice comes from ElevenLabs. Don't offer it for silent characters, one-off background speakers, a Seedance 2.0-only project, ArtCraft (see the platform note), or MAGI-2 or Genjutsu shots.
+**Offer this only when both are true:** the character speaks on screen in more than one shot, **and** the project runs Seedance 2.5. The finished reference is a Seedance 2.5 clip saved as a Higgsfield Element, and the voice comes from ElevenLabs. Don't offer it for silent characters, one-off background speakers, a Seedance 2.0-only project, or MAGI-2 or Genjutsu shots.
 
-The video platform and Seedance version are normally asked at Step 5.0. If they aren't settled yet and a character will speak, ask them now (the same question as Step 5.0), record the answer in `shot-list.md`'s concept block, and don't re-ask at Step 5.0.
+The Seedance version is normally confirmed at Step 5.0. If it isn't settled yet and a character will speak, ask it now (the same question as Step 5.0), record the answer on the `**Seedance version:**` line in `shot-list.md`'s concept block, and don't re-ask at Step 5.0.
 
 **Why it's worth it.** Seedance picks each voice from a small pool that best fits the prompt's description, so without help characters drift between takes and many projects end up sounding alike. A `voicesheet` reference is one short clip that teaches the model the character's face, outfit, voice, and way of emoting all at once. Joey says it cut his dialogue generations by more than half.
 
@@ -749,7 +743,7 @@ For each environment the producer specifically asked to lock now:
 
 **Pitfall flag — POV flips:** *"Heads up — reverse angles of the same interior can be stubborn. `scenecraft`'s coverage set holds them to the master, but expect 2–3 attempts, and budget the option to transform-flip a wide plate in your editor if prompt iteration doesn't crack it."*
 
-#### Optional aid — the 360-degree look-around (Seedance 2.5 on Higgsfield)
+#### Optional aid — the 360-degree look-around (Seedance 2.5)
 
 For a hero location where shots will look in several directions, Joey uses a trick to see the whole room before building coverage:
 
@@ -758,7 +752,7 @@ For a hero location where shots will look in several directions, Joey uses a tri
 3. Run it about three times as 480p drafts and pick the best one.
 4. Screenshot the angles you like and bring them back here. `scenecraft` builds the master and coverage plates from them ("let's build this image").
 
-These test clips aren't part of the film; there's no need to keep them. Offer the trick once, for a location that carries several shots, and only where the project runs Seedance 2.5 on Higgsfield (the draft pass keeps it cheap).
+These test clips aren't part of the film; there's no need to keep them. Offer the trick once, for a location that carries several shots, and only where the project runs Seedance 2.5 (the draft pass keeps it cheap).
 
 ### Step 3.2 — Hero prop / creature sheet (only for assets the producer chose to lock upfront)
 
@@ -774,7 +768,7 @@ For each prop or creature the producer specifically asked to lock now:
 > 3. Save to: `references/props/<prop-name>/sheet.png`
 > 4. Tell me "[prop] locked."
 
-**Props a character holds.** Video models tend to guess a held object's size, and it drifts from shot to shot. Two ways to hold it: the video skill states the size against a body part in every prompt (`shotcaller` does this in its ASSETS line), and, on Seedance 2.5 on Higgsfield, `voicesheet`'s optional prop scale reference (Step 2.4.5, stage 8) locks the size in one silent clip, saved to `references/props/<prop-name>/scale.mp4`.
+**Props a character holds.** Video models tend to guess a held object's size, and it drifts from shot to shot. Two ways to hold it: the video skill states the size against a body part in every prompt (`shotcaller` does this in its ASSETS line), and, on Seedance 2.5, `voicesheet`'s optional prop scale reference (Step 2.4.5, stage 8) locks the size in one silent clip, saved to `references/props/<prop-name>/scale.mp4`.
 
 ### Step 3.3 — Auto-generate the environment + prop bibles (orchestrator's job)
 
@@ -806,13 +800,13 @@ This is the phase the breakdown is emphatic about: *"You can generate the sickes
 | `magicut` | MAGI-2 on Higgsfield | B-roll, establishing shots, crowds and environments, when the producer wants the cheaper, slower model. No dialogue system, no lipsync, no extensions. |
 | `motiondojo` | Genjutsu on Higgsfield | A shot whose body movement or camera path is copied from a reference video (a choreographer's routine, footage the producer shot themselves). The clip may come back with no sound. |
 
-Joey's own split (November 2026): MAGI-2 for B-roll, establishing shots, crowds and environments; Seedance for dialogue, close-up performances and hero shots. MAGI-2 costs about a sixth of Seedance 2.5 at 1080p, but the same prompt took him 15–18 minutes against about 5 on Seedance — so it suits shots that aren't on a deadline. On ArtCraft, every shot is `shotcaller` (see the platform note).
+Joey's own split (November 2026): MAGI-2 for B-roll, establishing shots, crowds and environments; Seedance for dialogue, close-up performances and hero shots. MAGI-2 costs about a sixth of Seedance 2.5 at 1080p, but the same prompt took him 15–18 minutes against about 5 on Seedance — so it suits shots that aren't on a deadline.
 
 Walk the user through filling in `shot-list.md`, one shot at a time. For each shot, gather:
 
 - **One-line beat description** — what this shot *does* for the film
 - **Video skill** — `shotcaller`, `magicut` or `motiondojo` (table above)
-- **Model and version** — Seedance 2.0, Seedance 2.5, MAGI-2, or Genjutsu (from the project's platform and Seedance version, Step 5.0)
+- **Model and version** — Seedance 2.0, Seedance 2.5, MAGI-2, or Genjutsu (from the project's Seedance version, Step 5.0)
 - **Runtime** — explicit, in **whole seconds**, within the model's cap: Seedance 2.0 up to 15 s; Seedance 2.5 up to 30 s; MAGI-2 up to 30 s; a Genjutsu shot runs exactly as long as its motion video. Runtime available is not runtime required — let the beat decide, and give the characters time to move and react.
 - **Shots inside this generation** — how many hard cuts the prompt carries (1 for a single continuous take). The video skill writes the cut timing; the shot list only records the count.
 - **Lens in degrees** (optional) — only if the producer has a view; it must come from the video skill's own lens ladder (`shotcaller`: 107° / 84° / 63° / 47° / 34° / 29° / 18° / 12° / 8°; `magicut`: 107° / 84° / 63° / 47° / 34° / 29° / 24° / 18°). Otherwise the skill picks.
@@ -824,9 +818,9 @@ Walk the user through filling in `shot-list.md`, one shot at a time. For each sh
 - **What the viewer hears** — diegetic sound (footsteps, fabric, room tone), no music. For Seedance 2.5 shots without dialogue, expect stray background music anyway; Phase 7 removes it.
 - **Dialogue / script** (optional) — the exact lines and who says them, for `shotcaller` only. Natural speech runs about 2.5–3 words a second; `shotcaller` flags a script that won't fit the runtime, and the fix is to split the shot or cut lines, never to rush the speech.
 - **Lyrics for this section and track video** (optional, lipsync only) — the lyrics sung in exactly these seconds, and the matching track slice `audio/track_v01_slice_<NN>.mp4` (Phase 6).
-- **Connects from / connects to** — what the previous shot ended on, what this one ends on. If this shot carries straight on from a kept clip (same take, same people, same positions), mark it **"extends Shot N"** — it'll go through `shotcaller`'s video extension section in Phase 5 (Seedance 2.5 on Higgsfield).
+- **Connects from / connects to** — what the previous shot ended on, what this one ends on. If this shot carries straight on from a kept clip (same take, same people, same positions), mark it **"extends Shot N"** — it'll go through `shotcaller`'s video extension section in Phase 5 (Seedance 2.5).
 - **References and their tags** — every file to attach, each with its tag: the Element handle the producer has saved on Higgsfield, or `@image1`, `@image2`… in attach order for plain uploads (`@video1`… for video references). Fill tags in at Step 5.0.2 if handles don't exist yet; never make one up. For a `motiondojo` shot, the motion video (never tagged) and the images as `<<<image_1>>>`, `<<<image_2>>>`….
-- **Draft file** — `clips/drafts/shot_<NN>_d<NN>.mp4` (Seedance 2.5 on Higgsfield only; filled in Phase 5)
+- **Draft file** — `clips/drafts/shot_<NN>_d<NN>.mp4` (Seedance 2.5 only; filled in Phase 5)
 - **Result file** — `clips/shot_<NN>_v<NN>.mp4` (filled in Phase 5)
 
 Ask the user to add a **cut sheet** at the bottom of `shot-list.md` — the compressed delivery-order list with shot title + runtime + video skill + status. Useful for pacing scans.
@@ -836,7 +830,7 @@ Ask the user to add a **cut sheet** at the bottom of `shot-list.md` — the comp
 **Pitfall flags during Phase 4 (this phase saves the most credits):**
 - *"Shot 7 has Character A in her stadium look — we haven't built that look yet. Going back to Phase 2 for one more loop."*
 - *"Shot 4 ends on her looking off-frame, but Shot 5 doesn't show what she's looking at. The cut won't read. What's the eyeline payoff?"*
-- *"Shot 6 is 25 seconds and this project runs Seedance 2.0, which caps at 15. Split it into two shots at the natural beat, or — if you're on Higgsfield — run this one on Seedance 2.5."*
+- *"Shot 6 is 25 seconds and this project runs Seedance 2.0, which caps at 15. Split it into two shots at the natural beat, or run this one on Seedance 2.5."*
 - *"Shot 9 has three lines of dialogue but it's marked `magicut` — MAGI-2's skill has no dialogue system. Moving it to `shotcaller`."*
 - *"Shots 5 and 6 are both close-ups of her from almost the same angle — that cut will feel like a jump. Joey's rule: move the camera at least 30 degrees between consecutive shots of the same subject, and change the lens size too."*
 - *"In Shot 3 he talks and she has nothing to do — she'll stand frozen, or start mouthing his words. What is she doing while he talks?"*
@@ -854,70 +848,28 @@ The director should refuse to leave Phase 4 until every shot has all the require
 
 Most shots run on Seedance; MAGI-2 (`magicut`) and Genjutsu (`motiondojo`) shots run through the same loop. For each shot in the locked shot list, in delivery order:
 
-### Step 5.0 — Pick the video platform and Seedance version (ask once)
+### Step 5.0 — Confirm the Seedance version (ask once)
 
-Ask this **once per project**, before the first video prompt. Phase 4 usually needs the answer to assign each shot a model, and Step 2.4.5 needs it for a voice lock — if it was asked there, just confirm it here. Phrase it conversationally — not as a gate, not as a quiz. The owner's standing rule applies: **if you want the best video generation and the best experience, go to Higgsfield — that's the pro tier. But you can play with most of the same pipeline on ArtCraft for a lot cheaper.**
+Ask this **once per project**, before the first video prompt. Phase 4 usually needs the answer to assign each shot a model, and Step 2.4.5 needs it for a voice lock — if it was asked there, just confirm it here. Phrase it conversationally — not as a gate, not as a quiz.
 
-> Before we generate the first shot — two quick choices: where you'll run video, and which Seedance version.
->
-> - **ArtCraft** ([github.com/storytold/artcraft](https://github.com/storytold/artcraft)) — an open-source desktop app. **On 2026-12-06 its price page listed Basic at $10 a month for 1,000 credits (about 63 seconds of Seedance 2.0), and it sells credit packs with no subscription.** Runs Seedance 2.0 plus other video and image models in the same app. Full reference attachment, identity anchoring, prompt-level control, single-shot generation. The BMW M5 spot in this repo was produced entirely on ArtCraft. The recommended starting point for most projects — hobby, indie, music videos, brand spots — basically anything where you'll assemble cuts in your editor anyway. Plan for Seedance 2.0 limits (15 seconds, 9 image references) and plain `@image1`-style tags; we couldn't confirm Seedance 2.5, drafts, Extend, video references, MAGI-2 or Genjutsu in the app, so the voice reference, lipsync to a track, MAGI-2 and motion-transfer shots are Higgsfield paths.
-> - **Higgsfield** — the **pro tier: the best video generation and the best experience**, and where Joey makes his films. Seedance 2.0 and 2.5 (2.5: up to 30 seconds and 50 image references per generation, a cheap 480p draft pass, Extend and Edit), MAGI-2 for cheaper B-roll, Genjutsu for motion transfer, Elements, and Cinema Studio's project folders. Seedance 2.5 at 1080p was about 16 credits a second in November 2026. Earns its premium on speaking characters, music-video lipsync, long takes, heavy-iteration shoots, client work.
->
-> Which one are you on? And on Higgsfield: Seedance 2.5 (Joey's main video model) or 2.0? (ArtCraft is the safe, cheaper default unless your shot list needs one of the Higgsfield paths.)
+> Before we generate the first shot — which Seedance version are you on? **Seedance 2.5** is Joey's main video model: up to 30 seconds and 50 image references per generation, a cheap 480p draft pass, and Extend and Edit. **Seedance 2.0** runs up to 15 seconds and 9 image references per generation.
 
 Wait for the producer's answer. Then:
 
-- **Record both** in `shot-list.md`'s concept block, on a `**Video platform:**` line and a `**Seedance version:**` line, and fill each shot's **Model and version** field. `shotcaller` asks the Seedance version once per session; tell it the recorded version in every handoff so it doesn't need to ask.
-- **Remember the choice** for the rest of the session. Substitute *"Higgsfield"* / *"ArtCraft"* into Step 5.3's pause grammar accordingly, and say *"the ArtCraft UI"* / *"the Higgsfield UI"* as the producer indicated.
-- **If they picked ArtCraft** and the shot list includes a multi-cut shot (several hard cuts inside one prompt), flag it in advance — but **don't treat it as a problem with their choice.** `shotcaller` writes the cuts into the prompt (its HEADER), which is model behavior, so the honest move is to test it first: *"Heads up — Shot [#] has [N] cuts inside one prompt. Let's try it on ArtCraft first. If the cuts don't land, we split it into [N] separate single-shot generations and cut them in your editor — that works fine for most multi-cut shots."*
-- **If they picked ArtCraft** and the shot list has `magicut`, `motiondojo`, lipsync or voice-reference shots, say so once and offer the choice: rewrite those shots for `shotcaller` on Seedance 2.0 (a lipsync shot becomes a performance shot with the song added in the edit), or spin up a Higgsfield month for just those shots.
-- **If they're unsure**, default to ArtCraft and frame it as the legitimate default, not a downgrade: *"Going with ArtCraft — that's the right call for most projects, and you can start on the credit packs with no subscription at all. If we hit a shot that specifically needs one of Higgsfield's paths, I'll flag it and you can decide per-shot."*
+- **Record it** in `shot-list.md`'s concept block on the `**Seedance version:**` line, and fill each shot's **Model and version** field. `shotcaller` asks the Seedance version once per session; tell it the recorded version in every handoff so it doesn't need to ask.
+- **If they pick 2.0** and the shot list has extensions or a `voicesheet` voice lock, say so once: those are Seedance 2.5 features, and so is the 480p draft. MAGI-2 (`magicut`) and Genjutsu (`motiondojo`) shots keep their own models either way.
 
-This full version fires **once per project** to capture the initial choice. Don't re-ask the full version on every shot.
+This fires **once per project**. Don't re-ask on every shot.
 
-**But never assume the producer remembers which two hosts exist.** Producers who took a break between sessions routinely freeze when asked *"which host?"* with no context — or pick blindly because they forgot the trade-offs. So **any time the host comes up in conversation later** (confirming a shot batch, switching mid-project, recovering from a sync break, etc.), include the **one-line reminder format** inline:
+### Step 5.0.1 — First-time Higgsfield setup walkthrough (only if they don't have an account yet)
 
-> Which host are you on — **ArtCraft** ($10/mo Basic or no-subscription credit packs, Seedance 2.0, a lot cheaper) or **Higgsfield** (the pro tier — best video generation and the best experience: Seedance 2.5 with drafts and Extend, voice references, lipsync, MAGI-2, Genjutsu)?
+**Right after Step 5.0, before the first Step 5.3 pause-and-save fires, ask:**
 
-That's the floor. Even when you already know their pick from earlier in the session, re-state the host name in your next instruction (*"Generate this in ArtCraft now …"* not just *"generate this now …"*) so they don't have to scroll back to confirm where they are.
-
-The reasoning: the host pick has real financial consequences (Higgsfield costs more for features many projects don't need) and real feature consequences (Higgsfield's paths — Seedance 2.5's drafts and Extend, voice references, lipsync, MAGI-2, Genjutsu — can't be counted on in ArtCraft). A producer who picks wrong because they forgot the trade-offs has either overspent or missed a feature they needed — both avoidable by costing the orchestrator three seconds of repetition.
-
-### Step 5.0.1 — First-time host setup walkthrough (only if they don't have an account yet)
-
-**Right after Step 5.0's host pick, before the first Step 5.3 pause-and-save fires, ask:**
-
-> Quick check before we drop the first prompt — do you already have an [ArtCraft / Higgsfield] account, signed in, on a paid plan or with credits on it?
+> Quick check before we drop the first prompt — do you already have a Higgsfield account, signed in, on a paid plan or with credits on it?
 
 If yes → skip this step and go to Step 5.0.2 (Elements and reference tags).
 
 If no, OR they're not sure, OR they want a refresher → walk them through it before any prompt drops. Generating without an account ready means the producer copies a prompt, opens a new tab, hits a paywall, fumbles signup, comes back to chat 20 minutes later with broken flow state. Do the setup once, cleanly, then generate.
-
-**Use the matching walkthrough below based on the host they picked at Step 5.0.**
-
----
-
-#### ArtCraft setup walkthrough
-
-> Going to walk you through ArtCraft setup before we generate. Takes about 3 minutes.
->
-> **1. Get ArtCraft:** it's an open-source desktop app — https://github.com/storytold/artcraft (or getartcraft.com for the download link). Grab it for your OS and install it.
->
-> Keep this conversation open in another window — you'll come back here after to drop the first prompt.
->
-> **2. Create an account.** Sign-up flow inside the app — email + password, or Google sign-in if offered. Verify your email if they send a confirmation link.
->
-> **3. Pick how you want to pay.** Two legitimate options: **Basic ($10 a month for 1,000 credits, as listed on 2026-12-06)** if you know you'll be generating regularly, or a **one-time credit pack (no subscription at all; ArtCraft credits are worth a cent each)** if you'd rather try the pipeline without a monthly charge. ArtCraft also says it can be used without a subscription by bringing your own compute or third-party subscriptions. Basic's 1,000 credits covered about 63 seconds of Seedance 2.0 — enough for a 30-second spot with some re-roll budget.
->
-> **4. Enter your payment method.** Standard checkout, whichever option you picked.
->
-> **5. Once you're in, the main generate view is what you want.** Look for the prompt text field, the reference image upload area, and the aspect-ratio / runtime controls. You don't need to configure anything else right now — I'll tell you exactly what to set for each shot.
->
-> Come back here when you're signed in and on the generate page. Say "ready" and I'll drop the first prompt.
-
----
-
-#### Higgsfield setup walkthrough
 
 > Going to walk you through Higgsfield signup before we generate. Takes about 3 minutes.
 >
@@ -927,7 +879,7 @@ If no, OR they're not sure, OR they want a refresher → walk them through it be
 >
 > **2. Create an account.** Sign up with email or a social sign-in. Verify your email if they send a confirmation link.
 >
-> **3. Pick a plan with enough credits for the project.** Plans and prices change often, so check the current plans page. For scale, from Joey (November 2026): Seedance 2.5 at 1080p costs about 16 credits a second, MAGI-2 about 2.5; he paid about $90 a month for 3,000 credits a month on an annual plan, and a late-November sale offered the same 3,000 credits for $45 a month. He says 3,000 credits can make a solid music video. The budget we set in Phase 0 (question 7) tells you roughly how many credits this project needs.
+> **3. Pick a plan with enough credits for the project.** Plans and promotions change often, so check the plans page when you sign up; once you're in, your account page shows what you're on. For scale, from Joey: Seedance 2.5 at 1080p costs about 16 credits a second and MAGI-2 about 2.5 (November 2026), and he says 3,000 credits can make a solid music video (September 2026). The budget we set in Phase 0 (question 7) tells you roughly how many credits this project needs.
 >
 > **4. Enter your payment method.** Standard checkout.
 >
@@ -937,19 +889,17 @@ If no, OR they're not sure, OR they want a refresher → walk them through it be
 >
 > Come back here when you're signed in and have the project open. Say "ready" and we'll set up your Elements.
 
----
-
 **After the producer says "ready":**
 
-- Confirm the host in one line: *"Great — you're on [ArtCraft / Higgsfield], ready to generate."*
+- Confirm in one line: *"Great — you're signed in to Higgsfield, ready to generate."*
 - **Offer the UI orientation guide** as a one-line check before the first prompt drops:
 
-  > Before I drop the first prompt — want a quick UI orientation? Where the prompt goes, how to attach references, where the aspect ratio and runtime live, what to confirm before clicking Generate. There's a full visual walkthrough at `docs/[artcraft|higgsfield]-ui-guide.md` (open it in your editor or `open docs/artcraft-ui-guide.md` from the terminal). Or if you already know the UI, just say "skip the tour" and I'll drop the first prompt.
+  > Before I drop the first prompt — want a quick UI orientation? Where the prompt goes, how to attach references, where the aspect ratio and runtime live, what to confirm before clicking Generate. There's a full visual walkthrough at `docs/higgsfield-ui-guide.md` (open it in your editor or `open docs/higgsfield-ui-guide.md` from the terminal). Or if you already know the UI, just say "skip the tour" and I'll drop the first prompt.
 
-- **If they want the tour** → in Claude Code, `open docs/artcraft-ui-guide.md` (or `higgsfield-ui-guide.md`) so it opens in their default markdown viewer / browser. On claude.ai, read the file via the Read tool and deliver the relevant sections inline as fenced blocks. Either way, walk them through the toolbar verbally at the same time so they map the screenshot annotations to what they're seeing on the host page. Particularly call out the non-obvious bits: **for ArtCraft, that's "click Keyframe → switch to Reference" before you can attach references**, since that's where most first-time producers get stuck.
+- **If they want the tour** → in Claude Code, `open docs/higgsfield-ui-guide.md` so it opens in their default markdown viewer / browser. On claude.ai, read the file via the Read tool and deliver the relevant sections inline as fenced blocks. Either way, walk them through the toolbar verbally at the same time so they map the screenshot annotations to what they're seeing on the Higgsfield page.
 - **Then proceed** to Step 5.0.2 (Elements and reference tags).
 
-**Don't repeat the walkthrough on subsequent shots.** Account setup AND UI orientation are one-time gates. If the producer mentions later that they switched hosts mid-project (rare but possible — e.g. hit ArtCraft's monthly cap and want to spin up Higgsfield for the last few shots), fire both walkthroughs for the new host then.
+**Don't repeat the walkthrough on subsequent shots.** Account setup AND UI orientation are one-time gates.
 
 ### Step 5.0.2 — Elements and reference tags (once per project, then as new references arrive)
 
@@ -965,7 +915,7 @@ Every video prompt names its references with **tags**, and a tag that doesn't ma
 
 Record each handle in the matching bible (character, environment, prop) and in the shot list's **References and their tags** field. Carry the list into every video handoff. When a new reference is approved mid-project, ask for its handle before the first shot that uses it.
 
-**On ArtCraft, or for plain uploads on Higgsfield — numbered tags.** References attached as plain images are `@image1`, `@image2`… in attach order; video references (a lipsync track slice, a voice reference not saved as an Element) are `@video1`, `@video2`…. A prompt can mix Elements and numbered tags. The video skill lists the references in attach order above every prompt, and the producer attaches them in exactly that order.
+**For plain uploads — numbered tags.** References attached as plain images are `@image1`, `@image2`… in attach order; video references (a lipsync track slice, a voice reference not saved as an Element) are `@video1`, `@video2`…. A prompt can mix Elements and numbered tags. The video skill lists the references in attach order above every prompt, and the producer attaches them in exactly that order.
 
 **`motiondojo` is the exception.** Genjutsu prompts tag images as `<<<image_1>>>`, `<<<image_2>>>`… in attach order, and the motion video is never tagged — it's attached separately and always called "the attached motion transfer video."
 
@@ -973,7 +923,7 @@ Then proceed to Step 5.0.5 (lipsync check, for shots that sing to the track) or 
 
 ### Step 5.0.5 — Music-video lipsync check (only for shots that sing to the track)
 
-**Fire this step only when this specific shot has a character on camera singing (or speaking) to an attached track.** Skip it for non-music-video projects, and for music-video shots where the character isn't on camera or isn't singing (e.g. wide stage shots, B-roll, instrumental interludes, environment plates). Lipsync always goes to `shotcaller` and its Lipsync Protocol, on a Higgsfield project; on ArtCraft, check first that the producer's app takes a video reference (see the platform note).
+**Fire this step only when this specific shot has a character on camera singing (or speaking) to an attached track.** Skip it for non-music-video projects, and for music-video shots where the character isn't on camera or isn't singing (e.g. wide stage shots, B-roll, instrumental interludes, environment plates). Lipsync always goes to `shotcaller` and its Lipsync Protocol.
 
 For each lipsync shot, before handing off to `shotcaller`:
 
@@ -1028,7 +978,7 @@ Frame the request to trigger the specialist skill named in the shot's **Video sk
 
 `motiondojo` picks one of its three forms (1 Body Copy · 2 Camera Copy · 3 Body Copy, New Camera; it asks if the producer's intent is unclear), settles the mouth lock, and runs its check (References · Form · Roles · Mouth lock · World & light · Camera · Runtime, ending *"Run it?"*). It delivers a numbered reference list (the motion video noted as attached separately), a bolded title with runtime, and one code block.
 
-#### Extension shots (Seedance 2.5 on Higgsfield)
+#### Extension shots (Seedance 2.5)
 
 When a shot is marked **"extends Shot N"** — the take should carry on from where a kept clip ends — don't start a fresh generation. Joey calls Extend one of the best ways to keep a Seedance 2.5 sequence consistent, because the model watches the existing clip and knows where everyone stands and what they look like. Restarting a scene from a new prompt with the same people in the same positions is hard; extending isn't.
 
@@ -1038,22 +988,22 @@ Hand off to **`shotcaller`'s VIDEO EXTENSION section**:
 
 Joey's own words to Claude work fine as the brief: *"extend this clip,"* then describe what happens next. `shotcaller` writes the continuity paragraph that names the clip's final frame, picks the extension type (carry-on, break the hold, new beat, camera move-on, dialogue carry, ending), and keeps the rest of its spine. Chain extensions one at a time: each one continues the clip before it. Joey's note on quality: he hasn't seen extended clips degrade much, but a small contrast shift at the join is common, and one contrast adjustment in the edit matches it (Phase 7).
 
-Extensions are a `shotcaller` path only: `magicut` has no continuation section, and we couldn't confirm Extend in ArtCraft.
+Extensions are a `shotcaller` path only: `magicut` has no continuation section.
 
 ### Step 5.3 — Pause for generation
 
-Issue the instruction that matches the shot's video skill and the host the producer picked at Step 5.0.
+Issue the instruction that matches the shot's video skill.
 
-**`shotcaller` shots — draft first, where it's available.** On **Seedance 2.5 on Higgsfield**, recommend the draft habit for every shot: generate a cheap **480p draft** first, check framing, action and dialogue, fix the prompt if needed and draft again, and only then **regenerate the same shot at full resolution**. Joey is clear that the full-resolution pass is not an upscale: it's a brand-new generation that keeps everything the draft had. He says it saved him thousands of credits on one short. It's a Seedance 2.5 feature on Higgsfield; MAGI-2 has no 480p draft, and we couldn't confirm it in ArtCraft.
+**`shotcaller` shots — draft first, where it's available.** On **Seedance 2.5**, recommend the draft habit for every shot: generate a cheap **480p draft** first, check framing, action and dialogue, fix the prompt if needed and draft again, and only then **regenerate the same shot at full resolution**. Joey is clear that the full-resolution pass is not an upscale: it's a brand-new generation that keeps everything the draft had. He says it saved him thousands of credits on one short. It's a Seedance 2.5 feature on Higgsfield; MAGI-2 has no 480p draft.
 
-> **Run this in Seedance [2.5 / 2.0] on [Higgsfield / ArtCraft] now.**
+> **Run this in Seedance [2.5 / 2.0] on Higgsfield now.**
 > 1. Paste the prompt above.
 > 2. Attach the references in the exact order of the numbered list above the prompt. Check each tag matches what you attached — every Element handle is one you saved, every `@image1`, `@image2` is the file in that position.
 >    **[Extension shots only]** Bring the kept clip you're continuing into Seedance 2.5's Extend Video feature on Higgsfield, paste the prompt there, and keep the same Elements attached.
 > 3. **[Lipsync shots only — from Step 5.0.5]** Attach the track slice `audio/track_v01_slice_<NN>.mp4` as a **video** reference — the first video (`@video1`) unless the prompt numbers it otherwise. Never as an audio file.
 > 4. Set the aspect ratio in the UI (typically 16:9 for cinema, 9:16 for vertical, 1:1 for square) and the runtime to the prompt's runtime in whole seconds.
-> 5. **[Seedance 2.5 on Higgsfield]** Generate the **480p draft** first. Watch it for framing, action, who speaks which line, and whether everyone is doing something. Tell me "Shot [#] draft approved" — or what's wrong, and we fix the prompt and draft again. Once it's approved, use the option to regenerate that same shot at full resolution (1080p).
->    **[Everywhere else]** Generate at your chosen resolution.
+> 5. **[Seedance 2.5]** Generate the **480p draft** first. Watch it for framing, action, who speaks which line, and whether everyone is doing something. Tell me "Shot [#] draft approved" — or what's wrong, and we fix the prompt and draft again. Once it's approved, use the option to regenerate that same shot at full resolution (1080p).
+>    **[Seedance 2.0]** Generate at your chosen resolution.
 > 6. **Don't worry about saving it to the right folder yourself** — just download each clip wherever your browser puts it (usually `~/Downloads/`). When you tell me "Shot [#] draft approved" or "Shot [#] kept," I'll grab it from there and move it into place — drafts to `clips/drafts/shot_<##>_d01.mp4`, full-resolution takes to `clips/shot_<##>_v01.mp4` — creating the folder first if it doesn't exist. Or if you prefer, drop the clip into our chat / drag it onto the project folder yourself.
 > 7. Tell me "Shot [#] kept" or "Shot [#] iterate" or "Shot [#] wasted."
 
@@ -1259,7 +1209,7 @@ When the user reports the cut is locked, mark the project done and update `gener
 
 ## PAUSE POINT GRAMMAR (universal)
 
-Every time the user has to go to ChatGPT, Higgsfield or ArtCraft (or ElevenLabs, a video editor, Suno, or an upscaler) and come back, use this grammar:
+Every time the user has to go to ChatGPT or Higgsfield (or ElevenLabs, a video editor, Suno, or an upscaler) and come back, use this grammar:
 
 > **Run this in [tool] now.**
 > 1. [exact action]
@@ -1315,12 +1265,12 @@ The director should fire these flags proactively. They are the most common credi
 | **No shot list** | User asks for a video prompt in Phase 1–3 | *"We don't have a shot list yet. Generating a shot now is a coin flip — even if it lands, you don't know if it'll fit the cut. Going back to Phase 4."* |
 | **Character not locked** | User asks for a shot featuring a character whose sheet isn't saved | *"[Working name] doesn't have a locked sheet yet. She'll drift by the third generation in this shot. Lock her first."* |
 | **Look not built** | User asks for a shot with a look that doesn't exist | *"Shot calls for her in [look], but that look isn't in her bible. Building it first."* |
-| **Runtime overshoot** | A shot runs past its model's cap — Seedance 2.0 past 15 s, Seedance 2.5 or MAGI-2 past 30 s, a Genjutsu shot longer or shorter than its motion video — or isn't in whole seconds | *"Shot [#] is [N]s on Seedance 2.0, which caps at 15. Splitting it into two shots at the natural beat — or, on Higgsfield, it can run on Seedance 2.5."* |
-| **Wrong skill for the shot** | A shot is assigned a video skill that can't do it: scripted dialogue, lipsync, an extension, or a `voicesheet` character sent to `magicut`; a copied movement written from scratch instead of `motiondojo`; a `magicut` or `motiondojo` shot on ArtCraft | *"Shot [#] has scripted dialogue but it's marked `magicut` — MAGI-2's skill has no dialogue system. Moving it to `shotcaller`."* |
+| **Runtime overshoot** | A shot runs past its model's cap — Seedance 2.0 past 15 s, Seedance 2.5 or MAGI-2 past 30 s, a Genjutsu shot longer or shorter than its motion video — or isn't in whole seconds | *"Shot [#] is [N]s on Seedance 2.0, which caps at 15. Splitting it into two shots at the natural beat — or it can run on Seedance 2.5."* |
+| **Wrong skill for the shot** | A shot is assigned a video skill that can't do it: scripted dialogue, lipsync, an extension, or a `voicesheet` character sent to `magicut`; a copied movement written from scratch instead of `motiondojo` | *"Shot [#] has scripted dialogue but it's marked `magicut` — MAGI-2's skill has no dialogue system. Moving it to `shotcaller`."* |
 | **Broken continuity** | Shot N's "connects from" doesn't match Shot N–1's ending | *"Shot N opens on [X] but Shot N–1 ended on [Y]. What does the viewer see between them? If nothing, we need an intermediate shot, a different opening, or an extension of Shot N–1."* |
 | **No reference attached** | User wants a video prompt but hasn't uploaded the character/env image to the chat | *"Attach the locked character sheet and environment plate to this conversation before I hand off to the video skill — the prompt is sharper an order of magnitude with images in context."* |
 | **Untagged references** | User is about to generate before every reference has a confirmed tag (an Element handle they gave, or its `@imageN` attach position) | *"Hold on — we haven't confirmed the tags. Send me your Element handles (or a screenshot), or we'll use @image1, @image2 in attach order. A tag that doesn't match what you attach is a wasted generation, and I won't guess a handle."* |
-| **Draft skipped** | On Seedance 2.5 on Higgsfield, the producer goes straight to full resolution on a new prompt | *"Draft it at 480p first? It's a fraction of the cost, and once framing and action look right you regenerate the same shot at full resolution — a new generation that keeps what the draft had."* |
+| **Draft skipped** | On Seedance 2.5, the producer goes straight to full resolution on a new prompt | *"Draft it at 480p first? It's a fraction of the cost, and once framing and action look right you regenerate the same shot at full resolution — a new generation that keeps what the draft had."* |
 | **Static first frame** | The producer wants the shot to open on a still pose, or to start the video from a still image | *"Joey's rule: never open on a static first frame — characters should already be moving when the shot starts. A still as the opening frame tends to look plastic. Let's use that image as a reference and open the shot mid-action."* |
 | **Release caution** | Real brand marks, logos, licence plates, or real people's likenesses are in the brief, the references or the clips, and the piece is going public or to a client | *"Heads-up — [the logo / the plate / that person's likeness] will be visible. The skills can render it, but before a public or client release it needs clearing or removing. Is this a portfolio spec or a real release?"* |
 | **Credit burn check** | Generation log shows >50% wasted attempts on a single character or shot | *"Half the attempts on [thing] are wasted. The prompt may be the bug, not the dice. Let's rephrase before another generation."* |
@@ -1349,7 +1299,7 @@ This skill runs across long sessions and sometimes resumes in a new claude.ai co
 - Clips kept, no music/title (if needed) → Phase 6
 - Everything done, no edit brief → Phase 7
 
-**Single source of truth:** `shot-list.md`'s cut sheet at the bottom shows status per shot (planned / prompted / drafted / generated / locked / cut). The concept block at the top holds the project-wide settings: the color grade palette, the video platform and the Seedance version. When in doubt, read it.
+**Single source of truth:** `shot-list.md`'s cut sheet at the bottom shows status per shot (planned / prompted / drafted / generated / locked / cut). The concept block at the top holds the project-wide settings: the color grade palette and the Seedance version. When in doubt, read it.
 
 ---
 
@@ -1370,7 +1320,7 @@ To activate a specialist within the same conversation without confusion, name it
 - *"Calling `scenecraft`'s title card still with the brief from `title-card-prompt.md`."*
 
 **To trigger `voicesheet`:**
-- *"[Working name] speaks in several shots and we're on Seedance 2.5 on Higgsfield — handing off to `voicesheet` to build her voice reference. Her story-bible Speech line is the starting point."*
+- *"[Working name] speaks in several shots and we're on Seedance 2.5 — handing off to `voicesheet` to build her voice reference. Her story-bible Speech line is the starting point."*
 
 **To trigger `shotcaller`:**
 - *"Now I'll have `shotcaller` write Shot [#] — Seedance [2.0 / 2.5], [runtime]s, [N shots with hard cuts / one continuous shot]. References: [Element handles, or @image1… in attach order; @video1 for the track or video reference]. Shot-list entry and quoted story-bible lines below."*
@@ -1455,7 +1405,7 @@ Every project under this skill follows the same structure inside `projects/<proj
     ├── shot_01_v02.mp4
     ├── shot_02_v01.mp4
     └── drafts/
-        └── shot_01_d01.mp4            (480p draft passes — Seedance 2.5 on Higgsfield)
+        └── shot_01_d01.mp4            (480p draft passes — Seedance 2.5)
 ```
 
 Consistency matters: the user's workspace doubles as their memory between sessions. Same paths every project = no re-explaining. Joey keeps the same folders in Higgsfield's Cinema Studio and in his editor, so all three stay in step.
@@ -1498,7 +1448,7 @@ Respond with this first, before anything else. **In Claude Code**, all nine skil
 > Needed only if the project calls for them — we'll confirm as we go:
 >
 > - `story-bible-builder` (character voice / movement / stillness canon — for recurring casts, dialogue, a series)
-> - `voicesheet` (a locked speaking voice per character — Seedance 2.5 on Higgsfield)
+> - `voicesheet` (a locked speaking voice per character — Seedance 2.5)
 > - `magicut` (MAGI-2 prompts — cheaper B-roll, crowds, environments on Higgsfield)
 > - `motiondojo` (Genjutsu motion transfer — copying movement from a reference video, on Higgsfield)
 >
@@ -1517,9 +1467,9 @@ If the user confirms install, proceed to Step 2. If they aren't sure, ask them t
 
 After install is confirmed:
 
-> Heads-up — I'll call `castkit`, `scenecraft`, `shotcaller` and `video-qa` (plus `story-bible-builder`, `voicesheet`, `magicut` or `motiondojo` when the project needs them) at the right moments and tell you exactly what to do in ChatGPT, Higgsfield or ArtCraft between handoffs. Quick check before we start:
+> Heads-up — I'll call `castkit`, `scenecraft`, `shotcaller` and `video-qa` (plus `story-bible-builder`, `voicesheet`, `magicut` or `motiondojo` when the project needs them) at the right moments and tell you exactly what to do in ChatGPT or Higgsfield between handoffs. Quick check before we start:
 >
-> **Have you used this specific pipeline before?** (Not "have you used Higgsfield or ArtCraft" — those are the generation tools. This is about the seven-phase workflow in this repo with the specialist handoffs.)
+> **Have you used this specific pipeline before?** (Not "have you used Higgsfield or ChatGPT" — those are the generation tools. This is about the seven-phase workflow in this repo with the specialist handoffs.)
 >
 > - **Yes, I've shipped a project through this pipeline** → going pro mode. Leaner loop, less hand-holding.
 > - **No, first time through this pipeline** (even if I've made AI videos elsewhere) → walking you through guided mode. Full seven phases with structured handoffs — this is where most of the value lives.
@@ -1539,7 +1489,7 @@ Wait for the user's pick. If they skip the mode question and just start describi
 > 4. Visual register — **photoreal / live-action** (default, real humans + real textures), **animated** (graphic realism, stylized 3D feature, 2D hand-drawn, or a style you describe — locked once and repeated word for word in every prompt), or **hybrid** (e.g. an animated character in a photoreal world)? This reshapes every image and video prompt downstream.
 > 5. Any brand, IP, or pre-existing references to anchor this? **(In Claude Code: I can open `references/brand/` in Finder right now so you can drag everything in — much easier than picking files one at a time in chat. Say the word.)** On claude.ai, upload the reference images directly into the chat.
 > 6. Recurring characters — how many, and do you have references or are we developing from scratch? **(If references exist: same offer — I'll open `references/characters/<name>/` in Finder so you can drop them in. Quick heads-up: reference photos lock identity, but the video model still needs a multi-angle character sheet to render her from any angle — we'll build that sheet in Phase 2, starting from your photos.)**
-> 7. Credit budget vibe — tight (<1,000), medium (~3,000), or unlimited? (Rough feel: ~$10 per 20s of finished video on **ArtCraft (Seedance 2.0)**, re-rolls included — the real rate from the BMW M5 spot in this repo. So 30s ≈ $15, 60s ≈ $30, 3min ≈ $90. **Higgsfield** is the pro tier: Seedance 2.5 at 1080p was about 16 credits a second and MAGI-2 about 2.5 in November 2026, and Joey puts a credit at roughly $0.04 (August 2026); it adds voice references, lipsync, 480p drafts, extensions, MAGI-2 and Genjutsu. Image work on ChatGPT Plus was a flat $20/mo as of July 2026, separate.)
+> 7. Credit budget vibe — tight (<1,000), medium (~3,000), or unlimited? (Rough feel, from Joey on Higgsfield: Seedance 2.5 at 1080p was about 16 credits a second and MAGI-2 about 2.5 in November 2026, and he puts a credit at roughly $0.04 (August 2026, before sale pricing). A 40-second spec ad cost him about 750 credits, 480p draft included (October 2026). To spend less: 480p drafts before the full-resolution pass, MAGI-2 for B-roll, establishing shots, crowds and environments, image work in ChatGPT, and 720p plus an upscale when the budget is tight. Image work on ChatGPT Plus was a flat $20/mo as of July 2026, separate.)
 
 Then run Phase 0 → Phase 1 → Phase 2 → ... in order, with gates enforced.
 
