@@ -1,6 +1,6 @@
 # Suno Music Prompt
 
-Cinema-worldbuilder explicitly forbids music language inside Seedance prompts — Seedance audio is diegetic only. The score is built separately in Suno and layered in post. This template is for that separate step.
+`shotcaller` and `magicut` keep music out of video prompts: no song titles, no artist references, no lyrics, no music descriptions, and audio in the prompt is diegetic by default. There are two exceptions. An attached track can be the only audio source (both skills), and `shotcaller` writes the lyrics for a lipsync section word for word inside its singing section. The score is built separately in Suno and layered in post. This template is for that separate step.
 
 ## Workflow
 
@@ -8,7 +8,13 @@ Cinema-worldbuilder explicitly forbids music language inside Seedance prompts �
 2. Write the lyric sheet.
 3. Paste both into Suno → generate 2 variations.
 4. Pick the better one. Save filename + style prompt + lyric in `generation-log.md`.
-5. To sync vocals to character lip movement (music-video shots only): chop the chosen track into ~12s slices (Joey's sweet spot per the K-Pop breakdown; 15s is the ceiling). Upload each slice to the Seedance host's audio reference — Higgsfield calls it the "elements list," ArtCraft calls it "Audio Ref" (3 slots × 15s total). The per-shot lyric is written into the Seedance prompt body by `cinema-worldbuilder` as *"lips visibly mouthing the words '[exact lyric]' with exaggerated clarity"* — see `ai-film-director` Step 5.0.5 (Phase 5) for the orchestration.
+5. To sync vocals to character lip movement (music-video shots only), cut the chosen track into sections, one per shot, and hand each to `shotcaller` as a video:
+   - Each section is a whole number of seconds. A cut never falls inside a sung word.
+   - It goes in as a **video**, never as an audio file. Put the section over a solid black frame in any video editor and export it as video (720p MP4 is fine). Joey pulls the vocal stem first (he uses Moises) so only the singing is in it.
+   - Save it as `audio/track_v01_slice_<NN>.mp4`. The full song stays at `audio/track_v01.mp3`.
+   - Attach it as a video reference: `@video1`, unless you saved it as an Element with its own handle.
+   - Give `shotcaller` the section's length in seconds and the lyrics for exactly that section. The shot's runtime matches the length. `shotcaller` writes the lyrics into the prompt and names the mouth shape on each word (its Lipsync Protocol). `ai-film-director` handles the orchestration in Phase 5 and Phase 6.
+   - This is a `shotcaller` path on Higgsfield. `docs/artcraft-ui-guide.md` says what is and isn't confirmed on ArtCraft.
 
 ## Style prompt structure (single line, comma-separated, dense)
 
@@ -85,7 +91,7 @@ Per section:
 
 ## Sync notes
 
-| Shot # | Lyric line / section | Track timestamp | Notes |
-|---|---|---|---|
-| Shot 05 | Chorus L1 — "we got, we got, we got control" | 0:32–0:36 | crowd POV close-up, exaggerated mouth shape |
-| Shot 06 | Chorus L2 | 0:36–0:40 | finger heart on the downbeat |
+| Shot # | Lyric line / section | Track timestamp | Track video (whole seconds) | Notes |
+|---|---|---|---|---|
+| Shot 05 | Chorus L1 — "we got, we got, we got control" | 0:32–0:36 | `audio/track_v01_slice_01.mp4` · 4 s | crowd POV close-up, mouth always visible |
+| Shot 06 | Chorus L2 | 0:36–0:40 | `audio/track_v01_slice_02.mp4` · 4 s | finger heart on the downbeat |

@@ -1,40 +1,42 @@
-# Title Card — Creative Brief for Banana Pro
+# Title Card — Creative Brief for scenecraft
 
-A title card is a **photorealistic still** — and that's exactly what `banana-pro-director` is for. This template doesn't write the prompt; it captures the creative choices, then you hand them to banana-pro-director and let the specialist write it.
+A title card is a **photoreal still**: a Plate A (an environment plate) whose focal point is the title itself, built as a physical object — sculpted, cast or assembled letterforms in a void. This template doesn't write the prompt. It captures the creative choices, then you hand them to `scenecraft`, which has a "TITLE CARD STILL" section for exactly this.
 
 ## When you need this
 
 - Hero title reveal (opening or closing card)
 - Logo / wordmark for the project
 - Transformer-esque mechanical letterform compositions
-- Any text-as-hero-image piece (chapter cards, episode cards, lower-third overlays)
+- Any text-as-hero-image piece (chapter cards, episode cards)
 
-## What banana-pro-director needs from you
+## What scenecraft needs from you
 
-Fill this in, paste it into the conversation, and ask banana-pro-director to compose the prompt. The specialist knows the photoreal stack, lighting language, and visual grammar — you just need to lock the creative direction.
+Fill this in, paste it into the conversation, and ask `scenecraft` to write the title card prompt. It reads the brief like a set of references and asks for any field you leave blank.
 
 ### The brief
 
-- **String (exact):** [every letter, every space, e.g. "CTRL"]
+- **String (exact):** [every letter, every space, spelled exactly, e.g. "CTRL"]
+- **Language of the string:** [e.g. English. Say it when the title isn't English, or when you plan to run it on Seedream 5.0 Pro]
 - **Aesthetic reference:** [Gundam mech / cyberpunk / Art Deco / brutalist / hyperpop / utility / what the letterforms should *feel* like]
 - **Letterform construction:** [armored plating / glass / neon tubing / liquid mercury / woven metal / wet clay / etc. — what the letters are *made of*]
 - **Silhouette character:** [sharp + angular / soft + organic / handwritten flowing / mechanical segmented]
-- **Primary surface material + color:** [e.g. "high-gloss bubblegum pink lacquer with glass-smooth wet-look sheen" — give hex if precise]
+- **Primary surface material + color:** [e.g. "high-gloss bubblegum pink lacquer with glass-smooth wet-look sheen" — add a HEX value for the color if you run it on Seedream 5.0 Pro]
 - **Secondary hardware layer:** [chrome / brass / matte black / exposed circuitry / hidden / etc. — the *embedded detail*]
-- **Rim / glow treatment:** [color of the rim light, or "no rim" — often a saturated accent like pink, cyan, electric blue]
+- **Rim or glow:** [the direction it comes from, its quality (soft, hard, broad, pointed), its temperature or color, and the source that makes it, e.g. a pink glow from a source low behind the letters; or "none". A color needs something in frame producing it. Describe the light, never a lamp or a fixture.]
 - **Perspective:** [straight-on / subtle three-quarter / dramatic low-angle]
-- **Background:** [pure deep black void / pure white / void with subtle texture]
-- **Aspect ratio (set in Higgsfield UI, don't write into prompt):** [16:9 / 1:1 / 9:16 / etc.]
+- **Background:** [deep near-black field / white field. The blacks stay lifted and grainy, not crushed. No other elements.]
+- **Model:** [Nano Banana Pro (default) / Seedream 5.0 Pro (renders in-world text and exact colors well) / ChatGPT]
+- **Aspect ratio (set in the tool, never written into the prompt):** [16:9 / 1:1 / 9:16 / etc. On ChatGPT, say it in your own line above the pasted prompt, e.g. "Make this a wide 16:9 image."]
 
 ### Handoff phrasing
 
 Once filled, paste into the chat and say something like:
 
-> *"Title card brief above. Have banana-pro-director compose it — photorealistic still, product-render quality, single image."*
+> *"Title card brief above. Have `scenecraft` write the title card still — photoreal, single image."*
 
-banana-pro-director will run its standard pre-prompt confirmation, then deliver the prompt in a fenced code block. Run it in Banana Pro. Save the locked result to `references/titles/title_card_v01.png`.
+`scenecraft` will run its pre-prompt check, then deliver the prompt in a fenced code block with the model named in the title line. Run it there. Save the locked result to `references/titles/title_card_v01.png`.
 
-## Reference: what a finished brief produced for CTRL: Hunters
+## Reference: what a finished brief looked like for CTRL: Hunters
 
 For texture only — to show what locked creative choices look like when filled in. Not a template to copy literally.
 
@@ -44,19 +46,18 @@ For texture only — to show what locked creative choices look like when filled 
 - **Silhouette character:** Sharp, angular, geometric — thin aggressive stems and cuts, no rounded curves
 - **Primary surface:** High-gloss bubblegum pink lacquer with glass-smooth wet-look sheen
 - **Secondary hardware:** Polished chrome — tiny hinges, rivets, segmented plate lines, exposed bolts, hydraulic joints, articulation seams
-- **Rim treatment:** Subtle soft pink rim light tracing the edges and inner cuts
+- **Rim or glow:** A soft pink glow tracing the edges and inner cuts, from a pink source low behind the letters
 - **Perspective:** Slight three-quarter, balanced and symmetrical
-- **Background:** Pure deep black void, no gradient, no texture, no other elements
-- **Aspect ratio (UI):** 16:9
+- **Background:** Deep near-black field, no gradient, no texture, no other elements
+- **Aspect ratio (tool):** 16:9
 
-That brief got handed to banana-pro-director and produced the finished CTRL title card. Yours follows the same pattern — different creative choices, same handoff shape.
+A brief like this one produced the finished CTRL title card. Yours follows the same pattern — different creative choices, same handoff shape.
 
 ## Animation handoff (optional)
 
-To animate the locked title card in Seedance: pass the still as a reference image, then ask `cinema-worldbuilder` for an M2 Studio mode prompt with:
+To animate the locked title card, `shotcaller` writes the video prompt with the approved still attached as a reference. Add the shot to `shot-list.md` with `shotcaller` as its video skill. Tell it:
 
-- Locked tripod or 4–6" slow push-in
-- *"Letter plates unfolding into final position"* (or whatever the motion is) as the dynamic action
-- Diegetic audio: mechanical clicks, plate locks, low hum
-
-M2 Studio's locked camera grammar (clean spherical lens character at a wide aperture, mild diffusion bloom, saturated editorial grade with warm-retained blacks) is exactly right for a product-style reveal — the specialist handles all of that.
+- The card is a title reveal, and the letterforms are a physical object in the scene. `shotcaller` describes the letters in its ASSETS section as a physical object, because its NO ON-SCREEN TEXT section rules out overlay titles.
+- The camera: locked-off, or an extremely slow push. `shotcaller`'s locked-off register is "tripod weight or an extremely slow push; stillness is the subject."
+- The motion: *"letter plates unfolding into final position"* (or whatever the motion is) as the action.
+- The sound: diegetic only — mechanical clicks, plate locks, low hum.

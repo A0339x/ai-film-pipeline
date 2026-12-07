@@ -59,7 +59,10 @@ if [ ! -d "$REPO_ROOT/templates" ]; then
 fi
 
 # --- create folder structure ---
-mkdir -p "$PROJECT_DIR"/{references/characters,references/environments,references/props,references/titles,clips,audio,prompts,qc-reports}
+mkdir -p "$PROJECT_DIR"/{references/characters,references/environments,references/props,references/titles,references/motion,clips/drafts,audio,prompts,qc-reports}
+
+# --- NOTE: references/characters/<name>/voice/ is created later, when a ---
+# character exists and gets a voice reference (voicesheet skill).
 
 # --- NOTE: story-bible.md is intentionally NOT stubbed here. ---
 # video-qa and the ai-film-director orchestrator use the existence of
@@ -88,7 +91,7 @@ Project workspace scaffolded $(date '+%Y-%m-%d') by \`scripts/new-project.sh\`.
 1. **Rename the placeholder bibles.** Currently you have:
    - \`character-bible-CHARACTER.md\` — rename to \`character-bible-<your-character-working-name>.md\` (one file per recurring character, copy this stub for each)
    - \`environment-bible-LOCATION.md\` — rename to \`environment-bible-<your-location-working-name>.md\` (one file per recurring location)
-2. **Open this folder** in Claude Code, or open claude.ai with the five skills installed.
+2. **Open this folder** in Claude Code (all nine skills are folders in the repo, so nothing needs installing), or open claude.ai with the skills you need uploaded. Always used: \`ai-film-director\`, \`castkit\`, \`scenecraft\`, \`shotcaller\`, \`video-qa\`. As the project needs them: \`story-bible-builder\`, \`voicesheet\`, \`magicut\`, \`motiondojo\`. On claude.ai, switch off the retired \`banana-pro-director\` and \`cinema-worldbuilder\` if you installed them.
 3. **Tell the orchestrator:** *"Working on $PROJECT_NAME"* (or just describe what you're making — \`ai-film-director\` will pick up from there).
 
 ## Folder map
@@ -99,16 +102,18 @@ Project workspace scaffolded $(date '+%Y-%m-%d') by \`scripts/new-project.sh\`.
 | \`character-bible-*.md\` | Per-character locked spec (visual descriptor, looks, prompts used, reference filenames) |
 | \`environment-bible-*.md\` | Per-location locked spec (description, lighting, set dressing, plate filename, prompt used) |
 | \`prop-bible.md\` | Shared file with one entry per hero prop/creature/vehicle |
-| \`shot-list.md\` | The film mapped beat by beat — every shot's runtime, mode, characters, references, what-happens, connects-from/to |
+| \`shot-list.md\` | The film mapped beat by beat — every shot's video skill, model and version, runtime, characters, references and tags, what-happens, connects-from/to |
 | \`generation-log.md\` | Every generation attempt — prompt, refs, result, kept/wasted, credits, why |
 | \`suno-music-prompt.md\` | Suno music style + lyric template (filled in during Phase 6) |
-| \`title-card-prompt.md\` | Title card creative brief for banana-pro-director (filled in during Phase 6 if title needed) |
-| \`references/characters/<name>/\` | Locked character sheets and look variants |
+| \`title-card-prompt.md\` | Title card creative brief for scenecraft (filled in during Phase 6 if title needed) |
+| \`references/characters/<name>/\` | Face lock (\`face.png\`), outfit images (\`base.png\`, \`look_<short-name>.png\`), character sheets (\`sheet.png\`, \`sheet_<short-name>.png\`). A \`voice/\` folder is added when the character gets a voice reference. |
 | \`references/environments/<location>/\` | Locked environment plates and alternate angles |
-| \`references/props/<name>/\` | Locked prop sheets (vehicle, creature, hero object) |
+| \`references/props/<name>/\` | Locked prop sheets (vehicle, creature, hero object) and optional scale clips |
+| \`references/motion/\` | Motion-transfer source videos (for motiondojo) |
 | \`references/titles/\` | Title card images if generated |
-| \`clips/\` | Generated Seedance video clips |
-| \`audio/\` | Suno track + diegetic SFX from libraries |
+| \`clips/\` | Full-resolution video takes (\`shot_01_v01.mp4\`) |
+| \`clips/drafts/\` | 480p draft passes (\`shot_01_d01.mp4\`) |
+| \`audio/\` | Suno track (\`track_v01.mp3\`), whole-second track videos for lipsync (\`track_v01_slice_<NN>.mp4\`), diegetic SFX from libraries |
 | \`prompts/\` | Saved prompt text per shot (optional, for traceability) |
 | \`qc-reports/\` | Saved video-qa reports for this project |
 
@@ -122,7 +127,7 @@ This entire \`projects/$PROJECT_NAME/\` folder is gitignored by default. Project
 
 ## Inspiration
 
-If you want to see what's possible with this skill set, check out **CTRL** — an AI-generated K-Pop group created by Joey (@acornjoey), a director in NYC. The two specialist skills in this repo are built on top of his original work; CTRL was the production they came out of.
+If you want to see what's possible with this skill set, check out **CTRL** — an AI-generated K-Pop group created by Joey (@acornjoey), a director in NYC. Seven of the nine skills in this repo are Joey's own free skills (his page: https://tinyurl.com/joey-skills); \`ai-film-director\` and \`video-qa\` are ours.
 
 [Watch CTRL on Instagram](https://www.instagram.com/p/DXb_GzZDmOy/)
 
@@ -144,8 +149,9 @@ echo "  ├── shot-list.md"
 echo "  ├── generation-log.md"
 echo "  ├── suno-music-prompt.md"
 echo "  ├── title-card-prompt.md"
-echo "  ├── references/{characters,environments,props,titles}/"
-echo "  ├── clips/"
+echo "  ├── references/{characters,environments,props,motion,titles}/"
+echo "  │   (a voice/ folder goes inside a character's folder when it gets a voice reference)"
+echo "  ├── clips/  (full-resolution takes; clips/drafts/ holds 480p draft passes)"
 echo "  ├── audio/"
 echo "  ├── prompts/"
 echo "  └── qc-reports/"
@@ -156,7 +162,7 @@ echo "  2. Rename the placeholder bibles to match your project's working names"
 echo "  3. Open Claude Code in this folder, or open claude.ai — start the orchestrator"
 echo ""
 echo "Need inspiration? Check out CTRL — an AI-generated K-Pop group by"
-echo "Joey (@acornjoey), a director in NYC. The two specialist skills in this"
-echo "repo are built on his original work."
+echo "Joey (@acornjoey), a director in NYC. Seven of the nine skills in this"
+echo "repo are his free skills (https://tinyurl.com/joey-skills)."
 echo "  https://www.instagram.com/p/DXb_GzZDmOy/"
 echo "If you follow him, mention that a0339x sent you."
