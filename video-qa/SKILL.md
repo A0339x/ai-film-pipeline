@@ -373,7 +373,7 @@ In pro mode, the skill runs three focused checks, plus a fourth that only switch
 3. **Prompt rule scan.** Read each saved prompt (`prompts/shot_<NN>_v<NN>.txt`, or the prompt copied into `generation-log.md`) and check it against the house rules and pre-delivery pass of the skill that wrote it. Pure text scan. Highly reliable because it's not visual judgment. Flag every hit; the producer decides.
 
    What to flag, by skill (each rule is stated in that skill's own rules list — HOUSE RULES, UNIVERSAL RULES or writing rules — and its PRE-DELIVERY PASS):
-   - **Every skill:** a character name in the prompt body (visual handles and reference tags only; `shotcaller` allows names in the reference list above the code block), an aspect ratio written in the prompt (the ratio is set in the tool), a separate negative prompt block (negations inline in their slot are fine).
+   - **Every skill:** a character name in the prompt body (visual handles and reference tags only; `shotcaller` allows names in the reference list above the code block), an aspect ratio written in the prompt (the ratio is set in the tool), a separate negative prompt block (negations inline in their slot are fine; `happydirector` is the exception, since every one of its prompts ends with the closing block `IF ANY OF THE BELOW HAPPENS, THE SCENE IS WRONG:`, and a missing or reworded headline is a finding there).
    - **Most skills:** age words (every skill except `magicut`, which doesn't state the rule), references to other scenes, plates or projects (every skill except `motiondojo`), tool or platform names (`shotcaller` and `motiondojo` prompt bodies).
    - **Reference tags.** `shotcaller`: Element handles exactly as the producer gave them, `@image1…` only for plain uploads, `@video1…` for video references; an Element handle that is not on the producer's list or screenshot is an invented handle, and a finding. `magicut`: `@image1…` in attach order by default, Element handles if given, never invented. `motiondojo`: the motion video is never tagged (always "the attached motion transfer video"); every other reference is `<<<image_N>>>` in attach order, no `@` tags. `castkit`: no image tags or placeholders at all; references are named in prose.
    - **Music language.** `shotcaller`: no song titles, artist references, lyrics or music descriptions; every diegetic prompt closes on the music suppression tail, or the AUDIO slot carries the attached-track sole-source lock. `magicut`: never songs, artists, lyrics or music descriptions. `motiondojo`: no lyrics or song references.
@@ -541,7 +541,7 @@ Once the cause is confirmed, present 2–3 fix path options (when there's a mean
 | Tag points at the wrong file | (a) Re-attach in the order of the prompt's numbered reference list, or swap in the producer's real Element handle (`shotcaller` REPAIR PASS: "Reference ignored or wrong character") |
 | Wrong look pulled | (a) Same prompt, different reference attached |
 | **Source reference itself wrong** | (a) Regenerate the source reference through its skill (`castkit` for a face, outfit, sheet or object sheet; `scenecraft` for a plate) → re-attach to every downstream shot that used it (and consider re-rolling those shots too) — most thorough but costliest. (b) Mask/blur the wrong detail in post in the specific shots — cheap but cosmetic only. (c) Accept best-effort, defer to post — cheapest, but the slip ships. |
-| Wrong video skill, or prompt off its spine | Hand back to the right skill (`shotcaller`, `magicut` or `motiondojo`) for the full prompt rebuilt on its spine. A spine break with a known symptom has a row in that skill's REPAIR PASS. |
+| Wrong video skill, or prompt off its spine | Hand back to the right skill (`shotcaller`, `happydirector`, `magicut` or `motiondojo`) for the full prompt rebuilt on its spine. A spine break with a known symptom has a row in that skill's REPAIR PASS. |
 | Music language in a prompt, or suppression tail shortened | (a) Hand back to `shotcaller` (REPAIR PASS: "Music or underscore appears") or `magicut` (REPAIR PASS: "Music or voices appear") for the corrected prompt, used on the next generation. (b) For the clip already made, the post fix below. |
 | Background music in a Seedance 2.5 clip, prompt correct | Post, not a re-roll: split the clip into stems (Joey uses Moises), drop the music stem, keep the dialogue and sound-effect stems, rebuild room tone and sound design underneath. Joey's position (October–November 2026) is that this music cannot be reliably prompted out, so a regeneration spends credits without fixing it. |
 | Verbatim block trimmed or paraphrased | Hand back to the source skill, pointing at its REPAIR PASS row (for `castkit`: "Panel comes back in a three-quarter turn", "Shadow under feet or behind shoulders", "Animated character sliding toward photoreal") — the block goes back in word for word |
@@ -702,6 +702,7 @@ A text check on the saved prompt behind each clip (`prompts/shot_<NN>_v<NN>.txt`
 
 **Right skill for the shot.** Every shot has a video skill in `shot-list.md`:
 - `shotcaller` (Seedance 2.0 or 2.5) is the default: any Seedance shot, and always for dialogue, lipsync, an extension of an existing clip, or a character with a video character reference.
+- `happydirector` (HappyWan on Higgsfield): VFX, action, monsters, big camera moves, trailers, music videos, up to 45 s. A prompt that lives on dialogue between two or more people is a wrong-skill finding; those go to `shotcaller`.
 - `magicut` (MAGI-2 on Higgsfield): B-roll, establishing shots, crowds, environments, when the producer wants the cheaper, slower model.
 - `motiondojo` (Genjutsu on Higgsfield): a shot whose movement or camera path is copied from a reference video. The clip may come back with no sound.
 
@@ -762,7 +763,7 @@ Common severities:
 - [ ] Architecture, materials, lighting direction, color temperature consistent?
 - [ ] Set dressing consistent? (The arcade machine should be in the same corner as in the establishing plate.)
 - [ ] Time of day consistent across shots in the same location?
-- [ ] No visible fog, smoke or beams in the clip unless something in frame makes them (a cigarette, a footfall, breath, steam), as `shotcaller` and `magicut` both write it (`shotcaller` REPAIR PASS: "Air reads as fog").
+- [ ] No visible fog, smoke or beams in the clip unless something in frame makes them (a cigarette, a footfall, breath, steam), as `shotcaller` and `magicut` both write it (`shotcaller` REPAIR PASS: "Air reads as fog"). A `happydirector` prompt may ask for smoke, fog and haze, so check those clips against the prompt instead.
 
 Hand-backs: a plate defect goes back to `scenecraft`, using its REPAIR PASS row; a small fix to an existing plate is a Plate D plate edit. A clip whose space drifts from a correct plate goes back to the video skill with the plate attached and its GEOMETRY MAP tightened.
 
@@ -1151,17 +1152,17 @@ The user shows up with one of:
 
 ### Install check first
 
-The pipeline is a family of nine skills: seven by Joey (`story-bible-builder`, `castkit`, `scenecraft`, `shotcaller`, `voicesheet`, `motiondojo`, `magicut`) and two of ours (`ai-film-director`, `video-qa`). The **fix paths** depend on the specialist that owns the asset activating in this conversation. If a fix needs a regenerated prompt and the specialist isn't available, Claude falls back to generic prompt-writing and the fix degrades quietly.
+The pipeline is a family of ten skills: eight by Joey (`story-bible-builder`, `castkit`, `scenecraft`, `shotcaller`, `voicesheet`, `motiondojo`, `magicut`, `happydirector`) and two of ours (`ai-film-director`, `video-qa`). The **fix paths** depend on the specialist that owns the asset activating in this conversation. If a fix needs a regenerated prompt and the specialist isn't available, Claude falls back to generic prompt-writing and the fix degrades quietly.
 
-**In Claude Code** (this repo), all nine are folders in the repo. Nothing needs installing; skip the question and go to the mode question.
+**In Claude Code** (this repo), all ten are folders in the repo. Nothing needs installing; skip the question and go to the mode question.
 
 **On claude.ai**, the producer uploads the skills the project needs. Open with:
 
-> Quick install check first — when I flag a problem, the fix path hands back to the skill that made the asset: `castkit` (faces, outfits, character and prop sheets), `scenecraft` (scene plates), `shotcaller` (Seedance prompts), and, if this project uses them, `magicut` (MAGI-2 prompts), `motiondojo` (Genjutsu motion transfer), `voicesheet` (speaking video character references) and `story-bible-builder` (the story bible). They need to be switched on in your Claude skills settings alongside this one. Without them, the fixes degrade to generic Claude prompt-writing — which loses the locked flat gray field, the prompt spines, the dialogue and reference locks. Zara from the source production team: *"Use the skill, not the web version. That's the whole difference."*
+> Quick install check first — when I flag a problem, the fix path hands back to the skill that made the asset: `castkit` (faces, outfits, character and prop sheets), `scenecraft` (scene plates), `shotcaller` (Seedance prompts), and, if this project uses them, `happydirector` (HappyWan prompts), `magicut` (MAGI-2 prompts), `motiondojo` (Genjutsu motion transfer), `voicesheet` (speaking video character references) and `story-bible-builder` (the story bible). They need to be switched on in your Claude skills settings alongside this one. Without them, the fixes degrade to generic Claude prompt-writing — which loses the locked flat gray field, the prompt spines, the dialogue and reference locks. Zara from the source production team: *"Use the skill, not the web version. That's the whole difference."*
 >
 > One more: if the retired `banana-pro-director` or `cinema-worldbuilder` are still switched on, switch them off. They answer the same requests and Claude may load the old one.
 >
-> **Quick check — are `castkit`, `scenecraft` and `shotcaller` on? (Plus `magicut`, `motiondojo`, `voicesheet` or `story-bible-builder` if this project uses them.)**
+> **Quick check — are `castkit`, `scenecraft` and `shotcaller` on? (Plus `happydirector`, `magicut`, `motiondojo`, `voicesheet` or `story-bible-builder` if this project uses them.)**
 >
 > - **Yes** → continuing to the mode question.
 > - **No / not sure** → add what's missing in your Claude skills settings before we go further. Better to add them now than ship a "fixed" clip that wasn't actually fixed.

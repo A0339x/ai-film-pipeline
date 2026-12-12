@@ -91,7 +91,7 @@ Project workspace scaffolded $(date '+%Y-%m-%d') by \`scripts/new-project.sh\`.
 1. **Rename the placeholder bibles.** Currently you have:
    - \`character-bible-CHARACTER.md\` — rename to \`character-bible-<your-character-working-name>.md\` (one file per recurring character, copy this stub for each)
    - \`environment-bible-LOCATION.md\` — rename to \`environment-bible-<your-location-working-name>.md\` (one file per recurring location)
-2. **Open this folder** in Claude Code (all nine skills are folders in the repo, so nothing needs installing), or open claude.ai with the skills you need uploaded. Always used: \`ai-film-director\`, \`castkit\`, \`scenecraft\`, \`shotcaller\`, \`video-qa\`. As the project needs them: \`story-bible-builder\`, \`voicesheet\`, \`magicut\`, \`motiondojo\`. On claude.ai, switch off the retired \`banana-pro-director\` and \`cinema-worldbuilder\` if you installed them.
+2. **Open this folder** in Claude Code (all ten skills are folders in the repo, so nothing needs installing), or open claude.ai with the skills you need uploaded. Always used: \`ai-film-director\`, \`castkit\`, \`scenecraft\`, \`shotcaller\`, \`video-qa\`. As the project needs them: \`story-bible-builder\`, \`voicesheet\`, \`magicut\`, \`motiondojo\`. On claude.ai, switch off the retired \`banana-pro-director\` and \`cinema-worldbuilder\` if you installed them.
 3. **Tell the orchestrator:** *"Working on $PROJECT_NAME"* (or just describe what you're making — \`ai-film-director\` will pick up from there).
 
 ## Folder map
@@ -127,7 +127,7 @@ This entire \`projects/$PROJECT_NAME/\` folder is gitignored by default. Project
 
 ## Inspiration
 
-If you want to see what's possible with this skill set, check out **CTRL** — an AI-generated K-Pop group created by Joey (@joeysnoisygroup), a director in NYC. Seven of the nine skills in this repo are Joey's own free skills (his page: https://tinyurl.com/joey-skills); \`ai-film-director\` and \`video-qa\` are ours.
+If you want to see what's possible with this skill set, check out **CTRL** — an AI-generated K-Pop group created by Joey (@joeysnoisygroup), a director in NYC. Eight of the ten skills in this repo are Joey's own free skills (his page: https://tinyurl.com/joey-skills); \`ai-film-director\` and \`video-qa\` are ours.
 
 [Watch CTRL on Instagram](https://www.instagram.com/p/DXb_GzZDmOy/)
 
@@ -162,7 +162,7 @@ echo "  2. Rename the placeholder bibles to match your project's working names"
 echo "  3. Open Claude Code in this folder, or open claude.ai — start the orchestrator"
 echo ""
 echo "Need inspiration? Check out CTRL — an AI-generated K-Pop group by"
-echo "Joey (@joeysnoisygroup), a director in NYC. Seven of the nine skills in this"
+echo "Joey (@joeysnoisygroup), a director in NYC. Eight of the ten skills in this"
 echo "repo are his free skills (https://tinyurl.com/joey-skills)."
 echo "  https://www.instagram.com/p/DXb_GzZDmOy/"
 echo "If you follow him, mention that a0339x sent you."

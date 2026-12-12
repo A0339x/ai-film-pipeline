@@ -66,8 +66,8 @@ Before generating a single video shot:
 
 1. **Map the film beat by beat in `projects/<project-name>/shot-list.md`.** Every cut. Every transition. Every payoff.
 2. **For each shot, write down what the viewer sees and what they hear.** If a character looks off-frame, what's she looking at? The next shot has to deliver it.
-3. **Give each shot its video skill and model.** `shotcaller` (Seedance 2.0 or 2.5) is the default, and takes all dialogue, lipsync, extensions and characters with a voice reference. `magicut` (MAGI-2) suits B-roll, establishing shots, crowds and environments when you want the cheaper, slower model. `motiondojo` (Genjutsu) is for a shot whose movement or camera path comes from a reference video.
-4. **Set the runtime in whole seconds, within the model's limit** (Seedance 2.0: 15 s; Seedance 2.5 and MAGI-2: 30 s; Genjutsu: the motion video's length), and the number of hard cuts inside it. Don't cram too much dialogue into one clip; it comes out rushed.
+3. **Give each shot its video skill and model.** `shotcaller` (Seedance 2.0 or 2.5) is the default, and takes all dialogue, lipsync, extensions and characters with a voice reference. `happydirector` (HappyWan) suits big visual-effects shots: action, monsters, big camera moves, trailers and music videos, up to 45 s. Joey's split (December 2026): HappyWan for the big shots; Seedance 2.5 for dialogue and any scene with two or more people talking; MAGI-2 for cheap B-roll. `magicut` (MAGI-2) suits B-roll, establishing shots, crowds and environments when you want the cheaper, slower model. `motiondojo` (Genjutsu) is for a shot whose movement or camera path comes from a reference video.
+4. **Set the runtime in whole seconds, within the model's limit** (Seedance 2.0: 15 s; Seedance 2.5 and MAGI-2: 30 s; HappyWan: 45 s; Genjutsu: the motion video's length), and the number of hard cuts inside it. Don't cram too much dialogue into one clip; it comes out rushed.
 5. **Mark which characters and which look** appear in each shot, and the references to attach. Paste the script for dialogue shots and the lyrics for lipsync sections.
 6. **Plan the cuts.** Between consecutive shots of the same subject, move the camera at least 30 degrees and change the lens. Put transitions inside an action so the edit can cut on it.
 
@@ -75,7 +75,7 @@ This phase is what separates a film from "the sickest poster of all time." Shots
 
 ## Phase 5 — Seedance generation
 
-For each shot in the shot list (MAGI-2 and Genjutsu shots run here too):
+For each shot in the shot list (HappyWan, MAGI-2 and Genjutsu shots run here too):
 
 1. **Hand the shot to its video skill with the context loaded** — version, references, the shot-list entry, script or lyrics, story-bible lines (see the pre-flight list in `CLAUDE.md`). Reference tags are Element handles you give, or `@image1`, `@image2`… in attach order; Claude never invents a handle. Approve the pre-prompt check.
 2. **Paste the prompt into Higgsfield and attach the references in the numbered order the skill gives.** Set the aspect ratio in the tool.
@@ -107,6 +107,7 @@ Joey's ways to spend less, from his 2026 videos:
 - **Prep before you generate.** Script, beat sheet and assets first; it saves credits once you reach generation.
 - **Draft at 480p, then regenerate** the shots that work. He says it saved thousands of credits on one short.
 - **Use MAGI-2 for B-roll.** About a sixth of the Seedance 2.5 price per second as of November 2026.
+- **Use HappyWan for the big effects shots.** 6.75 credits a second at 1080p against about 16 for Seedance 2.5 (Joey, 2026-12-10); Higgsfield lists 1.75, 3.5 and 6.75 at 480p, 720p and 1080p (checked 2026-12-07). Test one shot at 720p before a full 45 seconds. It renders at 24 fps; use FPS Boost or Topaz frame interpolation if the motion is choppy. Not for dialogue between two or more people. See `docs/pricing-2026-12.md`.
 - **Lock each speaking voice once.** He says a voice reference cut his dialogue generations by more than half.
 - **Don't treat generation like a slot machine.** If a prompt isn't working, stop, rewrite, come back to it.
 

@@ -1,6 +1,6 @@
 # Upstream sources — Joey's skills in this repo
 
-Seven of the nine skills in this repo are by Joey (YouTube [@noisygroup](https://www.youtube.com/@noisygroup)). This page records which version of each one the repo carries, what it replaced, and how to bring in a newer one.
+Eight of the ten skills in this repo are by Joey (YouTube [@noisygroup](https://www.youtube.com/@noisygroup)). This page records which version of each one the repo carries, what it replaced, and how to bring in a newer one.
 
 ## Where Joey publishes them
 
@@ -19,8 +19,11 @@ Seven of the nine skills in this repo are by Joey (YouTube [@noisygroup](https:/
 | `voicesheet/` | Voicesheet v1 (`voicesheet-v1`) | page dated 2026-11-13 | 2026-12-06 | nothing (new) |
 | `motiondojo/` | Motiondojo v1 (`motiondojo-v1`) | undated on his page; introduced in his 2026-09-25 video | 2026-12-06 | nothing (new) |
 | `magicut/` | Magicut v1 (`magicut-v1`) | page updated 2026-11-26 | 2026-12-06 | nothing (new) |
+| `happydirector/` | Happydirector v1 (`happydirector-v1`) | page updated 2026-12-09; zip dated 2026-12-09 | 2026-12-12 | nothing (new) |
 
 Joey renamed his older skills: Banana Pro Director became Castkit and Scenecraft, and Cinema Worldbuilder (he also called it the Cinema Director skill) became Shotcaller. The frontmatter `name` in each file stays as he wrote it (for example `castkit-v1`); the folder name has no version number.
+
+**Latest check of the hub:** 2026-12-12. His page (headed "updated December 9, 2026") lists Happydirector v1 (new) and, as before, Magicut v1 (updated Nov 26, 2026), Shotcaller v2 (Nov 9, 2026) and Voicesheet v1 (Nov 13, 2026). We downloaded every file on the page and compared it with ours with our marked additions removed. Castkit v1, Scenecraft v1, Shotcaller v2, Magicut v1, Voicesheet v1 and Motiondojo v1 are word for word the same as the versions carried above (only a final newline differs). Story Bible Builder differs from ours only on the lines listed under "Edits to Joey's own sentences". Happydirector is the only change. His page now says Motiondojo has "no audio block, since Genjutsu doesn't generate sound", while his Motiondojo file still writes an AUDIO block; the file is unchanged, so we keep our note.
 
 **Previous sync:** 2026-07-15, to his v3.0 Banana Pro Director and Cinema Worldbuilder Pro, and the first Story Bible Builder.
 
@@ -50,6 +53,7 @@ Outside the marked blocks, these are the only changes:
 - **`story-bible-builder/character-section-format.md`**: lines 35–37, the same pairing change (`shotcaller` or `magicut`; Speech to the ASSETS voice clause, AUDIO and `voicesheet`; Movement and Stillness to ACTION TIMING and ACTING).
 - **`shotcaller/SKILL.md`, `magicut/SKILL.md`, `voicesheet/SKILL.md`**: a newline added at the very end of the file, so the last marked block sits on its own lines.
 - **`castkit/SKILL.md`, `scenecraft/SKILL.md`, `motiondojo/SKILL.md`**: none.
+- **`happydirector/SKILL.md`**: a newline added at the very end of the file, so the marked block sits on its own lines. Joey's zip is `happydirector-v1.zip` (one file, `SKILL.md`, dated 2026-12-09), downloaded from the same page.
 
 ## Bringing in a newer version
 
@@ -75,3 +79,4 @@ All on YouTube.
 | 2026-11-14 | [The Free Claude Skill That Gives AI Characters a Real Voice](https://www.youtube.com/watch?v=r2K2ZvJio7I) | Voicesheet |
 | 2026-11-22 | [How We Make AI Films Faster and Save Thousands of Credits](https://www.youtube.com/watch?v=s5lhrzcRNqc) | draft mode, organising a project |
 | 2026-11-27 | [I Found a Cheaper Way to Make AI Films](https://www.youtube.com/watch?v=-Jm16O41Q1Q) | MAGI-2 and Magicut |
+| 2026-12-10 | [Steal my Claude skill that makes HappyWan consistent](https://www.youtube.com/watch?v=7ms6Z7zmY6U) | HappyWan and Happydirector. Higgsfield sponsors it, and he says so. Cost chapter: HappyWan 6.75 credits a second at 1080p against 16 for Seedance 2.5 |

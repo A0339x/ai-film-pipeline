@@ -1,6 +1,6 @@
 # AI Video Making — Workspace Guide for Claude
 
-This folder is a Higgsfield-first AI video production workspace. When the user opens this folder, they are starting (or continuing) a high-end AI video project — character builds, scene plates, video shots (Seedance, MAGI-2 or Genjutsu), optional music + title card, and the handoff to post.
+This folder is a Higgsfield-first AI video production workspace. When the user opens this folder, they are starting (or continuing) a high-end AI video project — character builds, scene plates, video shots (Seedance, HappyWan, MAGI-2 or Genjutsu), optional music + title card, and the handoff to post.
 
 ## How this repo activates — two paths
 
@@ -8,7 +8,7 @@ This repo is designed to run in **either** of two Claude environments. The behav
 
 ### If you're running in Claude Code CLI (recommended path for users)
 
-**You do not need to tell the user to upload anything to claude.ai.** The nine skill folders are right here in the repo. Read the matching `SKILL.md` with the `Read` tool when its trigger fires, and follow it as your operating instructions. In the order a project meets them:
+**You do not need to tell the user to upload anything to claude.ai.** The ten skill folders are right here in the repo. Read the matching `SKILL.md` with the `Read` tool when its trigger fires, and follow it as your operating instructions. In the order a project meets them:
 
 1. User says *"I want to make an AI video / music video / commercial / short film / spot"* → read `ai-film-director/SKILL.md` and follow it as the orchestrator.
 2. User says *"build a story bible" / "story bible" / "lock my characters" / "canon doc"* → read `story-bible-builder/SKILL.md` (it also loads its three reference files when their step comes up).
@@ -17,10 +17,11 @@ This repo is designed to run in **either** of two Claude environments. The behav
 5. User asks for a **scene plate**: an environment, a location, a background, an establishing still, reverse or matching angles of a place, characters placed into a still scene, a first frame for a video, an edit to an existing plate, or the title card still → read `scenecraft/SKILL.md`.
 6. User asks for a **video prompt** for Seedance (any shot or sequence, dialogue, lipsync to a track, an extension of an existing clip) → read `shotcaller/SKILL.md`. This is the default video skill.
 7. User asks for a **MAGI-2 prompt**, or a B-roll, establishing, crowd or environment shot where they want the cheaper, slower model → read `magicut/SKILL.md`.
-8. User mentions **Genjutsu or motion transfer**, or wants the movement or camera path of a reference video copied onto their characters → read `motiondojo/SKILL.md`.
-9. User says *"QA my project / check for drift / is this ready to ship"* → read `video-qa/SKILL.md`.
+8. User asks for a **HappyWan prompt** (big VFX, action, monster, trailer or music-video shots, up to 45 s) → read `happydirector/SKILL.md`.
+9. User mentions **Genjutsu or motion transfer**, or wants the movement or camera path of a reference video copied onto their characters → read `motiondojo/SKILL.md`.
+10. User says *"QA my project / check for drift / is this ready to ship"* → read `video-qa/SKILL.md`.
 
-If a request could be a still or a moving shot ("make me a plate of the rooftop"), ask once: a still (`scenecraft`) or a video shot (`shotcaller` / `magicut`)?
+If a request could be a still or a moving shot ("make me a plate of the rooftop"), ask once: a still (`scenecraft`) or a video shot (`shotcaller` / `happydirector` / `magicut`)?
 
 When the orchestrator instructs you to "hand off to `castkit`" or "have `shotcaller` write Shot 4," that means: read the relevant `SKILL.md` and adopt its rules for the next output. You are the one agent — there is no separate skill invocation step in Claude Code.
 
@@ -30,17 +31,17 @@ In Claude Code you also get **filesystem-native reference handling** (no upload 
 
 The skills exist as installed claude.ai skills (uploaded as `.zip` files in the skills settings). They auto-activate based on conversation context. You don't read the `SKILL.md` files directly — the skill system loads them when the matching trigger fires. This folder's job at the workspace level is everything around the skills.
 
-The producer needs five installed always (`ai-film-director`, `castkit`, `scenecraft`, `shotcaller`, `video-qa`) and the other four when the project calls for them (`story-bible-builder`, `voicesheet`, `magicut`, `motiondojo`). If the retired `banana-pro-director` or `cinema-worldbuilder` still shows up among the available skills, tell the producer once to switch it off: it answers the same requests as its replacement and Claude may load the old one.
+The producer needs five installed always (`ai-film-director`, `castkit`, `scenecraft`, `shotcaller`, `video-qa`) and the other five when the project calls for them (`story-bible-builder`, `voicesheet`, `happydirector`, `magicut`, `motiondojo`). If the retired `banana-pro-director` or `cinema-worldbuilder` still shows up among the available skills, tell the producer once to switch it off: it answers the same requests as its replacement and Claude may load the old one.
 
 In claude.ai you cannot run shell scripts and cannot auto-install dependencies. Direct the user to run scaffold scripts on a desktop machine if they need them, and remind them to `brew install ffmpeg` (or platform equivalent) before invoking `video-qa`.
 
 ---
 
-## The nine skills
+## The ten skills
 
-Seven are by Joey (YouTube @noisygroup) and are kept word for word as he wrote them; our additions inside them sit between `<!-- ai-film-pipeline: local addition start -->` and `<!-- ai-film-pipeline: local addition end -->`. Two are ours. See `docs/upstream-sources.md` for versions.
+Eight are by Joey (YouTube @noisygroup) and are kept word for word as he wrote them; our additions inside them sit between `<!-- ai-film-pipeline: local addition start -->` and `<!-- ai-film-pipeline: local addition end -->`. Two are ours. See `docs/upstream-sources.md` for versions.
 
-### Joey's seven (write the prompts, build the canon)
+### Joey's eight (write the prompts, build the canon)
 
 - **`story-bible-builder`** — interview-driven content skill, not a prompt writer. Builds the project's canon: premise, thesis, timeline and aesthetic eras, factions, locations, world rules, a deep section per character (visual lock, function, backstory, present-tense psychology, and quoted **Speech / Movement / Stillness** lines ready to paste into prompts), ensemble dynamics, structural engines, production rules. Saves to `projects/<project-name>/story-bible.md`. The Speech line feeds `shotcaller`'s ASSETS voice clause and AUDIO delivery, and `voicesheet`'s personality step; Movement and Stillness feed ACTION TIMING and ACTING in `shotcaller` and `magicut`.
 
@@ -52,21 +53,23 @@ Seven are by Joey (YouTube @noisygroup) and are kept word for word as he wrote t
 
 - **`shotcaller`** — Seedance 2.0 and 2.5 video prompts on a locked 16-slot spine (HEADER, STYLE PREFIX, NO ON-SCREEN TEXT, up to four CRITICAL blocks, ASSETS, GEOMETRY MAP, FIRST FRAME, OPTICS, CAMERA, LIGHT & COLOUR, ATMOSPHERE, ACTION TIMING, PHYSICS, ACTING, AUDIO, LOCKS). Asks the Seedance version once per session (2.0: 9 image references, 15 s; 2.5: 50 image references, 30 s) and asks for the producer's Higgsfield Element handles before the pre-prompt check. Has the Dialogue System (script intake, every line verbatim, one mouth at a time), video extension, the Lipsync Protocol (track as a whole-second video tagged `@video1`, lyrics for exactly that section), strobe, and video character reference sheets. Delivers a numbered reference list, a bolded title with shot count and runtime, and one code block. The default video skill.
 
+- **`happydirector`** — HappyWan video prompts for Higgsfield (Alibaba's model, first seen as "Black Falcon"). Up to 45 s in one prompt with sound, 480p / 720p / 1080p, up to 50 images and 10 videos as references, prompt cap 20,000 characters. It works as a director: eight silent passes (the want, researched style, locks, shot design, escalation, only-here, physics, literal-word audit), a prompt with HEADER, SCENE, REFERENCES, LOCKS, ACTING, CAMERA, SHOTS and a closing block that opens `IF ANY OF THE BELOW HAPPENS, THE SCENE IS WRONG:`. It also reviews a bad render frame by frame. `@image1…` tags in attach order. Joey uses HappyWan for big VFX, action, monsters, trailers and music videos, and Seedance 2.5 or MAGI-2 for dialogue and calm scenes. It renders at 24 fps only (his fix: Higgsfield's FPS Boost, or frame interpolation in Topaz). Local additions: where it sits in this pipeline, the 24 fps fix, save paths.
+
 - **`magicut`** — MAGI-2 video prompts on a locked 15-slot spine that opens with a plain-language SYNOPSIS. Up to 30 s at 1080p, up to 10 images, 5 videos and 5 audio clips, every prompt under 15,000 characters, runtime and shot boundaries in whole seconds. One action per shot; every cut changes lens, height and angle together; crowds desynced; environment written as behaviour. `@image1…` tags by default, Element handles if the producer gives them. No dialogue system, no extensions, no lipsync protocol, no 480p draft.
 
 - **`motiondojo`** — Higgsfield Genjutsu motion-transfer prompts. Three forms: **Body Copy** (exact motion, camera matches the video), **Camera Copy** (only the camera path), **Body Copy, New Camera** (exact motion, rebuilt handheld camera). Every prompt opens with a hard mouth lock (closed, exact words from a transcript the producer supplies, or match the mouth). The motion video is attached separately and never tagged; every other reference is `<<<image_N>>>` in attach order. Runtime equals the motion video's length. Joey's skills page says Genjutsu does not generate sound, while `motiondojo` still writes an AUDIO block for the prompt. So a Genjutsu clip may come back silent. If it does, that is expected: add sound in the edit.
 
 ### Our two (lead the user, check the work)
 
-- **`ai-film-director`** — pipeline orchestrator. Activates on any "I want to make an AI video / music video / brand spot / short film" intention. Asks at the start: **guided mode** (default — Phases 0–7 with strict gates, for users who haven't run this pipeline before) or **pro mode** (lean five-step loop — idea → character sheet → scene/reference → shot/prompt → generate/log, for users who know the workflow and want to move fast). Hands work to the seven skills above at the right moments, gives each shot its video skill, pauses for generation, and protects against credit-burning pitfalls. **Mode is switchable mid-project** — say "switch to pro" or "switch to guided" any time.
+- **`ai-film-director`** — pipeline orchestrator. Activates on any "I want to make an AI video / music video / brand spot / short film" intention. Asks at the start: **guided mode** (default — Phases 0–7 with strict gates, for users who haven't run this pipeline before) or **pro mode** (lean five-step loop — idea → character sheet → scene/reference → shot/prompt → generate/log, for users who know the workflow and want to move fast). Hands work to the eight skills above at the right moments, gives each shot its video skill, pauses for generation, and protects against credit-burning pitfalls. **Mode is switchable mid-project** — say "switch to pro" or "switch to guided" any time.
 
 - **`video-qa`** — quality-control supervisor. Activates on "QA my film," "is this ready to ship," "check for drift." Asks at the start: **guided QC** (default — three-tier sweep across eight weighted categories, 0–100 health score with Ship/Hold/Block verdict, saved report) or **pro QC** (drift screening, continuity audit, prompt rule scan — no score, no report, for in-flight checks). Pauses the producer with evidence (frame still + reference image side by side), diagnoses the cause from `generation-log.md`, prescribes a fix path, hands back to the right skill. **Mode is switchable mid-pass.**
 
-**Do not duplicate these skills.** Character images go to `castkit`; plates and the title card still go to `scenecraft`; Seedance prompts go to `shotcaller`, MAGI-2 prompts to `magicut`, Genjutsu prompts to `motiondojo`; voice references to `voicesheet`; canon to `story-bible-builder`; whole projects to `ai-film-director`; QC to `video-qa`. This folder's job is everything *around* the skills: planning artifacts, music, title card briefs, tracking, file organization.
+**Do not duplicate these skills.** Character images go to `castkit`; plates and the title card still go to `scenecraft`; Seedance prompts go to `shotcaller`, HappyWan prompts to `happydirector`, MAGI-2 prompts to `magicut`, Genjutsu prompts to `motiondojo`; voice references to `voicesheet`; canon to `story-bible-builder`; whole projects to `ai-film-director`; QC to `video-qa`. This folder's job is everything *around* the skills: planning artifacts, music, title card briefs, tracking, file organization.
 
 ## The production stack
 
-The tools Joey names as of November 2026, and where this repo suggests starting. Prices change; dates are given where a figure is stated.
+The tools Joey names as of December 2026, and where this repo suggests starting. Prices change; dates are given where a figure is stated.
 
 | Stage | Tool | Notes |
 |---|---|---|
@@ -74,9 +77,10 @@ The tools Joey names as of November 2026, and where this repo suggests starting.
 | Faces and character sheets | Nano Banana Pro | `castkit` default. GPT-2 for the sharpest read on pores, lashes and iris (more credits). Soul Cinema only for cheap variations of a brand-new face. |
 | Outfits and scene plates | Seedream 5.0 Pro (also Nano Banana Pro) | Joey builds outfits in Seedream, then moves them onto the character with `castkit` Station 3 (outfit replacement), because Seedream gets faces wrong. `scenecraft` writes for either model; on Seedream it uses HEX colors and quoted in-world text. |
 | Video | Seedance 2.5 on Higgsfield; Seedance 2.0 | Written by `shotcaller`. On Higgsfield, 2.5 has a 480p draft option, Extend and Edit. |
+| Big VFX and action video | HappyWan on Higgsfield | Written by `happydirector`. Up to 45 s with sound; 24 fps only. In December 2026 Joey put it at 6.75 credits a second at 1080p against about 16 for Seedance 2.5; Higgsfield lists 1.75 / 3.5 / 6.75 at 480p / 720p / 1080p (checked 2026-12-07). Weaker at dialogue and sound design. See `docs/pricing-2026-12.md`. |
 | Lower-cost video | MAGI-2 on Higgsfield | Written by `magicut`. In November 2026 Joey put it at 2.5 credits a second at 1080p against about 16 for Seedance 2.5, and 15–18 minutes per generation against about 5. |
 | Motion transfer | Genjutsu on Higgsfield | Written by `motiondojo`. May have no sound. |
-| Video platform | Higgsfield | Where Joey works and where this pipeline runs: Elements, Cinema Studio, Seedance 2.5 with drafts, Extend and Edit, MAGI-2, Genjutsu. Plans and promotions change; the producer's account page shows the current ones. See `docs/higgsfield-ui-guide.md`. |
+| Video platform | Higgsfield | Where Joey works and where this pipeline runs: Elements, Cinema Studio, Seedance 2.5 with drafts, Extend and Edit, HappyWan, MAGI-2, Genjutsu. Plans and promotions change; the producer's account page shows the current ones. See `docs/higgsfield-ui-guide.md`. |
 | Voices | ElevenLabs, Eleven v4 | Through `voicesheet`. |
 | Music | Suno | Hand-written style prompt + lyric sheet. See `templates/suno-music-prompt.md`. |
 | Stem separation | Moises | Seedance 2.5 can add background music that no prompt removes (Joey, October–November 2026). Split the clip into stems, drop the music, rebuild room tone and sound design. |
@@ -107,7 +111,7 @@ When the user opens this folder and asks for help:
 9. **Paste the story-bible lines** if a story bible exists: the character's quoted Speech, Movement and Stillness lines. For a character with a video character reference sheet, the reference owns the voice, so the Speech line does not set it.
 10. **Approve the pre-prompt check** (References, Version, Scene, Dialogue, Camera, Audio, Runtime, then "Run it?"). The runtime it quotes back is also your credit-cost preview.
 
-`magicut` needs the same context minus the version, the dialogue script and the lipsync steps: say up front whether to use Element handles or `@imageN`, say which references are three-panel sheets, say if it is a crowd, and say if a track is attached. `motiondojo` needs a screenshot of the motion video, the character and location references, which character takes which performer (left, center, right), and the exact transcript if anyone speaks.
+`magicut` needs the same context minus the version, the dialogue script and the lipsync steps: say up front whether to use Element handles or `@imageN`, say which references are three-panel sheets, say if it is a crowd, and say if a track is attached. `happydirector` needs the story told in plain language from beginning to end, the references as screenshots, and which hand, door or side of the frame matters; it does its own pre-prompt check and picks the cameras unless you name them. `motiondojo` needs a screenshot of the motion video, the character and location references, which character takes which performer (left, center, right), and the exact transcript if anyone speaks.
 
 A clean starting message for `shotcaller` looks like: *"Seedance 2.5. Elements: `@mira-voice` (video character reference sheet), `@loft-wide`. Plain upload: the arcade cabinet sheet as @image1. Write Shot 04 — 12 seconds, three shots with two hard cuts. Script with speaker labels, shot-list entry and Movement lines below."* — then paste them under the message. The handles here are examples; use the producer's own.
 
@@ -153,7 +157,7 @@ Real photos often include readable brand marks, license plates, copyrighted desi
 
 ## Rules carried from the skills
 
-> **Source of truth:** the seven skill files by Joey. This list is a workspace-level summary of what they say today, worded as they word it. If a skill and this list disagree, the skill wins. When in doubt, read the `SKILL.md`.
+> **Source of truth:** the eight skill files by Joey. This list is a workspace-level summary of what they say today, worded as they word it. If a skill and this list disagree, the skill wins. When in doubt, read the `SKILL.md`.
 
 These apply anywhere a prompt is composed in this workspace, even when the skills aren't active:
 
@@ -161,19 +165,19 @@ These apply anywhere a prompt is composed in this workspace, even when the skill
 - **No aspect ratio in a prompt.** Framing is described in words; the ratio is set in the tool. ChatGPT has no ratio control, so the producer asks for the shape in their own chat line above the pasted prompt, and the prompt stays as the skill wrote it.
 - **Every prompt stands alone.** No references to other scenes, earlier plates, projects or worlds. (`shotcaller`'s extension prompts refer only to the attached clip they continue; `magicut` takes no continuation language at all.)
 - **Age-blind.** Describe people by build, bearing, role and wardrobe, never by an age word (`castkit`, `scenecraft`, `shotcaller`, `motiondojo`). The voice design description `voicesheet` writes for ElevenLabs is not a video prompt and may name an age register.
-- **No negative prompt block.** Negations live inline in the prose of their slot.
+- **No negative prompt block.** Negations live inline in the prose of their slot. One exception: `happydirector` ends every prompt with its closing block (`IF ANY OF THE BELOW HAPPENS, THE SCENE IS WRONG:`), the one negative block it allows.
 - **One code block per prompt.** Pre-prompt checks are plain chat text, never in a code block. Once a prompt is approved, a tweak comes back as the full revised prompt, without a new check.
-- **Reference tags follow the skill.** `shotcaller` and `magicut`: Element handles exactly as the producer gives them, never invented; `@image1…` and `@video1…` in attach order for plain uploads. `castkit` and `scenecraft`: no tags; references are named in prose ("the attached character reference"). `motiondojo`: `<<<image_N>>>`, and the motion video is never tagged.
+- **Reference tags follow the skill.** `shotcaller` and `magicut`: Element handles exactly as the producer gives them, never invented; `@image1…` and `@video1…` in attach order for plain uploads. `happydirector`: `@image1…` in attach order. `castkit` and `scenecraft`: no tags; references are named in prose ("the attached character reference"). `motiondojo`: `<<<image_N>>>`, and the motion video is never tagged.
 - **Character references are flat.** Every `castkit` face lock, outfit image and sheet sits on a flat 18% neutral gray field with shadowless light, zero cast shadow and zero light bleed. White only when the producer asks, and it stays flat. Sheet panels are dead-on; a three-quarter turn only when asked for by name.
 - **Light by direction, quality and temperature, never a fixture.** Color carries a source in frame.
-- **Atmosphere is full-frame density, never fog.** No fog, mist, smoke, volumetric shafts or rays unless the producer asks (`magicut`) or something in frame emits it (`shotcaller`).
+- **Atmosphere is full-frame density, never fog.** No fog, mist, smoke, volumetric shafts or rays unless the producer asks (`magicut`) or something in frame emits it (`shotcaller`). `happydirector` is the exception: its VFX escalation uses smoke, fog and haze in Happy Wan prompts.
 - **NO ON-SCREEN TEXT** sits high in every scene plate and video prompt, with no exception carved into it. Text that exists in the world (a sign, a garment print, a can label) is described as a physical object, with the exact words in quotes.
 - **Lens in degrees first, millimeters in brackets** for video (`shotcaller`, `magicut`, `motiondojo`), from the skill's own ladder. `scenecraft` describes the lens by feel and field of view in plain words, never by make or model.
 - **No music language in a video prompt.** No song titles, artists, lyrics or music descriptions. Default audio is diegetic: every sound names a surface or material in frame. Two exceptions, both in `shotcaller` (the second also in `magicut`): the producer's lyrics for a lipsync section, verbatim inside THE SINGING block; and an attached track as the only audio source.
-- **Runtime fits the model.** Seedance 2.0 up to 15 s, Seedance 2.5 up to 30 s, MAGI-2 up to 30 s in whole seconds, Genjutsu exactly the motion video's length. `shotcaller` splits anything past its cap into separate prompts.
+- **Runtime fits the model.** Seedance 2.0 up to 15 s, Seedance 2.5 up to 30 s, HappyWan up to 45 s, MAGI-2 up to 30 s in whole seconds, Genjutsu exactly the motion video's length. `shotcaller` splits anything past its cap into separate prompts.
 - **English only in the code block**, except dialogue in another language written verbatim (THE LANGUAGE in `shotcaller`, THE SCRIPT in `motiondojo`) and lipsync lyrics in THE SINGING.
-- **No tool or platform names in a video prompt body** (`shotcaller`, `motiondojo`).
-- **At most four CRITICAL blocks** in a video prompt (`shotcaller`, `magicut`, `motiondojo`).
+- **No tool or platform names in a video prompt body** (`shotcaller`, `motiondojo`, `happydirector`).
+- **At most four CRITICAL blocks** in a video prompt (`shotcaller`, `magicut`, `motiondojo`). `happydirector` uses named LOCKS instead.
 
 Our own advice on top of the skills, and a `video-qa` check: brand marks, logos, plates and real people's likenesses that appear in clips need clearing or removing before public or client release.
 
@@ -200,6 +204,8 @@ Our own advice on top of the skills, and a `video-qa` check: brand marks, logos,
 │   └── SKILL.md
 ├── shotcaller/                — Joey's Seedance video skill
 │   └── SKILL.md
+├── happydirector/             — Joey's HappyWan video skill
+│   └── SKILL.md
 ├── magicut/                   — Joey's MAGI-2 video skill
 │   └── SKILL.md
 ├── motiondojo/                — Joey's Genjutsu motion transfer skill
@@ -210,6 +216,7 @@ Our own advice on top of the skills, and a `video-qa` check: brand marks, logos,
 │   ├── higgsfield-ui-guide.md
 │   ├── character-sheet-examples.md
 │   ├── upscale-guide.md
+│   ├── pricing-2026-12.md     — Higgsfield plans and HappyWan, Seedance, MAGI-2 prices, with sources and dates
 │   ├── upstream-sources.md    — which version of each of Joey's skills the repo carries
 │   └── images/
 ├── templates/                 — empty templates (copied per project)
@@ -295,7 +302,7 @@ Once a project folder exists, the producer opens that folder (in Claude Code) or
 **In Claude Code and Cowork nothing needs installing.** On claude.ai, zip each skill folder the producer needs and upload it in the skills settings (Settings → Customize → Skills → + Add, as Joey describes it in November 2026; menu names change). Each zip must contain a folder named after the skill (e.g. `ai-film-director/`) with `SKILL.md` directly inside it (`story-bible-builder/` also carries its three reference files — `character-interview.md`, `character-section-format.md`, `example-bible-excerpts.md` — include the whole folder, not just `SKILL.md`).
 
 - **Always:** `ai-film-director/`, `castkit/`, `scenecraft/`, `shotcaller/`, `video-qa/`.
-- **When the project needs them:** `story-bible-builder/` (narrative depth), `voicesheet/` (speaking characters, Seedance 2.5), `magicut/` (MAGI-2 shots), `motiondojo/` (motion transfer).
+- **When the project needs them:** `story-bible-builder/` (narrative depth), `voicesheet/` (speaking characters, Seedance 2.5), `happydirector/` (HappyWan shots), `magicut/` (MAGI-2 shots), `motiondojo/` (motion transfer).
 - **Switch off** `banana-pro-director` and `cinema-worldbuilder` if they were installed earlier.
 
 By platform:
